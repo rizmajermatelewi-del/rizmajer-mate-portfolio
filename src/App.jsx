@@ -1,7 +1,4 @@
 import { useEffect } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 import Navbar from './sections/Navbar'
 import Hero from './sections/Hero'
 import Projects from './sections/Projects'
@@ -16,38 +13,50 @@ import { useLocale } from './i18n/useLocale'
 import { t } from './i18n/t'
 import { UI } from './i18n/ui'
 
-gsap.registerPlugin(ScrollTrigger)
-
 export default function App() {
   const locale = useLocale()
 
   /* Inertia scrolling (2026-11-10, Máté: "butter smooth"). Wheel only: Lenis
      leaves touch native by default (syncTouch off), so phones scroll exactly as
      before. Not started at all under prefers-reduced-motion. Driven from the
-     GSAP ticker so the hero parallax and ScrollTrigger stay in step with it. */
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ lerp: 0.1, anchors: true })
-    lenis.on('scroll', ScrollTrigger.update)
-    const tick = (time) => lenis.raf(time * 1000)
-    gsap.ticker.add(tick)
-    gsap.ticker.lagSmoothing(0)
-    return () => {
-      gsap.ticker.remove(tick)
-      lenis.destroy()
-    }
-  }, [])
+     GSAP ticker so the hero parallax and ScrollTrigger stay in step with it.
 
+     Loaded on demand, and not at all on touch-primary devices (2026-12-01):
+     there Lenis does nothing and the hero parallax is skipped, so GSAP and
+     Lenis were ~60 KB every phone downloaded alongside the hero for no effect,
+     which is most of what Lighthouse's mobile LCP was waiting on. */
   useEffect(() => {
-    const refresh = () => ScrollTrigger.refresh()
-    const t1 = setTimeout(refresh, 200)
-    const t2 = setTimeout(refresh, 1000)
-    document.fonts?.ready?.then(refresh)
-    window.addEventListener('load', refresh)
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return
+    let cleanup = () => {}
+    let cancelled = false
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis')]).then(
+      ([{ gsap }, { ScrollTrigger }, { default: Lenis }]) => {
+        if (cancelled) return
+        gsap.registerPlugin(ScrollTrigger)
+        const lenis = new Lenis({ lerp: 0.1, anchors: true })
+        lenis.on('scroll', ScrollTrigger.update)
+        const tick = (time) => lenis.raf(time * 1000)
+        gsap.ticker.add(tick)
+        gsap.ticker.lagSmoothing(0)
+
+        const refresh = () => ScrollTrigger.refresh()
+        const t1 = setTimeout(refresh, 200)
+        const t2 = setTimeout(refresh, 1000)
+        document.fonts?.ready?.then(refresh)
+        window.addEventListener('load', refresh)
+
+        cleanup = () => {
+          gsap.ticker.remove(tick)
+          lenis.destroy()
+          clearTimeout(t1)
+          clearTimeout(t2)
+          window.removeEventListener('load', refresh)
+        }
+      }
+    )
     return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
-      window.removeEventListener('load', refresh)
+      cancelled = true
+      cleanup()
     }
   }, [])
 

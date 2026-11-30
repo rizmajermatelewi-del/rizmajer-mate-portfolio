@@ -84,15 +84,31 @@ for (const route of ROUTE_PATHS) {
   }
 }
 
-function gitUsable() {
-  try {
-    execFileSync('git', ['rev-parse', '--git-dir'], { cwd: root, stdio: 'pipe' })
-    const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+/* Cloudflare's build clones shallow and has no fetch-depth setting, so the
+   live sitemap shipped without lastmod. Deepen the clone here instead; if the
+   fetch fails (no network, no credentials) the check below still sees a
+   shallow repo and the field is omitted as before. */
+function isShallow() {
+  return (
+    execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
       cwd: root,
       encoding: 'utf8',
       stdio: 'pipe',
-    }).trim()
-    return shallow === 'false'
+    }).trim() !== 'false'
+  )
+}
+
+function gitUsable() {
+  try {
+    execFileSync('git', ['rev-parse', '--git-dir'], { cwd: root, stdio: 'pipe' })
+    if (isShallow()) {
+      try {
+        execFileSync('git', ['fetch', '--unshallow', '--quiet'], { cwd: root, stdio: 'pipe', timeout: 60_000 })
+      } catch {
+        /* checked again below */
+      }
+    }
+    return !isShallow()
   } catch {
     return false
   }

@@ -1,5 +1,4 @@
 import { useRef, useEffect, useState } from 'react'
-import { gsap } from 'gsap'
 import { ArrowRight, ArrowDown, ArrowUpRight, Play } from 'lucide-react'
 import { useReducedMotion } from '../motion/useReducedMotion'
 import phoneSzalka from '../assets/demos/hero-phone-szalka.webp'
@@ -222,13 +221,20 @@ export default function Hero() {
   const locale = useLocale()
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      /* No entrance (2026-10-13): DESIGN.md rules out intro animation
-         between the visitor and the call to action, so the copy is simply
-         there. Under reduced motion the scroll depth below is skipped too. */
-      // No scroll-scrubbed parallax on touch (critique, 2026-11-10): on a phone it faded
-      // the hero copy to 35% while the visitor was still reading it.
-      if (reduce || window.matchMedia('(pointer: coarse)').matches) return
+    /* No entrance (2026-10-13): DESIGN.md rules out intro animation
+       between the visitor and the call to action, so the copy is simply
+       there. Under reduced motion the scroll depth below is skipped too. */
+    // No scroll-scrubbed parallax on touch (critique, 2026-11-10): on a phone it faded
+    // the hero copy to 35% while the visitor was still reading it.
+    if (reduce || window.matchMedia('(pointer: coarse)').matches) return
+
+    // Imported here, not at the top, so phones never download GSAP (see App.jsx).
+    let ctx
+    let cancelled = false
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return
+      gsap.registerPlugin(ScrollTrigger)
+      ctx = gsap.context(() => {
 
       /* Depth on scroll. The photograph drifts slower than the page and the
          copy drifts faster, so the two separate as you leave the hero and
@@ -261,9 +267,13 @@ export default function Hero() {
           scrub: 0.6,
         },
       })
-    }, heroRef)
+      }, heroRef)
+    })
 
-    return () => ctx.revert()
+    return () => {
+      cancelled = true
+      ctx?.revert()
+    }
   }, [reduce])
 
   /* card-invert on the section, like every other dark surface in the system.

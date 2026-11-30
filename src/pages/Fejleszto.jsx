@@ -347,6 +347,8 @@ export default function Fejleszto() {
                   <img
                     src={p.image}
                     alt={t(p.imageAlt, locale)}
+                    width={800}
+                    height={500}
                     loading="lazy"
                     className="mb-5 w-full rounded-2xl border border-divider"
                   />
