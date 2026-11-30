@@ -128,7 +128,10 @@ function lastmodFor(route) {
     /* Date only. The time of day is real and says nothing a crawler uses, and
        a full timestamp makes every rebuild look like a change to anyone
        diffing the file. */
-    return iso ? `\n    <lastmod>${iso.slice(0, 10)}</lastmod>` : ''
+    /* UTC date, not the committer's local one: a commit made after midnight
+       in Budapest is still yesterday in UTC, and the build (and the test that
+       rejects future dates) runs in UTC. */
+    return iso ? `\n    <lastmod>${new Date(iso).toISOString().slice(0, 10)}</lastmod>` : ''
   } catch {
     return ''
   }

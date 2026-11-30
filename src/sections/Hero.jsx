@@ -3,16 +3,22 @@ import { ArrowRight, ArrowDown, ArrowUpRight, Play } from 'lucide-react'
 import { useReducedMotion } from '../motion/useReducedMotion'
 import phoneSzalka from '../assets/demos/hero-phone-szalka.webp'
 import phoneSzalkaSmall from '../assets/demos/hero-phone-szalka-300.webp'
+import phoneSzalkaTall from '../assets/demos/hero-phone-szalka-tall.webp'
 import phoneKispipa from '../assets/demos/hero-phone-kispipa.webp'
 import phoneKispipaSmall from '../assets/demos/hero-phone-kispipa-300.webp'
+import phoneKispipaTall from '../assets/demos/hero-phone-kispipa-tall.webp'
 import phoneKormos from '../assets/demos/hero-phone-kormos.webp'
 import phoneKormosSmall from '../assets/demos/hero-phone-kormos-300.webp'
+import phoneKormosTall from '../assets/demos/hero-phone-kormos-tall.webp'
 import phoneKovacs from '../assets/demos/hero-phone-kovacs.webp'
 import phoneKovacsSmall from '../assets/demos/hero-phone-kovacs-300.webp'
+import phoneKovacsTall from '../assets/demos/hero-phone-kovacs-tall.webp'
 import phoneVirag from '../assets/demos/hero-phone-virag.webp'
 import phoneViragSmall from '../assets/demos/hero-phone-virag-300.webp'
+import phoneViragTall from '../assets/demos/hero-phone-virag-tall.webp'
 import phoneMasszazs from '../assets/demos/hero-phone-masszazs.webp'
 import phoneMasszazsSmall from '../assets/demos/hero-phone-masszazs-300.webp'
+import phoneMasszazsTall from '../assets/demos/hero-phone-masszazs-tall.webp'
 import heroBg from '../assets/bg/hero-1600.webp'
 import { useLocale } from '../i18n/useLocale'
 import { t } from '../i18n/t'
@@ -27,12 +33,12 @@ import { forint, priceEn } from '../data/fx'
    in column pairs: the wall lays them out as three staggered columns, and the
    swipe row below xl takes all six in order. */
 const PHONES = [
-  { src: phoneSzalka, small: phoneSzalkaSmall, href: 'https://demo-idopontfoglalo.vercel.app', name: { hu: 'Fodrászat', en: 'Hair salon' } },
-  { src: phoneKispipa, small: phoneKispipaSmall, href: 'https://demo-napi-menu.vercel.app', name: { hu: 'Büfé', en: 'Snack bar' } },
-  { src: phoneKormos, small: phoneKormosSmall, href: 'https://demo-szerviz.vercel.app', name: { hu: 'Autószerviz', en: 'Car service' } },
-  { src: phoneMasszazs, small: phoneMasszazsSmall, href: 'https://demo-masszazs.vercel.app', name: { hu: 'Masszázs', en: 'Massage' } },
-  { src: phoneVirag, small: phoneViragSmall, href: 'https://demo-viragbolt.vercel.app', name: { hu: 'Virágbolt', en: 'Florist' } },
-  { src: phoneKovacs, small: phoneKovacsSmall, href: 'https://demo-bemutatkozo.vercel.app', name: { hu: 'Villanyszerelő', en: 'Electrician' } },
+  { src: phoneSzalka, small: phoneSzalkaSmall, tall: phoneSzalkaTall, href: 'https://demo-idopontfoglalo.vercel.app', name: { hu: 'Fodrászat', en: 'Hair salon' } },
+  { src: phoneKispipa, small: phoneKispipaSmall, tall: phoneKispipaTall, href: 'https://demo-napi-menu.vercel.app', name: { hu: 'Büfé', en: 'Snack bar' } },
+  { src: phoneKormos, small: phoneKormosSmall, tall: phoneKormosTall, href: 'https://demo-szerviz.vercel.app', name: { hu: 'Autószerviz', en: 'Car service' } },
+  { src: phoneMasszazs, small: phoneMasszazsSmall, tall: phoneMasszazsTall, href: 'https://demo-masszazs.vercel.app', name: { hu: 'Masszázs', en: 'Massage' } },
+  { src: phoneVirag, small: phoneViragSmall, tall: phoneViragTall, href: 'https://demo-viragbolt.vercel.app', name: { hu: 'Virágbolt', en: 'Florist' } },
+  { src: phoneKovacs, small: phoneKovacsSmall, tall: phoneKovacsTall, href: 'https://demo-bemutatkozo.vercel.app', name: { hu: 'Villanyszerelő', en: 'Electrician' } },
 ]
 const TRY = {
   label: { hu: 'Válassz szakmát, és próbáld ki itt:', en: 'Pick a trade and try it here:' },
@@ -46,16 +52,23 @@ const TRY = {
    request, so first paint and LCP stay the same. Wide screens only: on a
    phone a scrollable page inside the page traps the thumb, so below xl the
    strip links out instead. The iframe renders at a real 390px phone width
-   and is scaled into the frame. */
-const FRAME_W = 300
-const FRAME_H = 470
+   and is scaled into the frame.
+
+   Phone proportions (2026-12-01, Máté: "make the phone better"): it was
+   300x470, which read as a rounded card, and the play button sat on top of
+   the demo's own text. Now a taller screen whose height gives way on short
+   laptops, an uncropped 440x900 poster (the 9:14 crops stay for the mobile
+   strip), the whole poster as the button, and a fade so the label sits on a
+   clean area. The frame is solid deep navy: DESIGN.md allows no glass. */
+const FRAME_W = 272
+const FRAME_H = 'min(34rem, calc(100svh - 21rem))'
 const VIEW_W = 390
 function DemoPhone({ locale }) {
   const [i, setI] = useState(0)
   const [live, setLive] = useState(false)
   const demo = PHONES[i]
   return (
-    <div className="absolute right-[5%] top-1/2 z-20 hidden -translate-y-1/2 xl:block" style={{ width: FRAME_W + 24 }}>
+    <div className="absolute right-[5%] top-[calc(50%+2.5rem)] z-20 hidden -translate-y-1/2 xl:block" style={{ width: FRAME_W + 24 }}>
       <p className="mb-3 font-semibold text-[13px] text-ink/80">{t(TRY.label, locale)}</p>
       <div className="mb-4 flex flex-wrap gap-1.5">
         {PHONES.map((p, pi) => (
@@ -70,8 +83,8 @@ function DemoPhone({ locale }) {
           </button>
         ))}
       </div>
-      <div className="rounded-[2.4rem] border border-white/20 bg-black/40 p-3 shadow-e4">
-        <div className="relative overflow-hidden rounded-[1.8rem] bg-deep" style={{ width: FRAME_W, height: FRAME_H }}>
+      <div className="rounded-[2.75rem] border border-white/15 bg-deep p-2.5 shadow-e4 ring-1 ring-inset ring-white/5">
+        <div className="relative overflow-hidden rounded-[2.2rem] bg-deep" style={{ width: FRAME_W, height: FRAME_H }}>
           {live ? (
             <iframe
               key={demo.href}
@@ -80,20 +93,30 @@ function DemoPhone({ locale }) {
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               referrerPolicy="strict-origin-when-cross-origin"
               className="absolute left-0 top-0 origin-top-left border-0"
-              style={{ width: VIEW_W, height: (FRAME_H * VIEW_W) / FRAME_W, transform: `scale(${FRAME_W / VIEW_W})` }}
+              style={{ width: VIEW_W, height: `${(100 * VIEW_W) / FRAME_W}%`, transform: `scale(${FRAME_W / VIEW_W})` }}
             />
           ) : (
-            <>
-              <img src={demo.src} alt="" width={440} height={684} decoding="async" className="h-full w-full object-cover object-top" />
-              <button
-                type="button"
-                onClick={() => setLive(true)}
-                className="absolute inset-x-4 bottom-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 font-semibold text-white shadow-e3 transition-colors hover:bg-primary-dark"
-              >
+            <button type="button" onClick={() => setLive(true)} className="group absolute inset-0 block text-left">
+              {/* Lazy: the frame is display:none below xl, and a lazy image
+                  there is never fetched, so phones skip it. */}
+              <img
+                src={demo.tall}
+                alt=""
+                width={440}
+                height={900}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-top"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-deep via-deep/70 to-transparent"
+              />
+              <span className="absolute inset-x-4 bottom-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 font-semibold text-white shadow-e3 transition-colors group-hover:bg-primary-dark">
                 <Play className="h-4 w-4" aria-hidden="true" />
                 {t(TRY.play, locale)}
-              </button>
-            </>
+              </span>
+            </button>
           )}
         </div>
       </div>
