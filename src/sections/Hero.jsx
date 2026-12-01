@@ -1,8 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { ArrowRight, ArrowDown } from 'lucide-react'
 import { useReducedMotion } from '../motion/useReducedMotion'
-import BookingDemo from '../components/BookingDemo'
-import HeroCalls from '../components/HeroCalls'
+import HeroBuild from '../components/HeroBuild'
 import heroBg from '../assets/bg/hero-1600.webp'
 import { useLocale } from '../i18n/useLocale'
 import { t } from '../i18n/t'
@@ -311,11 +310,10 @@ export default function Hero() {
           </a>
 
         </div>
-        {/* The booking widget is the evidence now, at every width: under the
-            buttons on a phone, the right-hand column from xl. */}
-        <div className="mt-12 w-full max-w-md xl:mt-0 xl:w-[26rem]">
-          <HeroCalls locale={locale} />
-          <BookingDemo locale={locale} />
+        {/* The evidence, at every width: a real demo built from its blueprint,
+            under the buttons on a phone, the right-hand column from xl. */}
+        <div className="mt-12 w-full max-w-xl xl:mt-0 xl:w-[32rem]">
+          <HeroBuild locale={locale} />
         </div>
         </div>
       </div>
