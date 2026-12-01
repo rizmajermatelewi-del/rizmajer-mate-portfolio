@@ -1,24 +1,8 @@
-import { useRef, useEffect, useState } from 'react'
-import { ArrowRight, ArrowDown, ArrowUpRight, Play } from 'lucide-react'
+import { useRef, useEffect } from 'react'
+import { ArrowRight, ArrowDown } from 'lucide-react'
 import { useReducedMotion } from '../motion/useReducedMotion'
-import phoneSzalka from '../assets/demos/hero-phone-szalka.webp'
-import phoneSzalkaSmall from '../assets/demos/hero-phone-szalka-300.webp'
-import phoneSzalkaTall from '../assets/demos/hero-phone-szalka-tall.webp'
-import phoneKispipa from '../assets/demos/hero-phone-kispipa.webp'
-import phoneKispipaSmall from '../assets/demos/hero-phone-kispipa-300.webp'
-import phoneKispipaTall from '../assets/demos/hero-phone-kispipa-tall.webp'
-import phoneKormos from '../assets/demos/hero-phone-kormos.webp'
-import phoneKormosSmall from '../assets/demos/hero-phone-kormos-300.webp'
-import phoneKormosTall from '../assets/demos/hero-phone-kormos-tall.webp'
-import phoneKovacs from '../assets/demos/hero-phone-kovacs.webp'
-import phoneKovacsSmall from '../assets/demos/hero-phone-kovacs-300.webp'
-import phoneKovacsTall from '../assets/demos/hero-phone-kovacs-tall.webp'
-import phoneVirag from '../assets/demos/hero-phone-virag.webp'
-import phoneViragSmall from '../assets/demos/hero-phone-virag-300.webp'
-import phoneViragTall from '../assets/demos/hero-phone-virag-tall.webp'
-import phoneMasszazs from '../assets/demos/hero-phone-masszazs.webp'
-import phoneMasszazsSmall from '../assets/demos/hero-phone-masszazs-300.webp'
-import phoneMasszazsTall from '../assets/demos/hero-phone-masszazs-tall.webp'
+import BookingDemo from '../components/BookingDemo'
+import HeroCalls from '../components/HeroCalls'
 import heroBg from '../assets/bg/hero-1600.webp'
 import { useLocale } from '../i18n/useLocale'
 import { t } from '../i18n/t'
@@ -26,143 +10,6 @@ import { UI } from '../i18n/ui'
 import { TIER_FLOORS } from '../data/services'
 import { PROJECTS_FULL } from '../data/projects'
 import { forint, priceEn } from '../data/fx'
-
-/* Six live demos, captured at 390px, each linking to the live site. Six
-   trades rather than one, because the buyer is looking for their own. Links are
-   labelled by trade, not business name, so the label translates. Kept
-   in column pairs: the wall lays them out as three staggered columns, and the
-   swipe row below xl takes all six in order. */
-const PHONES = [
-  { src: phoneSzalka, small: phoneSzalkaSmall, tall: phoneSzalkaTall, href: 'https://demo-idopontfoglalo.vercel.app', name: { hu: 'Fodrászat', en: 'Hair salon' } },
-  { src: phoneKispipa, small: phoneKispipaSmall, tall: phoneKispipaTall, href: 'https://demo-napi-menu.vercel.app', name: { hu: 'Büfé', en: 'Snack bar' } },
-  { src: phoneKormos, small: phoneKormosSmall, tall: phoneKormosTall, href: 'https://demo-szerviz.vercel.app', name: { hu: 'Autószerviz', en: 'Car service' } },
-  { src: phoneMasszazs, small: phoneMasszazsSmall, tall: phoneMasszazsTall, href: 'https://demo-masszazs.vercel.app', name: { hu: 'Masszázs', en: 'Massage' } },
-  { src: phoneVirag, small: phoneViragSmall, tall: phoneViragTall, href: 'https://demo-viragbolt.vercel.app', name: { hu: 'Virágbolt', en: 'Florist' } },
-  { src: phoneKovacs, small: phoneKovacsSmall, tall: phoneKovacsTall, href: 'https://demo-bemutatkozo.vercel.app', name: { hu: 'Villanyszerelő', en: 'Electrician' } },
-]
-const TRY = {
-  label: { hu: 'Válassz szakmát, és próbáld ki itt:', en: 'Pick a trade and try it here:' },
-  play: { hu: 'Kipróbálom itt', en: 'Try it here' },
-  newTab: { hu: 'új lapon', en: 'new tab' },
-  frame: { hu: 'bemutató, élőben', en: 'demo, live' },
-}
-
-/* The real demo, live, in a phone frame (2026-11-11, Máté: a demo you can
-   try in the hero). The screenshot is the poster; the iframe loads only on
-   request, so first paint and LCP stay the same. Wide screens only: on a
-   phone a scrollable page inside the page traps the thumb, so below xl the
-   strip links out instead. The iframe renders at a real 390px phone width
-   and is scaled into the frame.
-
-   Phone proportions (2026-12-01, Máté: "make the phone better"): it was
-   300x470, which read as a rounded card, and the play button sat on top of
-   the demo's own text. Now a taller screen whose height gives way on short
-   laptops, an uncropped 440x900 poster (the 9:14 crops stay for the mobile
-   strip), the whole poster as the button, and a fade so the label sits on a
-   clean area. The frame is solid deep navy: DESIGN.md allows no glass. */
-const FRAME_W = 272
-const FRAME_H = 'min(34rem, calc(100svh - 21rem))'
-const VIEW_W = 390
-function DemoPhone({ locale }) {
-  const [i, setI] = useState(0)
-  const [live, setLive] = useState(false)
-  const demo = PHONES[i]
-  return (
-    <div className="absolute right-[5%] top-[calc(50%+2.5rem)] z-20 hidden -translate-y-1/2 xl:block" style={{ width: FRAME_W + 24 }}>
-      <p className="mb-3 font-semibold text-[13px] text-ink/80">{t(TRY.label, locale)}</p>
-      <div className="mb-4 flex flex-wrap gap-1.5">
-        {PHONES.map((p, pi) => (
-          <button
-            key={p.href}
-            type="button"
-            aria-pressed={pi === i}
-            onClick={() => setI(pi)}
-            className={`min-h-9 rounded-full border px-3 text-[13px] font-medium transition-colors duration-200 ${pi === i ? 'border-primary-light bg-primary text-white' : 'border-white/20 text-ink/85 hover:border-white/45'}`}
-          >
-            {t(p.name, locale)}
-          </button>
-        ))}
-      </div>
-      <div className="rounded-[2.75rem] border border-white/15 bg-deep p-2.5 shadow-e4 ring-1 ring-inset ring-white/5">
-        <div className="relative overflow-hidden rounded-[2.2rem] bg-deep" style={{ width: FRAME_W, height: FRAME_H }}>
-          {live ? (
-            <iframe
-              key={demo.href}
-              src={demo.href}
-              title={`${t(demo.name, locale)} ${t(TRY.frame, locale)}`}
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="absolute left-0 top-0 origin-top-left border-0"
-              style={{ width: VIEW_W, height: `${(100 * VIEW_W) / FRAME_W}%`, transform: `scale(${FRAME_W / VIEW_W})` }}
-            />
-          ) : (
-            <button type="button" onClick={() => setLive(true)} className="group absolute inset-0 block text-left">
-              {/* Lazy: the frame is display:none below xl, and a lazy image
-                  there is never fetched, so phones skip it. */}
-              <img
-                src={demo.tall}
-                alt=""
-                width={440}
-                height={900}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-top"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-deep via-deep/70 to-transparent"
-              />
-              <span className="absolute inset-x-4 bottom-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 font-semibold text-white shadow-e3 transition-colors group-hover:bg-primary-dark">
-                <Play className="h-4 w-4" aria-hidden="true" />
-                {t(TRY.play, locale)}
-              </span>
-            </button>
-          )}
-        </div>
-      </div>
-      <a
-        href={demo.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-ink/80 underline underline-offset-4 hover:text-ink"
-      >
-        {t(demo.name, locale)}, {t(TRY.newTab, locale)}
-        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-      </a>
-    </div>
-  )
-}
-const OPENS = { hu: 'bemutató, új lapon nyílik', en: 'demo, opens in a new tab' }
-
-/* One phone screenshot as a link to the live demo. Cropped to the top of the
-   page (9:14), which is the part that says what the business is. */
-function Phone({ phone, locale, className = '' }) {
-  return (
-    <a
-      href={phone.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${t(phone.name, locale)} ${t(OPENS, locale)}`}
-      className={`block overflow-hidden rounded-[1.5rem] border border-white/15 shadow-e3 transition-colors duration-300 hover:border-white/40 ${className}`}
-    >
-      {/* Cropped to the 9:14 that shows (they were 440x952 with the bottom
-          third never on screen), plus a 300w copy for phones (2026-11-09):
-          ~250 KB -> ~100 KB in the mobile strip, where they competed with the
-          hero text for bandwidth. */}
-      <img
-        src={phone.src}
-        srcSet={`${phone.small} 300w, ${phone.src} 440w`}
-        sizes="(min-width: 1280px) 13rem, min(38vw, 11rem)"
-        alt=""
-        width={440}
-        height={684}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[9/14] w-full object-cover object-top"
-      />
-    </a>
-  )
-}
 
 const COPY = {
   /* The Hungarian comma is grammar — the "ami" clause requires one. The
@@ -220,9 +67,6 @@ const COPY = {
     { hu: 'Válasz egy munkanapon belül', en: 'A reply within one working day' },
     { hu: `${PROJECTS_FULL.length} bemutató, mind kipróbálható`, en: `${PROJECTS_FULL.length} demos, all of them live` },
   ],
-  /* The phones were marked as demos only in their aria-label, so a sighted
-     visitor could take them for client work. Now the label is on screen. */
-  phonesCaption: { hu: 'Bemutatók: koppints rá, és kipróbálod', en: 'Demos: tap one to try it' },
   /* photoAlt went with the photograph. The backdrop is drawn and carries no
      information, so it is aria-hidden rather than described — alt text for a
      gradient is noise in a screen reader, not access. */
@@ -353,7 +197,6 @@ export default function Hero() {
             }}
           />
         </div>
-        <DemoPhone locale={locale} />
         {/* Scrim weighted left, where the headline sits, so the panels keep the
             right of the frame instead of being flattened everywhere. */}
         <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/60 to-transparent" />
@@ -368,7 +211,12 @@ export default function Hero() {
       {/* Left-aligned, not centred. The scrim is heaviest on the left, so the
           copy sits where it is most legible and the photograph keeps the
           right half of the frame. */}
-      <div className="relative z-10 flex min-h-viewport flex-col justify-center px-6 pb-36 pt-28 sm:px-10 lg:px-16 xl:py-0">
+      {/* One centred container for copy and phone (2026-12-01, Máté: "the hero
+          looks empty"). The phone was pinned to the viewport edge and the copy
+          to the other, so the gap between them grew with the screen. In one
+          grid the distance is fixed at every width. */}
+      <div className="relative z-10 flex min-h-viewport flex-col justify-center px-6 pb-36 pt-28 sm:px-10 lg:px-16 xl:pb-16 xl:pt-24">
+        <div className="mx-auto w-full max-w-6xl xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center xl:gap-16">
         <div className="hero-copy w-full max-w-4xl xl:max-w-[44rem] will-change-transform">
           {/* One sentence across two lines, not two separate promises. It used
               to read "Weboldal, amit megtalálnak." / "Rendszer, ami dolgozik."
@@ -462,17 +310,13 @@ export default function Hero() {
             <ArrowRight className="h-3.5 w-3.5" />
           </a>
 
-          {/* Below xl the wall is hidden, so the evidence comes here instead,
-              after both buttons so it can never push them below the fold. All
-              six, in a row you swipe: native scroll-snap, no script. The row
-              bleeds to the screen edge (-mx-6 / px-6) so the cut-off phone on
-              the right says there is more. */}
-          <p className="mt-10 hidden font-semibold text-[13px] text-ink/80 sm:block xl:hidden">{t(COPY.phonesCaption, locale)}</p>
-          <div className="-mx-6 mt-3 hidden sm:flex snap-x snap-mandatory scroll-px-6 gap-2.5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:-mx-10 sm:px-10 lg:-mx-16 lg:px-16 xl:hidden">
-            {PHONES.map((phone) => (
-              <Phone key={phone.href} phone={phone} locale={locale} className="w-[38%] max-w-[11rem] shrink-0 snap-start" />
-            ))}
-          </div>
+        </div>
+        {/* The booking widget is the evidence now, at every width: under the
+            buttons on a phone, the right-hand column from xl. */}
+        <div className="mt-12 w-full max-w-md xl:mt-0 xl:w-[26rem]">
+          <HeroCalls locale={locale} />
+          <BookingDemo locale={locale} />
+        </div>
         </div>
       </div>
     </section>
