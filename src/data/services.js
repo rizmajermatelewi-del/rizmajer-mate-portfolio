@@ -52,6 +52,10 @@ export const TIER_FLOORS = {
 
 export const BOOKING_SPLIT = { upfrontHuf: 149000, monthlyHuf: 14900, months: 12 }
 
+// Booking added to a site the client already has (2026-12-03 market check: rented tools embed for
+// 0–4 900 Ft/hó, so 149k + 14 900 lost; Máté went with 89k + 9 900).
+export const EXISTING_SITE = { upfrontHuf: 89000, monthlyHuf: 9900, months: 12 }
+
 /* The cheapest monthly plan, which the FAQ and the knowledge file quote. */
 export const RETAINER_HUF = 9900
 
@@ -190,11 +194,11 @@ export const SERVICE_GROUPS = [
           { hu: 'Online időpontfoglalás a meglévő oldalba építve', en: 'Online booking built into your existing site' },
           { hu: 'Emlékeztető a látogatás előtt, értékeléskérés utána', en: 'A reminder before the visit, a review request after it' },
           {
-            hu: `Utána ${forint(BOOKING_SPLIT.monthlyHuf)}/hó, ${BOOKING_SPLIT.months} hónapig: ez a foglalási csomag`,
-            en: `Then ${priceEn(BOOKING_SPLIT.monthlyHuf)} a month for ${BOOKING_SPLIT.months} months: the booking plan`,
+            hu: `Utána ${forint(EXISTING_SITE.monthlyHuf)}/hó, ${EXISTING_SITE.months} hónapig: a foglaló futtatása, emlékeztetők, értékeléskérés`,
+            en: `Then ${priceEn(EXISTING_SITE.monthlyHuf)} a month for ${EXISTING_SITE.months} months: running the booking, reminders, review requests`,
           },
         ],
-        priceHuf: BOOKING_SPLIT.upfrontHuf,
+        priceHuf: EXISTING_SITE.upfrontHuf,
         timeline: { hu: 'Átadás jellemzően 1-2 hét', en: 'Delivered in 1-2 weeks, typically' },
         demo: 'https://demo-idopontfoglalo.vercel.app',
         isNew: true,
