@@ -21,12 +21,13 @@ export const ADDONS = [
     id: 'english',
     label: { hu: 'Angol nyelvű változat is', en: 'An English version too' },
     percent: 30,
+    capHuf: 90000,
     appliesTo: [...WEB, ...SALES],
   },
   {
     id: 'copy',
     label: { hu: 'A szövegeket is én írom', en: 'I write the copy too' },
-    flatHuf: 40000,
+    flatHuf: 60000,
     appliesTo: WEB,
   },
   {
@@ -35,6 +36,8 @@ export const ADDONS = [
     percent: 25,
     appliesTo: [...WEB, ...SALES],
   },
+  /* Copy 40k → 60k and a 90k cap on a translation, 2026-12-03 market check
+     (copy 15–40k per page; HU→EN 2–3.4 Ft a character). */
   /* Added 2026-09-24 at the same hourly rate: keyword research and per-page
      SEO ~3 hours, image selection and editing ~2, a newsletter signup wired
      to Brevo or Mailchimp ~2.5, automatic invoicing ~4.5, the Google
@@ -67,6 +70,7 @@ export const ADDONS = [
     id: 'german',
     label: { hu: 'Német nyelvű változat is', en: 'A German version too' },
     percent: 30,
+    capHuf: 90000,
     appliesTo: [...WEB, ...SALES],
   },
   {
@@ -164,7 +168,7 @@ export function breakdown(ids, selectedIds = []) {
   for (const addon of addonsFor(ids)) {
     if (!selectedIds.includes(addon.id)) continue
     const base = services.filter((s) => addon.appliesTo.includes(s.id)).reduce((a, s) => a + s.priceHuf, 0)
-    lines.push({ id: addon.id, kind: 'addon', label: addon.label, huf: addon.flatHuf ?? Math.round((base * addon.percent) / 100) })
+    lines.push({ id: addon.id, kind: 'addon', label: addon.label, huf: addon.flatHuf ?? Math.min(Math.round((base * addon.percent) / 100), addon.capHuf ?? Infinity) })
   }
   const sum = lines.reduce((a, l) => a + l.huf, 0)
   return { lines, total: Math.ceil(sum / 10000) * 10000 }

@@ -45,7 +45,11 @@ import { forint, priceEn } from './fx.js'
    first yes is easy and the income is monthly. Ordering and room booking
    are bigger builds and got their own 490k. Same day, the four lighter
    custom items were cut to market (menu and reminders 149k, vouchers 190k,
-   room booking 290k): rented tools sell them for a few thousand a month. */
+   room booking 290k): rented tools sell them for a few thousand a month.
+   Later the same day a per-item check cut the rest too: ordering, repair
+   intake and the product picker 290k, the estimator 190k (Resopsy ~21k/hó,
+   MSS 9 500/hó, Airen calculator 49 900). Only the "Egyedi rendszer"
+   package keeps the 490k floor. */
 export const TIER_FLOORS = {
   intro: 240000,
   booking: 290000,
@@ -353,7 +357,7 @@ export const SERVICE_GROUPS = [
           { hu: 'Értesítés minden új rendelésről', en: 'A notification for every new order' },
           { hu: 'Rendelési lista, amit te kezelsz', en: 'An order list you run yourself' },
         ],
-        priceHuf: TIER_FLOORS.order,
+        priceHuf: 290000,
         timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
         demo: 'https://demo-napi-menu.vercel.app',
         proof: {
@@ -424,7 +428,7 @@ export const SERVICE_GROUPS = [
           { hu: 'Javítás követése munkalapszámmal', en: 'Repairs tracked by job number' },
           { hu: 'Munkalista, amit te kezelsz', en: 'A job list you run yourself' },
         ],
-        priceHuf: TIER_FLOORS.order,
+        priceHuf: 290000,
         timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
         demo: 'https://demo-javito.vercel.app',
         isNew: true,
@@ -449,7 +453,7 @@ export const SERVICE_GROUPS = [
           { hu: 'Árajánlatkérés a kiválasztott tételekkel', en: 'A quote request with the chosen items attached' },
           { hu: 'Az árakat később te is módosíthatod', en: 'Prices you can change later yourself' },
         ],
-        priceHuf: TIER_FLOORS.order,
+        priceHuf: 190000,
         timeline: { hu: 'Átadás jellemzően 2-4 hét', en: 'Delivered in 2-4 weeks, typically' },
         demo: 'https://demo-ugyved.vercel.app',
         isNew: true,
@@ -474,7 +478,7 @@ export const SERVICE_GROUPS = [
           { hu: 'Félretétel kérése, értesítés neked', en: 'Put-aside requests, with a notification to you' },
           { hu: 'Készlet, amit te frissítesz', en: 'Stock you keep up to date yourself' },
         ],
-        priceHuf: TIER_FLOORS.order,
+        priceHuf: 290000,
         timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
         demo: 'https://demo-ajandekbolt.vercel.app',
         isNew: true,

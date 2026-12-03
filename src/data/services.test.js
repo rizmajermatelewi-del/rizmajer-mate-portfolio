@@ -33,7 +33,7 @@ describe('services catalogue', () => {
     const price = (id) => ALL_SERVICES.find((s) => s.id === id).priceHuf
     expect(price('bemutatkozo')).toBe(TIER_FLOORS.intro)
     expect(price('idopontfoglalo')).toBe(TIER_FLOORS.booking)
-    expect(price('rendeles')).toBe(TIER_FLOORS.order)
+    expect(price('egyedi')).toBe(TIER_FLOORS.order)
     expect(price('szallasfoglalo')).toBe(290000)
   })
 })

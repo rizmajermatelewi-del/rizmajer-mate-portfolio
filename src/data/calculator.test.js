@@ -15,8 +15,8 @@ describe('price calculator', () => {
   it('adds percentages to the base, not to each other, and rounds up to 10 000', () => {
     // idopontfoglalo 290 000: +30% english = 87 000, +25% rush = 72 500 -> 449 500 -> 450 000
     expect(estimate('idopontfoglalo', ['english', 'rush'])).toBe(450000)
-    // bemutatkozo 240 000 + copy 40 000 = 280 000
-    expect(estimate('bemutatkozo', ['copy'])).toBe(280000)
+    // bemutatkozo 240 000 + copy 60 000 = 300 000
+    expect(estimate('bemutatkozo', ['copy'])).toBe(300000)
   })
 
   it('ignores an add-on that does not apply to the chosen service', () => {
@@ -64,10 +64,10 @@ describe('combined services', () => {
   it('sums the services, charges a flat extra once and a percentage on what it covers', async () => {
     const { breakdown } = await import('./calculator')
     // bemutatkozo 240 000 + idopontfoglalo 290 000 + napi-menu 149 000 = 679 000
-    // copy flat 40 000 once (site only); english 30% of all three = 203 700
+    // copy flat 60 000 once (site only); english 30% of all three = 203 700, capped at 90 000
     const b = breakdown(['bemutatkozo', 'idopontfoglalo', 'napi-menu'], ['copy', 'english'])
-    expect(b.lines.reduce((a, l) => a + l.huf, 0)).toBe(679000 + 40000 + 203700)
-    expect(b.total).toBe(930000)
+    expect(b.lines.reduce((a, l) => a + l.huf, 0)).toBe(679000 + 60000 + 90000)
+    expect(b.total).toBe(830000)
     expect(breakdown(['bemutatkozo', 'nincs-ilyen'])).toBeNull()
   })
 })
