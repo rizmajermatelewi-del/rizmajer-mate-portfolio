@@ -34,7 +34,7 @@ describe('services catalogue', () => {
     expect(price('bemutatkozo')).toBe(TIER_FLOORS.intro)
     expect(price('idopontfoglalo')).toBe(TIER_FLOORS.booking)
     expect(price('rendeles')).toBe(TIER_FLOORS.order)
-    expect(price('szallasfoglalo')).toBe(TIER_FLOORS.order)
+    expect(price('szallasfoglalo')).toBe(290000)
   })
 })
 

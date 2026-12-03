@@ -43,7 +43,9 @@ import { forint, priceEn } from './fx.js'
    sites 300–350k in Hungary, rented booking tools 4–12k a month): booking
    690k → 290k, with a 149k + monthly option on a 12-month contract, so the
    first yes is easy and the income is monthly. Ordering and room booking
-   are bigger builds and got their own 490k. */
+   are bigger builds and got their own 490k. Same day, the four lighter
+   custom items were cut to market (menu and reminders 149k, vouchers 190k,
+   room booking 290k): rented tools sell them for a few thousand a month. */
 export const TIER_FLOORS = {
   intro: 240000,
   booking: 290000,
@@ -330,8 +332,8 @@ export const SERVICE_GROUPS = [
     id: 'egyedi',
     title: { hu: 'Egyedi rendszerek', en: 'Custom systems' },
     intro: {
-      hu: 'Ha a foglalásnál több kell. Mindegyikhez van élő demó, és mind az egyedi rendszer induló árától számol.',
-      en: 'When you need more than booking. Each has a live demo, and each starts from the custom-system floor.',
+      hu: 'Ha a foglalásnál több kell. Mindegyikhez van élő demó; az induló ár a funkciótól függ.',
+      en: 'When you need more than booking. Each has a live demo; the starting price depends on the feature.',
     },
     items: [
       {
@@ -375,7 +377,7 @@ export const SERVICE_GROUPS = [
           { hu: 'Szerkesztés telefonról, jelszóval', en: 'Edited from your phone, behind a password' },
           { hu: 'Nyitvatartás és elérhetőség ugyanott', en: 'Opening hours and contact details on the same page' },
         ],
-        priceHuf: TIER_FLOORS.order,
+        priceHuf: 149000,
         timeline: { hu: 'Átadás jellemzően 1-2 hét', en: 'Delivered in 1-2 weeks, typically' },
         demo: 'https://demo-napi-menu.vercel.app',
       },
@@ -401,7 +403,7 @@ export const SERVICE_GROUPS = [
           en: 'In the massage demo the voucher is for minutes, and the name and note appear on the card as you type.',
         },
         demo: 'https://demo-masszazs.vercel.app',
-        priceHuf: TIER_FLOORS.order,
+        priceHuf: 190000,
         timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
         isNew: true,
       },
@@ -498,7 +500,7 @@ export const SERVICE_GROUPS = [
           { hu: 'Foglalási lista és e-mail értesítés', en: 'A booking list and an e-mail for each booking' },
           { hu: 'Ha ugyanaz a szoba portálon is fent van, a dupla foglalást kézzel kell kizárni, ezt előre megbeszéljük', en: 'If the same room is also on a portal, double bookings need ruling out by hand, and we agree how up front' },
         ],
-        priceHuf: TIER_FLOORS.order,
+        priceHuf: 290000,
         timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
         demo: 'https://demo-szallas.vercel.app',
         isNew: true,
@@ -523,7 +525,7 @@ export const SERVICE_GROUPS = [
           { hu: 'E-mail emlékeztető automatikusan', en: 'E-mail reminders, automatically' },
           { hu: 'SMS is kérhető; az üzenetek díját a szolgáltató számlázza', en: 'SMS on request; the texts are billed by the provider' },
         ],
-        priceHuf: TIER_FLOORS.order,
+        priceHuf: 149000,
         timeline: { hu: 'Átadás jellemzően 2-4 hét', en: 'Delivered in 2-4 weeks, typically' },
         demo: 'https://demo-allatorvos.vercel.app',
         isNew: true,

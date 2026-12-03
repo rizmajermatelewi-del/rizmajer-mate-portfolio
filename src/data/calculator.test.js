@@ -63,11 +63,11 @@ describe('breakdown and upkeep', () => {
 describe('combined services', () => {
   it('sums the services, charges a flat extra once and a percentage on what it covers', async () => {
     const { breakdown } = await import('./calculator')
-    // bemutatkozo 240 000 + idopontfoglalo 290 000 + napi-menu 490 000 = 1 020 000
-    // copy flat 40 000 once (site only); english 30% of all three = 306 000
+    // bemutatkozo 240 000 + idopontfoglalo 290 000 + napi-menu 149 000 = 679 000
+    // copy flat 40 000 once (site only); english 30% of all three = 203 700
     const b = breakdown(['bemutatkozo', 'idopontfoglalo', 'napi-menu'], ['copy', 'english'])
-    expect(b.lines.reduce((a, l) => a + l.huf, 0)).toBe(1020000 + 40000 + 306000)
-    expect(b.total).toBe(1370000)
+    expect(b.lines.reduce((a, l) => a + l.huf, 0)).toBe(679000 + 40000 + 203700)
+    expect(b.total).toBe(930000)
     expect(breakdown(['bemutatkozo', 'nincs-ilyen'])).toBeNull()
   })
 })
