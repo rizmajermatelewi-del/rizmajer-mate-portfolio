@@ -84,14 +84,45 @@ describe('running costs and payment', () => {
   it('offers the booking and ordering extras only where they belong', async () => {
     const { addonsFor } = await import('./calculator')
     const ids = (x) => addonsFor(x).map((a) => a.id)
-    expect(ids('idopontfoglalo')).toEqual(expect.arrayContaining(['review', 'staff', 'legal']))
+    expect(ids('idopontfoglalo')).toEqual(expect.arrayContaining(['staff', 'legal']))
+    // The booking plan runs the review request; selling it as an extra too charged twice.
+    expect(ids('idopontfoglalo')).not.toContain('review')
     expect(ids('rendeles')).toEqual(expect.arrayContaining(['delivery', 'legal']))
     expect(ids('bemutatkozo')).not.toContain('staff')
-    expect(ids('napi-menu')).not.toContain('review')
-    expect(ids('idopontfoglalo')).toEqual(expect.arrayContaining(['review', 'staff']))
     expect(ids('napi-menu')).toEqual(expect.arrayContaining(['allergens', 'qr']))
     expect(ids('napi-menu')).not.toContain('delivery')
     expect(ids('rendeles')).toContain('delivery')
     expect(ids('felujitas')).toContain('migration')
+  })
+})
+
+describe('costs after the one-off price', () => {
+  it('pays in full: two halves, no plan, first year = the build', async () => {
+    const { costs } = await import('./calculator')
+    const c = costs({ oneOffHuf: 290000, hasBooking: true })
+    expect(c.parts).toEqual([145000, 145000])
+    expect(c.monthlyHuf).toBe(0)
+    expect(c.firstYear).toBe(290000)
+  })
+
+  it('splits the booking site: 149 000 start, booking plan locked for 12 months', async () => {
+    const { costs } = await import('./calculator')
+    const c = costs({ oneOffHuf: 290000, hasBooking: true, split: true, upkeepId: null })
+    expect(c.oneOff).toBe(149000)
+    expect(c.plan.id).toBe('uzemeltetes')
+    expect(c.monthlyHuf).toBe(14900)
+    expect(c.minMonths).toBe(12)
+    expect(c.firstYear).toBe(149000 + 12 * 14900)
+    // Extras stay on the start: 290 000 + 60 000 staff → 350 000 → 209 000 start.
+    expect(costs({ oneOffHuf: 350000, hasBooking: true, split: true }).oneOff).toBe(209000)
+  })
+
+  it('ignores the split without a booking site, and adds the assistant monthly', async () => {
+    const { costs } = await import('./calculator')
+    const c = costs({ oneOffHuf: 240000, hasBooking: false, split: true, upkeepId: 'uzemeltetes-alap', assistant: true })
+    expect(c.splitOn).toBe(false)
+    expect(c.oneOff).toBe(240000)
+    expect(c.monthlyHuf).toBe(9900 + 19900)
+    expect(c.firstYear).toBe(240000 + 12 * (9900 + 19900))
   })
 })

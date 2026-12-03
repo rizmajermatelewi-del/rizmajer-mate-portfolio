@@ -1,4 +1,4 @@
-import { ALL_SERVICES } from './services.js'
+import { ALL_SERVICES, TIER_FLOORS, BOOKING_SPLIT } from './services.js'
 import { forint, priceEn } from './fx.js'
 
 /* The price calculator's arithmetic, kept out of the component so it can be
@@ -96,16 +96,8 @@ export const ADDONS = [
      a review request after the visit ~3 hours, a calendar per staff member
      ~4, an online deposit ~3, allergens on the menu ~2, a printable menu QR
      ~1, delivery zones ~4, moving the old site's content across ~3. */
-  {
-    id: 'review',
-    label: { hu: 'Google-értékelés kérése a látogatás után', en: 'A Google review request after the visit' },
-    note: {
-      hu: 'Automatikus e-mail vagy SMS a vendégnek, az értékelés linkjével.',
-      en: 'An automatic e-mail or text to the client, with the review link.',
-    },
-    flatHuf: 50000,
-    appliesTo: ['idopontfoglalo'],
-  },
+  /* The review request left the extras on 2026-12-03: the booking plan
+     (14 900 Ft/hó) runs it, and selling it here too charged for it twice. */
   {
     id: 'staff',
     label: { hu: 'Több munkatárs vagy szék, külön naptárral', en: 'Several staff or chairs, each with a calendar' },
@@ -201,6 +193,33 @@ export const paymentSplit = (huf) => {
 }
 
 export const perMonth = (huf) => ({ hu: `${forint(huf)}/hó`, en: `${priceEn(huf)} a month` })
+
+/* Everything after the one-off estimate, in one place so the summary and
+   the quote line can never disagree (2026-12-03).
+   - split: the booking site's smaller start (BOOKING_SPLIT) instead of the
+     full floor, with the booking plan locked in for the contract months.
+   - assistant: the online assistant, monthly, on top of any plan.
+   oneOffHuf is the rounded estimate the calculator already shows. */
+export const ASSISTANT = ALL_SERVICES.find((s) => s.id === 'asszisztens')
+export const BOOKING_PLAN_ID = 'uzemeltetes'
+export function costs({ oneOffHuf, hasBooking, split = false, upkeepId = null, assistant = false }) {
+  const splitOn = Boolean(hasBooking && split)
+  const oneOff = splitOn ? oneOffHuf - (TIER_FLOORS.booking - BOOKING_SPLIT.upfrontHuf) : oneOffHuf
+  const plan = UPKEEP.find((u) => u.id === (splitOn ? BOOKING_PLAN_ID : upkeepId)) ?? null
+  const monthly = [plan, assistant ? ASSISTANT : null].filter(Boolean)
+  const monthlyHuf = monthly.reduce((a, s) => a + s.priceHuf, 0)
+  return {
+    splitOn,
+    deferredHuf: oneOffHuf - oneOff,
+    oneOff,
+    parts: paymentSplit(oneOff),
+    plan,
+    monthly,
+    monthlyHuf,
+    minMonths: splitOn ? BOOKING_SPLIT.months : 0,
+    firstYear: oneOff + 12 * monthlyHuf,
+  }
+}
 
 /* "4 900 Ft–12 900 Ft/hó" as a { hu, en } pair, for the build-or-subscribe
    table. Here rather than in the component so that the Hungarian suffixes

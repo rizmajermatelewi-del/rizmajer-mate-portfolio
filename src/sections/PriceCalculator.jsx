@@ -4,9 +4,9 @@ import {
   Gift, Globe, Languages, Paintbrush, Sparkles, Star, UtensilsCrossed, Wrench,
   ChevronDown,
 } from 'lucide-react'
-import { SERVICE_GROUPS, priceLabel, isDiscounted, saleHuf, LAUNCH_OFFER } from '../data/services'
+import { SERVICE_GROUPS, priceLabel, isDiscounted, saleHuf, LAUNCH_OFFER, BOOKING_SPLIT } from '../data/services'
 import {
-  CALC_SERVICES, SITE_KINDS, MENU_KINDS, addonsFor, breakdown, UPKEEP, perMonth, hostingLabel, paymentSplit, PAYMENT,
+  CALC_SERVICES, SITE_KINDS, MENU_KINDS, addonsFor, breakdown, UPKEEP, perMonth, hostingLabel, PAYMENT, costs, ASSISTANT, BOOKING_PLAN_ID,
 } from '../data/calculator'
 import { forint, priceEn } from '../data/fx'
 import { t } from '../i18n/t'
@@ -51,6 +51,30 @@ const COPY = {
   hosting: { hu: 'Domain és tárhely, a szolgáltatónak', en: 'Domain and hosting, paid to the provider' },
   cta: { hu: 'Ajánlatot kérek erre', en: 'Get a quote for this' },
   estimateWord: { hu: 'becslés', en: 'estimate' },
+  /* Added 2026-12-03 with the split booking offer and the assistant. */
+  payHow: { hu: 'Hogyan fizetnél az időpontfoglalóért?', en: 'How would you pay for the booking site?' },
+  payFull: { hu: 'Egyben', en: 'In full' },
+  payFullNote: { hu: 'A díj fele induláskor, fele átadáskor.', en: 'Half when work starts, half on handover.' },
+  paySplit: { hu: 'Kisebb induló díjjal', en: 'A smaller start' },
+  paySplitNote: {
+    hu: `${forint(BOOKING_SPLIT.upfrontHuf)} + ${forint(BOOKING_SPLIT.monthlyHuf)}/hó, ${BOOKING_SPLIT.months} hónapig biztosan; a foglalási csomag benne van.`,
+    en: `${priceEn(BOOKING_SPLIT.upfrontHuf)} plus ${priceEn(BOOKING_SPLIT.monthlyHuf)} a month for at least ${BOOKING_SPLIT.months} months; the booking plan is included.`,
+  },
+  splitPlan: {
+    hu: 'A havidíjban a foglalási csomag van: a rendszer fut, emlékeztető és értékeléskérés megy, és figyelek az oldalra.',
+    en: 'The monthly fee is the booking plan: the system keeps running, reminders and review requests go out, and I keep an eye on the site.',
+  },
+  recommended: { hu: 'Ajánlott', en: 'Recommended' },
+  extrasMonthly: { hu: 'Havidíjas kiegészítő', en: 'A monthly extra' },
+  assistantNote: {
+    hu: 'Árakra, szabad időpontokra és nyitvatartásra válaszol a weboldalon, éjjel is.',
+    en: 'Answers prices, free slots and opening hours on your site, at night too.',
+  },
+  startTotal: { hu: 'Induló díj, becslés', en: 'Start fee, estimate' },
+  monthlyTotal: { hu: 'Havidíj összesen', en: 'Monthly, in total' },
+  minTerm: (n) => ({ hu: `legalább ${n} hónapig`, en: `for at least ${n} months` }),
+  splitWord: { hu: 'kisebb induló díjjal, havidíjjal', en: 'smaller start, monthly fee' },
+  deferred: { hu: 'Ebből a havidíjban, 12 hónap alatt', en: 'Of this, spread over the monthly fee' },
 }
 
 const ICONS = {
@@ -149,14 +173,16 @@ export default function PriceCalculator({ locale, onQuote }) {
   /* The extras specific to the chosen service come first: SMS reminders
      matter more to a booking system than a blog does. */
   const addons = addonsFor(serviceIds).sort((a, b) => a.appliesTo.length - b.appliesTo.length)
-  const upkeep = UPKEEP.find((u) => u.id === upkeepId) ?? null
+  const [split, setSplit] = useState(false)
+  const [assistant, setAssistant] = useState(false)
   const empty = serviceIds.length === 0
+  const hasBooking = serviceIds.includes('idopontfoglalo')
   const { lines, total } = breakdown(serviceIds, picked) ?? { lines: [], total: 0 }
   const discounted = services.some(isDiscounted)
   const finalHuf = discounted ? saleHuf(total) : total
-  const rolling = useRollingNumber(finalHuf)
-  const monthlyHuf = upkeep?.priceHuf ?? 0
-  const firstYear = useRollingNumber(finalHuf + 12 * monthlyHuf)
+  const c = costs({ oneOffHuf: finalHuf, hasBooking, split, upkeepId, assistant })
+  const rolling = useRollingNumber(c.oneOff)
+  const firstYear = useRollingNumber(c.firstYear)
 
   /* Toggles a service; a kind of site replaces any other kind. */
   function toggleService(id) {
@@ -177,8 +203,9 @@ export default function PriceCalculator({ locale, onQuote }) {
   function quoteName() {
     const line = (loc) => {
       const parts = addons.filter((a) => picked.includes(a.id)).map((a) => t(a.label, loc))
-      if (upkeep) parts.push(`${t(upkeep.name, loc)} (${t(perMonth(upkeep.priceHuf), loc)})`)
-      const price = t(priceLabel({ priceHuf: finalHuf }), loc)
+      for (const m of c.monthly) parts.push(`${t(m.name, loc)} (${t(perMonth(m.priceHuf), loc)})`)
+      if (c.splitOn) parts.push(t(COPY.splitWord, loc))
+      const price = t(priceLabel({ priceHuf: c.oneOff }), loc)
       return `${services.map((s) => t(s.name, loc)).join(' + ')}${parts.length ? ` + ${parts.join(', ')}` : ''} (${t(COPY.estimateWord, loc)}: ${price})`
     }
     return { hu: line('hu'), en: line('en') }
@@ -307,25 +334,78 @@ export default function PriceCalculator({ locale, onQuote }) {
           )}
 
           {step === 2 && (
-            <div className="mt-4">
-                <p className="text-sm text-muted">{t(COPY.upkeepIntro, locale)}</p>
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                  <ChoiceCard type="radio" name="calc-upkeep" checked={upkeepId === null} onChange={() => setUpkeepId(null)}>
-                    <span className="pr-6">
-                      <span className="block font-semibold leading-snug">{t(COPY.noUpkeep, locale)}</span>
-                      <span className="block text-[13px] text-muted mt-0.5">{t(COPY.noUpkeepNote, locale)}</span>
-                    </span>
-                  </ChoiceCard>
-                  {UPKEEP.map((u) => (
-                    <ChoiceCard key={u.id} type="radio" name="calc-upkeep" checked={upkeepId === u.id} onChange={() => setUpkeepId(u.id)}>
+            <div className="mt-4 space-y-7">
+              {/* Only a booking site has the smaller-start option (2026-12-03). */}
+              {hasBooking && (
+                <div>
+                  <p className="text-sm text-muted">{t(COPY.payHow, locale)}</p>
+                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                    <ChoiceCard type="radio" name="calc-pay" checked={!split} onChange={() => setSplit(false)}>
                       <span className="pr-6">
-                        <span className="block font-semibold leading-snug">{t(u.name, locale)}</span>
-                        <span className="block text-[13px] text-ink/90 mt-0.5">{t(perMonth(u.priceHuf), locale)}</span>
-                        <span className="block text-[13px] text-muted mt-1 leading-snug">{t(u.timeline, locale)}</span>
+                        <span className="block font-semibold leading-snug">{t(COPY.payFull, locale)}</span>
+                        <span className="block text-[13px] text-muted mt-0.5 leading-snug">{t(COPY.payFullNote, locale)}</span>
                       </span>
                     </ChoiceCard>
-                  ))}
+                    <ChoiceCard type="radio" name="calc-pay" checked={split} onChange={() => setSplit(true)}>
+                      <span className="pr-6">
+                        <span className="block font-semibold leading-snug">{t(COPY.paySplit, locale)}</span>
+                        <span className="block text-[13px] text-muted mt-0.5 leading-snug">{t(COPY.paySplitNote, locale)}</span>
+                      </span>
+                    </ChoiceCard>
+                  </div>
                 </div>
+              )}
+
+              <div>
+                {c.splitOn ? (
+                  <p className="rounded-2xl border border-primary bg-primary/10 p-4 text-sm text-ink leading-relaxed">
+                    <span className="block font-semibold">{t(c.plan.name, locale)} · {t(perMonth(c.plan.priceHuf), locale)}</span>
+                    <span className="block text-[13px] text-muted mt-1">{t(COPY.splitPlan, locale)}</span>
+                  </p>
+                ) : (
+                  <>
+                    <p className="text-sm text-muted">{t(COPY.upkeepIntro, locale)}</p>
+                    <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                      <ChoiceCard type="radio" name="calc-upkeep" checked={upkeepId === null} onChange={() => setUpkeepId(null)}>
+                        <span className="pr-6">
+                          <span className="block font-semibold leading-snug">{t(COPY.noUpkeep, locale)}</span>
+                          <span className="block text-[13px] text-muted mt-0.5">{t(COPY.noUpkeepNote, locale)}</span>
+                        </span>
+                      </ChoiceCard>
+                      {UPKEEP.map((u) => (
+                        <ChoiceCard key={u.id} type="radio" name="calc-upkeep" checked={upkeepId === u.id} onChange={() => setUpkeepId(u.id)}>
+                          <span className="pr-6">
+                            <span className="flex flex-wrap items-center gap-2 font-semibold leading-snug">
+                              {t(u.name, locale)}
+                              {hasBooking && u.id === BOOKING_PLAN_ID && (
+                                <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-white">{t(COPY.recommended, locale)}</span>
+                              )}
+                            </span>
+                            <span className="block text-[13px] text-ink/90 mt-0.5">{t(perMonth(u.priceHuf), locale)}</span>
+                            <span className="block text-[13px] text-muted mt-1 leading-snug">{t(u.problem, locale)}</span>
+                          </span>
+                        </ChoiceCard>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {ASSISTANT && (
+                <div>
+                  <p className="text-sm text-muted">{t(COPY.extrasMonthly, locale)}</p>
+                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                    <ChoiceCard type="checkbox" name="calc-assistant" checked={assistant} onChange={() => setAssistant(!assistant)}>
+                      <Sparkles className="h-5 w-5 shrink-0 text-primary mt-0.5" aria-hidden="true" />
+                      <span className="pr-6">
+                        <span className="block font-semibold leading-snug">{t(ASSISTANT.name, locale)}</span>
+                        <span className="block text-[13px] text-ink/90 mt-0.5">+{t(perMonth(ASSISTANT.priceHuf), locale)}</span>
+                        <span className="block text-[13px] text-muted mt-1 leading-snug">{t(COPY.assistantNote, locale)}</span>
+                      </span>
+                    </ChoiceCard>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </fieldset>
@@ -376,6 +456,12 @@ export default function PriceCalculator({ locale, onQuote }) {
               </span>
             </li>
           ))}
+          {c.splitOn && (
+            <li className="flex items-baseline justify-between gap-3">
+              <span className="text-primary-dark font-semibold">{t(COPY.deferred, locale)}</span>
+              <span className="text-primary-dark tabular-nums whitespace-nowrap">{t(minus(c.deferredHuf), locale)}</span>
+            </li>
+          )}
           {discounted && (
             <li className="flex items-baseline justify-between gap-3">
               <span className="text-primary-dark font-semibold">
@@ -387,7 +473,7 @@ export default function PriceCalculator({ locale, onQuote }) {
         </ul>
 
         <div className="mt-4 border-t border-divider pt-4">
-          <p className="text-[13px] text-muted">{t(COPY.total, locale)}</p>
+          <p className="text-[13px] text-muted">{t(c.splitOn ? COPY.startTotal : COPY.total, locale)}</p>
           {discounted && (
             <p className="text-sm text-muted mt-0.5">
               <s>{t(fmt(total), locale)}</s>
@@ -395,7 +481,7 @@ export default function PriceCalculator({ locale, onQuote }) {
           )}
           {/* The visible figure rolls; screen readers get only the settled
               total, not every number it passes through on the way. */}
-          <span className="sr-only" aria-live="polite">{t(fmt(finalHuf), locale)}</span>
+          <span className="sr-only" aria-live="polite">{t(fmt(c.oneOff), locale)}</span>
           <p className="flex flex-wrap items-center gap-2">
             <span aria-hidden="true" className="font-display font-extrabold text-[1.75rem] leading-tight whitespace-nowrap text-warm tabular-nums">
               {t(fmt(rolling), locale)}
@@ -406,7 +492,7 @@ export default function PriceCalculator({ locale, onQuote }) {
               </span>
             )}
           </p>
-          <p className="text-[12px] text-muted mt-0.5">{t(COPY.rounded, locale)}</p>
+          {!c.splitOn && <p className="text-[12px] text-muted mt-0.5">{t(COPY.rounded, locale)}</p>}
           {/* One service has one delivery time; for a combination the honest
               answer comes with the written quote. */}
           {services.length === 1 && services[0].timeline && (
@@ -421,7 +507,7 @@ export default function PriceCalculator({ locale, onQuote }) {
           {[COPY.upfront, COPY.onHandover].map((label, i) => (
             <p key={i} className="flex items-baseline justify-between gap-3">
               <span className="text-ink/90">{t(label, locale)}</span>
-              <span className="text-ink tabular-nums whitespace-nowrap">{t(fmt(paymentSplit(finalHuf)[i]), locale)}</span>
+              <span className="text-ink tabular-nums whitespace-nowrap">{t(fmt(c.parts[i]), locale)}</span>
             </p>
           ))}
         </div>
@@ -433,12 +519,21 @@ export default function PriceCalculator({ locale, onQuote }) {
           </p>
         </div>
 
-        {upkeep && (
+        {c.monthly.length > 0 && (
           <div className="mt-4 border-t border-divider pt-4 space-y-1.5 text-[13px]">
-            <p className="flex items-baseline justify-between gap-3">
-              <span className="text-ink/90">{t(upkeep.name, locale)}</span>
-              <span className="text-muted tabular-nums whitespace-nowrap">+{t(perMonth(upkeep.priceHuf), locale)}</span>
-            </p>
+            {c.monthly.map((m) => (
+              <p key={m.id} className="flex items-baseline justify-between gap-3">
+                <span className="text-ink/90">{t(m.name, locale)}</span>
+                <span className="text-muted tabular-nums whitespace-nowrap">+{t(perMonth(m.priceHuf), locale)}</span>
+              </p>
+            ))}
+            {c.monthly.length > 1 && (
+              <p className="flex items-baseline justify-between gap-3">
+                <span className="text-ink/90">{t(COPY.monthlyTotal, locale)}</span>
+                <span className="text-ink tabular-nums whitespace-nowrap">{t(perMonth(c.monthlyHuf), locale)}</span>
+              </p>
+            )}
+            {c.minMonths > 0 && <p className="text-[12px] text-muted">{t(COPY.minTerm(c.minMonths), locale)}</p>}
             <p className="flex items-baseline justify-between gap-3">
               <span className="font-semibold text-ink">{t(COPY.firstYear, locale)}</span>
               <span className="font-semibold text-ink tabular-nums whitespace-nowrap">{t(fmt(firstYear), locale)}</span>
