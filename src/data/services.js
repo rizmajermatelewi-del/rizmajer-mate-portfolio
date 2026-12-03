@@ -107,17 +107,24 @@ export const LAUNCH_NOTE = {
 }
 
 export const SERVICE_GROUPS = [
+  /* Packages, not a catalogue (2026-12-03, Máté: "try to do simple packages, we might not even need a
+     calculator"; "legyen -tól, és majd abból számolunk"). Every price is a starting price; the written
+     quote is worked out from it with calculator.js, which OS/quotes/ajanlat.mjs still imports. The old
+     one-off offers that had a demo live on under Egyedi rendszerek, all from the same floor; the rest
+     (cégoldal, Google-profil, akadálymentesítés, többnyelvű, domain, felújítás, értékelés, átvilágítás)
+     are in git history: the packages cover them or the booking plan runs them. */
   {
-    id: 'weboldalak',
-    title: { hu: 'Találjanak meg', en: 'Get found' },
+    id: 'csomagok',
+    title: { hu: 'Csomagok', en: 'Packages' },
     intro: {
-      hu: 'Ha az a gond, hogy nem találnak meg, vagy amit találnak, az nem mutat jól.',
-      en: 'When the problem is that people cannot find you, or what they find does not do you justice.',
+      hu: 'Három csomag, és egy kiegészítés annak, akinek már van oldala. Induló árak: a végleges árat a funkciók alapján, írásban számoljuk ki.',
+      en: 'Three packages, plus an add-on for anyone who already has a site. Starting prices: the final one is worked out from the features, in writing.',
     },
+    showAll: true,
     items: [
       {
         id: 'bemutatkozo',
-        name: { hu: 'Bemutatkozó weboldal', en: 'Introductory website' },
+        name: { hu: 'Weboldal', en: 'Website' },
         problem: {
           hu: 'Egy oldal, ami telefonon azonnal betölt, megmondja, mit csinálsz és hol, és egy koppintással hívható.',
           en: 'One page that loads instantly on a phone, says what you do and where, and can be called with one tap.',
@@ -129,8 +136,8 @@ export const SERVICE_GROUPS = [
         includes: [
           { hu: 'Egyedi megjelenés, mobilon is', en: 'A design of your own, on a phone too' },
           { hu: 'Kapcsolatfelvétel, ami a postafiókodba jön', en: 'An enquiry form that lands in your inbox' },
-          { hu: 'Alap keresőoptimalizálás, hogy megtaláljanak', en: 'The search basics, so people find you' },
-          { hu: 'Élesítés és átadás', en: 'Put live and handed over' },
+          { hu: 'Alap keresőoptimalizálás, Google-cégprofil összekötve', en: 'The search basics, your Google profile linked' },
+          { hu: 'Domain, tárhely és SSL beállítva, élesítés és átadás', en: 'Domain, hosting and SSL set up, put live and handed over' },
         ],
         priceHuf: TIER_FLOORS.intro,
         timeline: { hu: 'Átadás jellemzően 1-2 hét', en: 'Delivered in 1-2 weeks, typically' },
@@ -141,161 +148,19 @@ export const SERVICE_GROUPS = [
         },
       },
       {
-        id: 'cegoldal',
-        name: { hu: 'Többoldalas céges oldal', en: 'Multi-page business site' },
-        problem: {
-          hu: 'Külön oldal minden szolgáltatásodnak, árak, galéria és elérhetőség, úgyhogy aki keres, a konkrét kérdésére talál választ, nem csak egy névjegyre.',
-          en: 'A page for each of your services, prices, a gallery and contact details, so people searching find the answer to their actual question, not just a business card.',
-        },
-        forWho: {
-          hu: 'Annak, akinek több szolgáltatása van, mint amennyi egy oldalra kényelmesen ráfér.',
-          en: 'For anyone with more services than fit comfortably on one page.',
-        },
-        includes: [
-          { hu: 'Több aloldal egyedi megjelenéssel, mobilon is', en: 'Several pages with a design of your own, on a phone too' },
-          { hu: 'Szövegek, árak és képek, amiket te is módosíthatsz', en: 'Text, prices and images you can change yourself' },
-          { hu: 'Keresőoptimalizálás oldalanként', en: 'Search basics on every page' },
-          { hu: 'Élesítés és átadás', en: 'Put live and handed over' },
-        ],
-        priceHuf: 420000,
-        timeline: { hu: 'Átadás jellemzően 2-4 hét', en: 'Delivered in 2-4 weeks, typically' },
-        demo: 'https://demo-szerviz.vercel.app',
-        isNew: true,
-      },
-      {
-        id: 'google',
-        name: { hu: 'Google-cégprofil és helyi keresés', en: 'Google Business Profile and local search' },
-        problem: {
-          hu: 'Ha valaki rákeres a szakmádra a környéken, a térképen te is ott legyél, helyes nyitvatartással, képekkel és egy koppintással hívható számmal.',
-          en: 'When someone searches for your trade nearby, you show up on the map too, with the right opening hours, photos and a number they can call with one tap.',
-        },
-        forWho: {
-          hu: 'Helyi vállalkozásnak, amelyiknek nincs Google-profilja, vagy évek óta nem nyúlt hozzá.',
-          en: 'For a local business with no Google profile, or one nobody has touched in years.',
-        },
-        includes: [
-          { hu: 'Profil létrehozása vagy rendbetétele', en: 'Profile created or put right' },
-          { hu: 'Kategóriák, nyitvatartás, képek, leírás', en: 'Categories, opening hours, photos, description' },
-          { hu: 'Összekötés a weboldaladdal', en: 'Linked to your website' },
-        ],
-        priceHuf: 60000,
-        priceUnit: 'flat',
-        timeline: { hu: 'Jellemzően néhány nap, plusz a Google ellenőrzése', en: 'Usually a few days, plus Google\'s own verification' },
-        isNew: true,
-      },
-      {
-        id: 'akadalymentesites',
-        name: { hu: 'Akadálymentesítés', en: 'Accessibility fixes' },
-        problem: {
-          hu: 'A meglévő oldaladat használhatóvá teszem annak is, aki rosszul lát, csak billentyűzettel vagy felolvasóval böngészik. 2025 óta az európai akadálymentességi szabály több szolgáltatásnál és webshopnál ezt elő is írja.',
-          en: 'I make your existing site usable for people with poor sight, or who browse by keyboard or screen reader only. Since 2025 the European Accessibility Act requires it for several kinds of service and online shop.',
-        },
-        forWho: {
-          hu: 'Annak, aki online értékesít vagy foglaltat, és tudni akarja, megfelel-e. Ha nem tudod, az átvilágítás megmondja.',
-          en: 'For anyone selling or taking bookings online who wants to know whether they comply. If you are unsure, the audit tells you.',
-        },
-        includes: [
-          { hu: 'Ellenőrzés a WCAG 2.2 AA szint szerint', en: 'Checked against WCAG 2.2 level AA' },
-          { hu: 'Kontraszt, billentyűzetes és felolvasós használat javítása', en: 'Contrast, keyboard and screen-reader use fixed' },
-          { hu: 'Akadálymentességi nyilatkozat a weboldalra', en: 'An accessibility statement for the site' },
-        ],
-        proof: {
-          hu: 'Ez az oldal, amit most olvasol: billentyűzettel végigjárható, és a Lighthouse akadálymentességi pontszáma 100.',
-          en: 'This page you are reading: fully keyboard operable, with a Lighthouse accessibility score of 100.',
-        },
-        priceHuf: 150000,
-        timeline: { hu: 'Átadás jellemzően 1-3 hét', en: 'Delivered in 1-3 weeks, typically' },
-        isNew: true,
-      },
-      {
-        id: 'tobbnyelvu',
-        name: { hu: 'Többnyelvű weboldal', en: 'Multilingual website' },
-        problem: {
-          hu: 'A külföldi vendég vagy ügyfél a saját nyelvén olvassa az oldaladat, és a Google is az ő nyelvén mutatja meg neki.',
-          en: 'Foreign guests and customers read your site in their own language, and Google shows it to them in that language too.',
-        },
-        forWho: {
-          hu: 'Szállásnak, étteremnek, szolgáltatónak turistás környéken vagy külföldi ügyfelekkel.',
-          en: 'For guesthouses, restaurants and services in tourist areas or with foreign customers.',
-        },
-        includes: [
-          { hu: 'Magyar és angol változat, kérésre német is', en: 'Hungarian and English, German on request' },
-          { hu: 'Nyelvenként külön cím, hogy a Google jól indexelje', en: 'A separate address per language, so Google indexes each one' },
-          { hu: 'Nyelvváltó, ami az aktuális oldalon marad', en: 'A language switch that stays on the page you are on' },
-        ],
-        proof: {
-          hu: 'Ez az oldal is magyarul és angolul fut, nyelvenként külön címen.',
-          en: 'This site runs in Hungarian and English too, each at its own address.',
-        },
-        priceHuf: 320000,
-        timeline: { hu: 'Átadás jellemzően 2-3 hét', en: 'Delivered in 2-3 weeks, typically' },
-        isNew: true,
-      },
-      {
-        id: 'domain-email',
-        name: { hu: 'Domain és céges e-mail', en: 'Domain and company e-mail' },
-        problem: {
-          hu: 'Saját domain a te nevedre, és egy info@ cím gmailes helyett, ami megbízhatóbbnak tűnik a levelek címzettjeinek.',
-          en: 'Your own domain in your name, and an info@ address instead of a Gmail one, which looks more trustworthy to the people you write to.',
-        },
-        forWho: {
-          hu: 'Annak, aki még gmailes címről ír az ügyfeleknek, vagy nem tudja, kinek a nevén van a domainje.',
-          en: 'For anyone still writing to customers from a Gmail address, or unsure whose name their domain is in.',
-        },
-        includes: [
-          { hu: 'Domain regisztrálása vagy átvétele a te nevedre', en: 'The domain registered or moved into your name' },
-          { hu: 'Céges e-mail beállítása telefonra és gépre', en: 'Company e-mail set up on phone and computer' },
-          { hu: 'Beállítások, hogy a leveleid ne a spamben landoljanak', en: 'Settings so your mail does not land in spam' },
-        ],
-        priceHuf: 30000,
-        priceUnit: 'flat',
-        timeline: { hu: 'Jellemzően 1-2 nap', en: 'Usually 1-2 days' },
-        isNew: true,
-      },
-
-      {
-        id: 'felujitas',
-        name: { hu: 'Meglévő weboldal felújítása', en: 'Overhauling the site you have' },
-        problem: {
-          hu: 'A meglévő oldalad marad, csak működni fog: gyorsan betölt, és a fontos gomb ott lesz, ahol keresik.',
-          en: 'You keep the site you have, it just starts working: quick to load, and the button that matters where people look for it.',
-        },
-        forWho: {
-          hu: 'Akkor éri meg, ha a tartalom és a megjelenés alapvetően jó. Ha nem, azt az átvilágításban megmondom, és inkább újat javaslok.',
-          en: 'Worth doing when the content and the look are basically sound. If they are not, I say so in the audit and suggest building new instead.',
-        },
-        includes: [
-          { hu: 'Gyorsítás, mobilos javítások', en: 'Speed and phone fixes' },
-          { hu: 'A fontos gombok és űrlapok rendbetétele', en: 'The buttons and forms that matter, put right' },
-          { hu: 'Az átvilágításban talált hibák javítása', en: 'The problems the audit found, fixed' },
-        ],
-        priceHuf: 150000,
-        timeline: { hu: 'Átadás jellemzően 1-2 hét', en: 'Delivered in 1-2 weeks, typically' },
-      },
-    ],
-  },
-  {
-    id: 'eladas',
-    title: { hu: 'Kevesebb telefon', en: 'Fewer phone calls' },
-    intro: {
-      hu: 'Ha a foglalás, a rendelés vagy a fizetés ma telefonon, üzenetben és kézzel megy.',
-      en: 'When bookings, orders or payments run by phone, by message and by hand today.',
-    },
-    items: [
-      {
         id: 'idopontfoglalo',
-        name: { hu: 'Időpontfoglaló', en: 'Appointment booking' },
+        name: { hu: 'Foglalós weboldal', en: 'Website with booking' },
         problem: {
-          hu: 'A vendég maga választ szolgáltatást és szabad időpontot, te pedig egy listában látod, ki jön és mikor.',
-          en: 'Customers pick a service and a free slot themselves, and you see who is coming and when in one list.',
+          hu: 'A weboldal, amin a vendég maga választ szolgáltatást és szabad időpontot, emlékeztetőt kap, te pedig egy listában látod, ki jön és mikor.',
+          en: 'The website where customers pick a service and a free slot themselves and get a reminder, and you see who is coming and when in one list.',
         },
         forWho: {
           hu: 'Annak, aki a telefonálgatást, az üzenetváltást és a kézi időpont-felvételt szeretné kiváltani.',
           en: 'For anyone who wants to stop taking bookings by phone, by message, and by hand.',
         },
         includes: [
-          { hu: 'Online időpontfoglalás, automatikus e-mail értesítéssel', en: 'Booking online, with e-mail notifications sent automatically' },
-          { hu: 'Adminfelület, amit te is használsz', en: 'An admin screen you will actually use' },
+          { hu: 'Minden, ami a weboldal csomagban, plusz online foglalás adminnal', en: 'Everything in the website package, plus online booking with an admin' },
+          { hu: 'Emlékeztető a látogatás előtt, értékeléskérés utána', en: 'A reminder before the visit, a review request after it' },
           { hu: 'Kapacitás- és időpontkezelés, hogy ne legyen ütközés', en: 'Capacity and slot handling, so nothing collides' },
           {
             hu: `Vagy ${forint(BOOKING_SPLIT.upfrontHuf)} + ${forint(BOOKING_SPLIT.monthlyHuf)}/hó, ${BOOKING_SPLIT.months} hónapos szerződéssel, a foglalási csomaggal együtt`,
@@ -311,302 +176,59 @@ export const SERVICE_GROUPS = [
         },
       },
       {
-        id: 'napi-menu',
-        name: { hu: 'Napi menü a weboldalon', en: 'A daily menu on your site' },
+        id: 'foglalo-meglevo',
+        name: { hu: 'Foglaló a meglévő oldalra', en: 'Booking for the site you have' },
         problem: {
-          hu: 'A mai menü és az árak a weboldaladon, nem egy lefotózott papírlapon. Reggel telefonról beírod, és a vendég már látja.',
-          en: 'Today\'s menu and prices on your site rather than on a photographed sheet of paper. You type it in from your phone in the morning, and guests see it straight away.',
+          hu: 'Van már weboldalad, csak a foglalás hiányzik róla. Beépítem, és a vendég ott foglal, ahol most is keres.',
+          en: 'You already have a site and only booking is missing. I add it, and customers book where they already look.',
         },
         forWho: {
-          hu: 'Büfének, étteremnek, ahol naponta változik a kínálat, de a rendelés továbbra is telefonon vagy helyben megy.',
-          en: 'For a buffet or restaurant whose offer changes daily, where orders still come by phone or at the counter.',
+          hu: 'Annak, akinek jó az oldala, de az időpontokat ma telefonon és üzenetben egyezteti.',
+          en: 'For anyone whose site is fine but who still books by phone and message today.',
         },
         includes: [
-          { hu: 'Mai és heti menü, amit te szerkesztesz', en: 'Today\'s and this week\'s menu, edited by you' },
-          { hu: 'Szerkesztés telefonról, jelszóval', en: 'Edited from your phone, behind a password' },
-          { hu: 'Nyitvatartás és elérhetőség ugyanott', en: 'Opening hours and contact details on the same page' },
+          { hu: 'Online időpontfoglalás a meglévő oldalba építve', en: 'Online booking built into your existing site' },
+          { hu: 'Emlékeztető a látogatás előtt, értékeléskérés utána', en: 'A reminder before the visit, a review request after it' },
+          {
+            hu: `Utána ${forint(BOOKING_SPLIT.monthlyHuf)}/hó, ${BOOKING_SPLIT.months} hónapig: ez a foglalási csomag`,
+            en: `Then ${priceEn(BOOKING_SPLIT.monthlyHuf)} a month for ${BOOKING_SPLIT.months} months: the booking plan`,
+          },
         ],
-        priceHuf: 350000,
+        priceHuf: BOOKING_SPLIT.upfrontHuf,
         timeline: { hu: 'Átadás jellemzően 1-2 hét', en: 'Delivered in 1-2 weeks, typically' },
-        demo: 'https://demo-napi-menu.vercel.app',
+        demo: 'https://demo-idopontfoglalo.vercel.app',
+        isNew: true,
       },
       {
-        id: 'rendeles',
-        name: { hu: 'Rendelésfelvétel', en: 'Taking orders online' },
+        id: 'egyedi',
+        name: { hu: 'Egyedi rendszer', en: 'A system of your own' },
         problem: {
-          hu: 'A napi menü mellé a rendelés is a weboldaladon érkezik be, nem telefonon és Messengeren szétszórva.',
-          en: 'Beyond the daily menu, orders come in on your site too, rather than scattered across phone calls and Messenger.',
+          hu: 'Ha a foglalásnál több kell: rendelés, utalvány, árkalkulátor, szervizfelvétel vagy termékkatalógus saját adminnal.',
+          en: 'When you need more than booking: orders, vouchers, a price estimator, repair intake or a product catalogue with your own admin.',
         },
         forWho: {
-          hu: 'Büfének, étteremnek, cukrászdának, ahol a telefonos rendelés már elviszi a napot.',
-          en: 'For a buffet, restaurant or bakery where phone orders already eat up the day.',
+          hu: 'Annak, akinek a szabályai nem férnek bele egy dobozos megoldásba. Példák élő demóval az Egyedi rendszerek fülön.',
+          en: 'For anyone whose rules do not fit an off-the-shelf tool. Examples with live demos under Custom systems.',
         },
         includes: [
-          { hu: 'Minden, ami a napi menüben', en: 'Everything in the daily menu' },
-          { hu: 'Rendelésfelvétel vagy előrendelés', en: 'Orders or pre-orders taken online' },
-          { hu: 'Értesítés minden új rendelésről', en: 'A notification for every new order' },
-          { hu: 'Rendelési lista, amit te kezelsz', en: 'An order list you run yourself' },
+          { hu: 'Minden, ami a weboldal csomagban', en: 'Everything in the website package' },
+          { hu: 'A te folyamatodra épített funkció, saját adminfelülettel', en: 'A feature built around your process, with your own admin' },
+          { hu: 'Fix ár írásban, a funkciók alapján számolva', en: 'A fixed price in writing, worked out from the features' },
         ],
         priceHuf: TIER_FLOORS.order,
         timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
-        demo: 'https://demo-napi-menu.vercel.app',
-        proof: {
-          hu: 'A bemutatóban átvételi időt csak annyira előre ad, amennyi a konyhának kell, és a pult nézetben látod a blokkot.',
-          en: 'In the demo, pickup times start only as early as the kitchen needs, and the counter view shows the slip.',
-        },
-      },
-      {
-        id: 'szallasfoglalo',
-        name: { hu: 'Közvetlen szállásfoglalás', en: 'Direct booking for your rooms' },
-        problem: {
-          hu: 'A vendég a saját oldaladon látja a szabad szobákat és a végösszeget, és ott is foglal, nem egy portálon, ami minden foglalásból jutalékot visz.',
-          en: 'Guests see the free rooms and the full price on your own site and book there, not on a portal that takes a commission on every stay.',
-        },
-        forWho: {
-          hu: 'Vendégháznak, panziónak, apartmannak, amelyik a foglalásai nagy részét ma portálon keresztül kapja.',
-          en: 'For a guesthouse, B&B or apartment that gets most of its bookings through a portal today.',
-        },
-        includes: [
-          { hu: 'Szabad szobák a kiválasztott napokra', en: 'Free rooms for the chosen dates' },
-          { hu: 'Végösszeg idegenforgalmi adóval együtt', en: 'The full price, tourist tax included' },
-          { hu: 'Foglalási lista és e-mail értesítés', en: 'A booking list and an e-mail for each booking' },
-          { hu: 'Ha ugyanaz a szoba portálon is fent van, a dupla foglalást kézzel kell kizárni, ezt előre megbeszéljük', en: 'If the same room is also on a portal, double bookings need ruling out by hand, and we agree how up front' },
-        ],
-        priceHuf: TIER_FLOORS.order,
-        timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
-        demo: 'https://demo-szallas.vercel.app',
-        isNew: true,
-        proof: {
-          hu: 'A bemutatóban egymás mellett látszik, mennyivel olcsóbb közvetlenül foglalni, mint portálon.',
-          en: 'The demo shows side by side how much cheaper it is to book direct than through a portal.',
-        },
-      },
-      {
-        id: 'arkalkulator',
-        name: { hu: 'Árkalkulátor, árajánlat-készítő', en: 'Price estimator, quote builder' },
-        problem: {
-          hu: 'A látogató a weboldaladon megtudja, nagyjából mennyibe kerül és meddig tart, mielőtt felhív, te pedig kész igénnyel kapod meg az érdeklődést.',
-          en: 'Visitors find out roughly what it costs and how long it takes on your site before they call, and the enquiry reaches you with the details already filled in.',
-        },
-        forWho: {
-          hu: 'Annak, akit naponta hívnak azzal, hogy „mennyibe kerülne”, és a hívások fele ott el is akad.',
-          en: 'For anyone who gets "how much would it be?" calls every day, half of which go nowhere.',
-        },
-        includes: [
-          { hu: 'Kalkulátor a te áraiddal és szabályaiddal', en: 'A calculator with your prices and your rules' },
-          { hu: 'Árajánlatkérés a kiválasztott tételekkel', en: 'A quote request with the chosen items attached' },
-          { hu: 'Az árakat később te is módosíthatod', en: 'Prices you can change later yourself' },
-        ],
-        priceHuf: 590000,
-        timeline: { hu: 'Átadás jellemzően 2-4 hét', en: 'Delivered in 2-4 weeks, typically' },
-        demo: 'https://demo-ugyved.vercel.app',
-        isNew: true,
-        proof: {
-          hu: 'A bemutató ügyvédi irodában ügytípusonként előre látszik a várható díj és időtartam.',
-          en: 'In the law office demo the expected fee and duration show up front for each case type.',
-        },
-      },
-      {
-        id: 'szervizfelvetel',
-        name: { hu: 'Hibabejelentő és szervizfelvétel', en: 'Fault reports and repair intake' },
-        problem: {
-          hu: 'Az ügyfél a weboldalon megmutatja, mi a baj, látja a várható árat és határidőt, és munkalapszámmal követi a javítást, ahelyett hogy naponta telefonálna.',
-          en: 'Customers show what is wrong on your site, see the likely price and deadline, and follow the repair by job number instead of calling every day.',
-        },
-        forWho: {
-          hu: 'Telefon-, számítógép-, kerékpár- vagy autószerviznek, ahol a „kész már?” hívások viszik el a napot.',
-          en: 'For a phone, computer, bike or car repair shop where "is it ready yet?" calls eat up the day.',
-        },
-        includes: [
-          { hu: 'Hibabejelentés a weboldalon', en: 'Fault reports on your site' },
-          { hu: 'Várható ár és határidő a hiba típusa szerint', en: 'Likely price and deadline by type of fault' },
-          { hu: 'Javítás követése munkalapszámmal', en: 'Repairs tracked by job number' },
-          { hu: 'Munkalista, amit te kezelsz', en: 'A job list you run yourself' },
-        ],
-        priceHuf: 450000,
-        timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
-        demo: 'https://demo-javito.vercel.app',
-        isNew: true,
-        proof: {
-          hu: 'A bemutatóban a szétszedett telefon hibás rétegére bökve ott látszik az ár és a határidő.',
-          en: 'In the demo, tapping the faulty layer of a phone taken apart shows the price and the deadline.',
-        },
-      },
-      {
-        id: 'termekvalaszto',
-        name: { hu: 'Termék- és ajándékválasztó', en: 'Product and gift picker' },
-        problem: {
-          hu: 'A vásárló pár kérdés alapján a te készletedből kap ajánlatot, és félreteteti, amit kiválasztott. Nem webshop: a fizetés és az átvétel nálad történik.',
-          en: 'Shoppers answer a few questions, get picks from your own stock, and have them put aside for collection. Not a webshop: payment and pickup happen in your shop.',
-        },
-        forWho: {
-          hu: 'Ajándékboltnak, virágboltnak, kisboltnak, ahol a vásárló tanácsot kér, de a teljes webshop túl nagy falat.',
-          en: 'For a gift shop, florist or small shop where customers ask for advice but a full webshop would be too much.',
-        },
-        includes: [
-          { hu: 'Választó a te termékeiddel', en: 'A picker built on your products' },
-          { hu: 'Félretétel kérése, értesítés neked', en: 'Put-aside requests, with a notification to you' },
-          { hu: 'Készlet, amit te frissítesz', en: 'Stock you keep up to date yourself' },
-        ],
-        priceHuf: 450000,
-        timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
-        demo: 'https://demo-ajandekbolt.vercel.app',
-        isNew: true,
-        proof: {
-          hu: 'A bemutatóban az ajándékkereső a készletből ajánl, és a bolt félreteszi.',
-          en: 'In the demo the gift finder recommends from stock and the shop puts it aside.',
-        },
-      },
-      {
-        id: 'utalvany',
-        name: { hu: 'Online ajándékutalvány', en: 'Online gift vouchers' },
-        problem: {
-          hu: 'Az ajándékutalványt a vevő este, a kanapéról veszi meg kártyával, és azonnal megkapja e-mailben, te pedig egy kattintással ellenőrzöd beváltáskor.',
-          en: 'Customers buy a gift voucher from the sofa at night by card and get it by e-mail at once, and you check it with one click when it is redeemed.',
-        },
-        forWho: {
-          hu: 'Masszázsszalonnak, kozmetikának, étteremnek, élményszolgáltatónak: ahol az utalvány ma papíron, kézzel vagy sehogy sem megy.',
-          en: 'For massage salons, beauticians, restaurants and experience providers, where vouchers today are paper, handwritten, or not offered at all.',
-        },
-        includes: [
-          { hu: 'Vásárlás online, bankkártyás fizetéssel (Barion vagy Stripe)', en: 'Bought online, paid by card (Barion or Stripe)' },
-          { hu: 'Egyedi kódos utalvány PDF-ben, e-mailben', en: 'A voucher with its own code, as a PDF by e-mail' },
-          { hu: 'Beváltás ellenőrzése, hogy egy kód csak egyszer menjen át', en: 'Redemption checks, so each code goes through only once' },
-          { hu: 'Lista az eladott és beváltott utalványokról', en: 'A list of vouchers sold and redeemed' },
-        ],
-        proof: {
-          hu: 'A masszázs-bemutatóban az utalvány percre szól, és a beírt név és üzenet azonnal megjelenik a kártyán.',
-          en: 'In the massage demo the voucher is for minutes, and the name and note appear on the card as you type.',
-        },
-        demo: 'https://demo-masszazs.vercel.app',
-        priceHuf: 450000,
-        timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
-        isNew: true,
       },
     ],
   },
   {
-    id: 'ugyfelek',
-    title: { hu: 'Ne vesszen el egy ügyfél sem', en: 'No customer slips away' },
+    id: 'havidijak',
+    title: { hu: 'Havidíjak', en: 'Monthly plans' },
     intro: {
-      hu: 'Ha a nem fogadott hívás, az elfelejtett időpont és a meg sem kért értékelés ma elviszi a vendéget.',
-      en: 'When a missed call, a forgotten appointment or a review nobody asked for costs you customers today.',
+      hu: 'Ha azt szeretnéd, hogy az átadás után is legyen, aki figyel az oldalra, és a foglalás, az emlékeztető és az értékeléskérés maguktól menjenek.',
+      en: 'When you want someone still looking after the site after handover, and booking, reminders and review requests to run by themselves.',
     },
+    showAll: true,
     items: [
-      /* Added 2026-12-03 once the kutyakozmetika demo stood behind it (the
-         rule since 2026-10-13: no offer without something to show). Scripted
-         on the demo; on a client site it answers from their own data and
-         hands anything it cannot answer to them, never guessing a price. */
-      {
-        id: 'asszisztens',
-        name: { hu: 'Online asszisztens', en: 'Online assistant' },
-        problem: {
-          hu: 'A látogató a weboldaladon kérdez, és azonnal választ kap az áraidról, a szabad időpontokról és a nyitvatartásról, éjjel is. Amit nem tud biztosan, azt továbbítja neked, nem talál ki semmit.',
-          en: 'Visitors ask on your site and get an answer straight away about your prices, free slots and opening hours, at night too. Anything it is not sure of goes to you; it makes nothing up.',
-        },
-        forWho: {
-          hu: 'Szalonnak, szerviznek, kozmetikának: ahol a „mennyibe kerül?” és a „van még hely?” kérdések viszik el a napot.',
-          en: 'For salons, repair shops and beauticians, where "how much is it?" and "any slots left?" eat up the day.',
-        },
-        includes: [
-          { hu: 'Válasz a te áraidból, nyitvatartásodból és szabad időpontjaidból', en: 'Answers from your own prices, hours and free slots' },
-          { hu: 'Foglalás a beszélgetésből', en: 'Booking straight from the conversation' },
-          { hu: 'Amit nem tud, továbbítja neked', en: 'What it does not know, it passes to you' },
-          { hu: 'Az adatait havonta frissítem', en: 'I keep its facts up to date every month' },
-        ],
-        priceHuf: 19900,
-        priceUnit: 'month',
-        timeline: { hu: 'Beállítás jellemzően 1 hét', en: 'Set up in a week, typically' },
-        demo: 'https://demo-kutyakozmetika.vercel.app',
-        isNew: true,
-        proof: {
-          hu: 'A bemutatóban a kutya súlyából kiszámolja az árat, és a beszélgetésből foglal.',
-          en: 'In the demo it works the price out from the dog\'s weight and books from the conversation.',
-        },
-      },
-      {
-        id: 'emlekezteto',
-        name: { hu: 'Automatikus emlékeztető', en: 'Automatic reminders' },
-        problem: {
-          hu: 'Az ügyfél magától kap értesítést, amikor esedékes a következő oltás, vizsgálat vagy szerviz, így visszajön, és nem neked kell észben tartanod.',
-          en: 'Clients get a reminder by themselves when the next vaccination, check-up or service is due, so they come back without you having to remember.',
-        },
-        forWho: {
-          hu: 'Állatorvosnak, optikának, autószerviznek, fodrásznak: bárkinek, akihez az ügyfél rendszeresen visszatér.',
-          en: 'For a vet, optician, garage or hairdresser: anyone whose clients come back on a schedule.',
-        },
-        includes: [
-          { hu: 'Esedékesség a te szabályaid szerint', en: 'Due dates by your own rules' },
-          { hu: 'E-mail emlékeztető automatikusan', en: 'E-mail reminders, automatically' },
-          { hu: 'SMS is kérhető; az üzenetek díját a szolgáltató számlázza', en: 'SMS on request; the texts are billed by the provider' },
-        ],
-        priceHuf: 390000,
-        timeline: { hu: 'Átadás jellemzően 2-4 hét', en: 'Delivered in 2-4 weeks, typically' },
-        demo: 'https://demo-allatorvos.vercel.app',
-        isNew: true,
-        proof: {
-          hu: 'A bemutatóban a teljes oltási naptár a születési dátumból számol.',
-          en: 'In the demo the whole vaccination calendar is worked out from the date of birth.',
-        },
-      },
-      {
-        id: 'ertekeles',
-        name: { hu: 'Google-értékelés gyűjtő', en: 'Google review collector' },
-        problem: {
-          hu: 'A látogatás után a vendég egy rövid üzenetet kap egy linkkel, ami egyenesen a Google-értékelésedhez visz. Több értékelés, jobb helyezés a térképen.',
-          en: 'After the visit the customer gets a short message with a link straight to your Google review page. More reviews, a better spot on the map.',
-        },
-        forWho: {
-          hu: 'Szalonnak, szerviznek, rendelőnek: ahol a vendég elégedett, csak senki nem kéri meg, hogy írja le.',
-          en: 'For salons, garages and clinics, where customers are happy but nobody asks them to say so.',
-        },
-        includes: [
-          { hu: 'Értékeléskérő e-mail a látogatás után', en: 'A review request e-mail after the visit' },
-          { hu: 'Közvetlen link a Google-értékelő ablakhoz', en: 'A direct link to the Google review box' },
-          { hu: 'Egy vendég csak egyszer kap kérést', en: 'Each customer is asked only once' },
-        ],
-        priceHuf: 120000,
-        timeline: { hu: 'Átadás jellemzően 1-2 hét', en: 'Delivered in 1-2 weeks, typically' },
-        isNew: true,
-      },
-    ],
-  },
-  {
-    id: 'folyamatos',
-    title: { hu: 'Rend a háttérben', en: 'Order behind the scenes' },
-    intro: {
-      hu: 'Ha azt szeretnéd, hogy az átadás után is legyen, aki figyel az oldalra, vagy előbb tudni akarod, mi a baj a mostanival.',
-      en: 'When you want someone still looking after the site once it is handed over, or first want to know what is wrong with the one you have.',
-    },
-    items: [
-      {
-        id: 'atvilagitas',
-        name: { hu: 'Weboldal- és folyamatátvilágítás', en: 'Site and process audit' },
-        problem: {
-          hu: 'Végigmérem a meglévő oldaladat: mitől lassú, hol akad el a látogató, mi az, amit egy fogyatékkal élő vagy idősebb vásárló nem tud használni.',
-          en: 'I go over your existing site on a phone and on a computer: what makes it slow, where visitors give up, and what a disabled or older customer cannot use at all.',
-        },
-        forWho: {
-          hu: 'Annak, akinek van oldala, és tudni akarja, mi a baj vele, mielőtt pénzt költ rá.',
-          en: 'For anyone with a site who wants to know what is wrong with it before spending money on it.',
-        },
-        includes: [
-          /* Split from the free review (2026-10-21, Máté): the free one is a
-             quick three-point list; this is the measured, complete version. */
-          { hu: 'Mélyebb, mint az ingyenes átvilágítás: mérés, akadálymentesség, a teljes ügyfélút', en: 'Deeper than the free review: measured speed, accessibility, the whole customer path' },
-          { hu: 'Írásban, fontossági sorrendben', en: 'In writing, in order of importance' },
-          { hu: 'Akkor is a tiéd, ha nem velem csináltatod meg', en: 'Yours to keep, even if someone else does the fixing' },
-          { hu: 'Ha velem, az árát beszámítom a javításba', en: 'If I do it, the fee comes off the price of the work' },
-        ],
-        priceHuf: 45000,
-        priceUnit: 'flat',
-        timeline: { hu: 'Jellemzően néhány nap', en: 'Usually a few days' },
-      },
-      /* Monthly plans, three tiers from 2026-12-03 (Máté's go). The hour of
-         changes is gone from the plans: an hour is 16 000 Ft of work, more
-         than the cheapest plan. Bigger changes are billed by the hour.
-         `upkeep: true` is what the calculator offers as upkeep, so the
-         monthly assistant above does not turn up there as a tier. */
       {
         id: 'uzemeltetes-alap',
         name: { hu: 'Alap karbantartás', en: 'Basic upkeep' },
@@ -670,6 +292,241 @@ export const SERVICE_GROUPS = [
         upkeep: true,
         isNew: true,
         timeline: { hu: 'Hibára egy munkanapon belül reagálok', en: 'I respond to a fault within one working day' },
+      },
+      {
+        id: 'asszisztens',
+        name: { hu: 'Online asszisztens', en: 'Online assistant' },
+        problem: {
+          hu: 'A látogató a weboldaladon kérdez, és azonnal választ kap az áraidról, a szabad időpontokról és a nyitvatartásról, éjjel is. Amit nem tud biztosan, azt továbbítja neked, nem talál ki semmit.',
+          en: 'Visitors ask on your site and get an answer straight away about your prices, free slots and opening hours, at night too. Anything it is not sure of goes to you; it makes nothing up.',
+        },
+        forWho: {
+          hu: 'Szalonnak, szerviznek, kozmetikának: ahol a „mennyibe kerül?” és a „van még hely?” kérdések viszik el a napot.',
+          en: 'For salons, repair shops and beauticians, where "how much is it?" and "any slots left?" eat up the day.',
+        },
+        includes: [
+          { hu: 'Válasz a te áraidból, nyitvatartásodból és szabad időpontjaidból', en: 'Answers from your own prices, hours and free slots' },
+          { hu: 'Foglalás a beszélgetésből', en: 'Booking straight from the conversation' },
+          { hu: 'Amit nem tud, továbbítja neked', en: 'What it does not know, it passes to you' },
+          { hu: 'Az adatait havonta frissítem', en: 'I keep its facts up to date every month' },
+        ],
+        priceHuf: 19900,
+        priceUnit: 'month',
+        timeline: { hu: 'Beállítás jellemzően 1 hét', en: 'Set up in a week, typically' },
+        demo: 'https://demo-kutyakozmetika.vercel.app',
+        isNew: true,
+        proof: {
+          hu: 'A bemutatóban a kutya súlyából kiszámolja az árat, és a beszélgetésből foglal.',
+          en: 'In the demo it works the price out from the dog\'s weight and books from the conversation.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'egyedi',
+    title: { hu: 'Egyedi rendszerek', en: 'Custom systems' },
+    intro: {
+      hu: 'Ha a foglalásnál több kell. Mindegyikhez van élő demó, és mind az egyedi rendszer induló árától számol.',
+      en: 'When you need more than booking. Each has a live demo, and each starts from the custom-system floor.',
+    },
+    items: [
+      {
+        id: 'rendeles',
+        name: { hu: 'Rendelésfelvétel', en: 'Taking orders online' },
+        problem: {
+          hu: 'A napi menü mellé a rendelés is a weboldaladon érkezik be, nem telefonon és Messengeren szétszórva.',
+          en: 'Beyond the daily menu, orders come in on your site too, rather than scattered across phone calls and Messenger.',
+        },
+        forWho: {
+          hu: 'Büfének, étteremnek, cukrászdának, ahol a telefonos rendelés már elviszi a napot.',
+          en: 'For a buffet, restaurant or bakery where phone orders already eat up the day.',
+        },
+        includes: [
+          { hu: 'Minden, ami a napi menüben', en: 'Everything in the daily menu' },
+          { hu: 'Rendelésfelvétel vagy előrendelés', en: 'Orders or pre-orders taken online' },
+          { hu: 'Értesítés minden új rendelésről', en: 'A notification for every new order' },
+          { hu: 'Rendelési lista, amit te kezelsz', en: 'An order list you run yourself' },
+        ],
+        priceHuf: TIER_FLOORS.order,
+        timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
+        demo: 'https://demo-napi-menu.vercel.app',
+        proof: {
+          hu: 'A bemutatóban átvételi időt csak annyira előre ad, amennyi a konyhának kell, és a pult nézetben látod a blokkot.',
+          en: 'In the demo, pickup times start only as early as the kitchen needs, and the counter view shows the slip.',
+        },
+      },
+      {
+        id: 'napi-menu',
+        name: { hu: 'Napi menü a weboldalon', en: 'A daily menu on your site' },
+        problem: {
+          hu: 'A mai menü és az árak a weboldaladon, nem egy lefotózott papírlapon. Reggel telefonról beírod, és a vendég már látja.',
+          en: 'Today\'s menu and prices on your site rather than on a photographed sheet of paper. You type it in from your phone in the morning, and guests see it straight away.',
+        },
+        forWho: {
+          hu: 'Büfének, étteremnek, ahol naponta változik a kínálat, de a rendelés továbbra is telefonon vagy helyben megy.',
+          en: 'For a buffet or restaurant whose offer changes daily, where orders still come by phone or at the counter.',
+        },
+        includes: [
+          { hu: 'Mai és heti menü, amit te szerkesztesz', en: 'Today\'s and this week\'s menu, edited by you' },
+          { hu: 'Szerkesztés telefonról, jelszóval', en: 'Edited from your phone, behind a password' },
+          { hu: 'Nyitvatartás és elérhetőség ugyanott', en: 'Opening hours and contact details on the same page' },
+        ],
+        priceHuf: TIER_FLOORS.order,
+        timeline: { hu: 'Átadás jellemzően 1-2 hét', en: 'Delivered in 1-2 weeks, typically' },
+        demo: 'https://demo-napi-menu.vercel.app',
+      },
+      {
+        id: 'utalvany',
+        name: { hu: 'Online ajándékutalvány', en: 'Online gift vouchers' },
+        problem: {
+          hu: 'Az ajándékutalványt a vevő este, a kanapéról veszi meg kártyával, és azonnal megkapja e-mailben, te pedig egy kattintással ellenőrzöd beváltáskor.',
+          en: 'Customers buy a gift voucher from the sofa at night by card and get it by e-mail at once, and you check it with one click when it is redeemed.',
+        },
+        forWho: {
+          hu: 'Masszázsszalonnak, kozmetikának, étteremnek, élményszolgáltatónak: ahol az utalvány ma papíron, kézzel vagy sehogy sem megy.',
+          en: 'For massage salons, beauticians, restaurants and experience providers, where vouchers today are paper, handwritten, or not offered at all.',
+        },
+        includes: [
+          { hu: 'Vásárlás online, bankkártyás fizetéssel (Barion vagy Stripe)', en: 'Bought online, paid by card (Barion or Stripe)' },
+          { hu: 'Egyedi kódos utalvány PDF-ben, e-mailben', en: 'A voucher with its own code, as a PDF by e-mail' },
+          { hu: 'Beváltás ellenőrzése, hogy egy kód csak egyszer menjen át', en: 'Redemption checks, so each code goes through only once' },
+          { hu: 'Lista az eladott és beváltott utalványokról', en: 'A list of vouchers sold and redeemed' },
+        ],
+        proof: {
+          hu: 'A masszázs-bemutatóban az utalvány percre szól, és a beírt név és üzenet azonnal megjelenik a kártyán.',
+          en: 'In the massage demo the voucher is for minutes, and the name and note appear on the card as you type.',
+        },
+        demo: 'https://demo-masszazs.vercel.app',
+        priceHuf: TIER_FLOORS.order,
+        timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
+        isNew: true,
+      },
+      {
+        id: 'szervizfelvetel',
+        name: { hu: 'Hibabejelentő és szervizfelvétel', en: 'Fault reports and repair intake' },
+        problem: {
+          hu: 'Az ügyfél a weboldalon megmutatja, mi a baj, látja a várható árat és határidőt, és munkalapszámmal követi a javítást, ahelyett hogy naponta telefonálna.',
+          en: 'Customers show what is wrong on your site, see the likely price and deadline, and follow the repair by job number instead of calling every day.',
+        },
+        forWho: {
+          hu: 'Telefon-, számítógép-, kerékpár- vagy autószerviznek, ahol a „kész már?” hívások viszik el a napot.',
+          en: 'For a phone, computer, bike or car repair shop where "is it ready yet?" calls eat up the day.',
+        },
+        includes: [
+          { hu: 'Hibabejelentés a weboldalon', en: 'Fault reports on your site' },
+          { hu: 'Várható ár és határidő a hiba típusa szerint', en: 'Likely price and deadline by type of fault' },
+          { hu: 'Javítás követése munkalapszámmal', en: 'Repairs tracked by job number' },
+          { hu: 'Munkalista, amit te kezelsz', en: 'A job list you run yourself' },
+        ],
+        priceHuf: TIER_FLOORS.order,
+        timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
+        demo: 'https://demo-javito.vercel.app',
+        isNew: true,
+        proof: {
+          hu: 'A bemutatóban a szétszedett telefon hibás rétegére bökve ott látszik az ár és a határidő.',
+          en: 'In the demo, tapping the faulty layer of a phone taken apart shows the price and the deadline.',
+        },
+      },
+      {
+        id: 'arkalkulator',
+        name: { hu: 'Árkalkulátor, árajánlat-készítő', en: 'Price estimator, quote builder' },
+        problem: {
+          hu: 'A látogató a weboldaladon megtudja, nagyjából mennyibe kerül és meddig tart, mielőtt felhív, te pedig kész igénnyel kapod meg az érdeklődést.',
+          en: 'Visitors find out roughly what it costs and how long it takes on your site before they call, and the enquiry reaches you with the details already filled in.',
+        },
+        forWho: {
+          hu: 'Annak, akit naponta hívnak azzal, hogy „mennyibe kerülne”, és a hívások fele ott el is akad.',
+          en: 'For anyone who gets "how much would it be?" calls every day, half of which go nowhere.',
+        },
+        includes: [
+          { hu: 'Kalkulátor a te áraiddal és szabályaiddal', en: 'A calculator with your prices and your rules' },
+          { hu: 'Árajánlatkérés a kiválasztott tételekkel', en: 'A quote request with the chosen items attached' },
+          { hu: 'Az árakat később te is módosíthatod', en: 'Prices you can change later yourself' },
+        ],
+        priceHuf: TIER_FLOORS.order,
+        timeline: { hu: 'Átadás jellemzően 2-4 hét', en: 'Delivered in 2-4 weeks, typically' },
+        demo: 'https://demo-ugyved.vercel.app',
+        isNew: true,
+        proof: {
+          hu: 'A bemutató ügyvédi irodában ügytípusonként előre látszik a várható díj és időtartam.',
+          en: 'In the law office demo the expected fee and duration show up front for each case type.',
+        },
+      },
+      {
+        id: 'termekvalaszto',
+        name: { hu: 'Termék- és ajándékválasztó', en: 'Product and gift picker' },
+        problem: {
+          hu: 'A vásárló pár kérdés alapján a te készletedből kap ajánlatot, és félreteteti, amit kiválasztott. Nem webshop: a fizetés és az átvétel nálad történik.',
+          en: 'Shoppers answer a few questions, get picks from your own stock, and have them put aside for collection. Not a webshop: payment and pickup happen in your shop.',
+        },
+        forWho: {
+          hu: 'Ajándékboltnak, virágboltnak, kisboltnak, ahol a vásárló tanácsot kér, de a teljes webshop túl nagy falat.',
+          en: 'For a gift shop, florist or small shop where customers ask for advice but a full webshop would be too much.',
+        },
+        includes: [
+          { hu: 'Választó a te termékeiddel', en: 'A picker built on your products' },
+          { hu: 'Félretétel kérése, értesítés neked', en: 'Put-aside requests, with a notification to you' },
+          { hu: 'Készlet, amit te frissítesz', en: 'Stock you keep up to date yourself' },
+        ],
+        priceHuf: TIER_FLOORS.order,
+        timeline: { hu: 'Átadás jellemzően 3-5 hét', en: 'Delivered in 3-5 weeks, typically' },
+        demo: 'https://demo-ajandekbolt.vercel.app',
+        isNew: true,
+        proof: {
+          hu: 'A bemutatóban az ajándékkereső a készletből ajánl, és a bolt félreteszi.',
+          en: 'In the demo the gift finder recommends from stock and the shop puts it aside.',
+        },
+      },
+      {
+        id: 'szallasfoglalo',
+        name: { hu: 'Közvetlen szállásfoglalás', en: 'Direct booking for your rooms' },
+        problem: {
+          hu: 'A vendég a saját oldaladon látja a szabad szobákat és a végösszeget, és ott is foglal, nem egy portálon, ami minden foglalásból jutalékot visz.',
+          en: 'Guests see the free rooms and the full price on your own site and book there, not on a portal that takes a commission on every stay.',
+        },
+        forWho: {
+          hu: 'Vendégháznak, panziónak, apartmannak, amelyik a foglalásai nagy részét ma portálon keresztül kapja.',
+          en: 'For a guesthouse, B&B or apartment that gets most of its bookings through a portal today.',
+        },
+        includes: [
+          { hu: 'Szabad szobák a kiválasztott napokra', en: 'Free rooms for the chosen dates' },
+          { hu: 'Végösszeg idegenforgalmi adóval együtt', en: 'The full price, tourist tax included' },
+          { hu: 'Foglalási lista és e-mail értesítés', en: 'A booking list and an e-mail for each booking' },
+          { hu: 'Ha ugyanaz a szoba portálon is fent van, a dupla foglalást kézzel kell kizárni, ezt előre megbeszéljük', en: 'If the same room is also on a portal, double bookings need ruling out by hand, and we agree how up front' },
+        ],
+        priceHuf: TIER_FLOORS.order,
+        timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
+        demo: 'https://demo-szallas.vercel.app',
+        isNew: true,
+        proof: {
+          hu: 'A bemutatóban egymás mellett látszik, mennyivel olcsóbb közvetlenül foglalni, mint portálon.',
+          en: 'The demo shows side by side how much cheaper it is to book direct than through a portal.',
+        },
+      },
+      {
+        id: 'emlekezteto',
+        name: { hu: 'Automatikus emlékeztető', en: 'Automatic reminders' },
+        problem: {
+          hu: 'Az ügyfél magától kap értesítést, amikor esedékes a következő oltás, vizsgálat vagy szerviz, így visszajön, és nem neked kell észben tartanod.',
+          en: 'Clients get a reminder by themselves when the next vaccination, check-up or service is due, so they come back without you having to remember.',
+        },
+        forWho: {
+          hu: 'Állatorvosnak, optikának, autószerviznek, fodrásznak: bárkinek, akihez az ügyfél rendszeresen visszatér.',
+          en: 'For a vet, optician, garage or hairdresser: anyone whose clients come back on a schedule.',
+        },
+        includes: [
+          { hu: 'Esedékesség a te szabályaid szerint', en: 'Due dates by your own rules' },
+          { hu: 'E-mail emlékeztető automatikusan', en: 'E-mail reminders, automatically' },
+          { hu: 'SMS is kérhető; az üzenetek díját a szolgáltató számlázza', en: 'SMS on request; the texts are billed by the provider' },
+        ],
+        priceHuf: TIER_FLOORS.order,
+        timeline: { hu: 'Átadás jellemzően 2-4 hét', en: 'Delivered in 2-4 weeks, typically' },
+        demo: 'https://demo-allatorvos.vercel.app',
+        isNew: true,
+        proof: {
+          hu: 'A bemutatóban a teljes oltási naptár a születési dátumból számol.',
+          en: 'In the demo the whole vaccination calendar is worked out from the date of birth.',
+        },
       },
     ],
   },

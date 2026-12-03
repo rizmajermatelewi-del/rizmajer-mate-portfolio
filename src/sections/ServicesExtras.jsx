@@ -5,7 +5,7 @@ import { forint, priceEn } from '../data/fx'
 import { t } from '../i18n/t'
 
 /* The build-or-subscribe comparison, split out of Services.jsx so that file
-   stays about the catalogue. The calculator lives in PriceCalculator.jsx. */
+   stays about the catalogue. (The calculator UI was removed 2026-12-03.) */
 
 const COPY = {
   compareTitle: { hu: 'Egyedi, vagy havidíjas?', en: 'Built for you, or a subscription?' },

@@ -62,7 +62,7 @@ const COPY = {
      was true everywhere on the page except where most visitors stop. Price
      and count are derived, so neither can drift from the catalogue. */
   facts: [
-    { hu: `Bemutatkozó oldal ${forint(TIER_FLOORS.intro)}-tól`, en: `Introductory site from ${priceEn(TIER_FLOORS.intro)}` },
+    { hu: `Weboldal ${forint(TIER_FLOORS.intro)}-tól`, en: `Website from ${priceEn(TIER_FLOORS.intro)}` },
     { hu: 'Válasz egy munkanapon belül', en: 'A reply within one working day' },
     { hu: `${PROJECTS_FULL.length} bemutató, mind kipróbálható`, en: `${PROJECTS_FULL.length} demos, all of them live` },
   ],

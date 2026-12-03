@@ -38,7 +38,8 @@ describe('kinds that replace each other', () => {
     const ids = new Set(CALC_SERVICES.map((s) => s.id))
     for (const id of [...SITE_KINDS, ...MENU_KINDS]) expect(ids.has(id), id).toBe(true)
     expect(MENU_KINDS).toEqual(['napi-menu', 'rendeles'])
-    expect(estimate('napi-menu')).toBeLessThan(estimate('rendeles'))
+    // Both start from the custom-system floor since 2026-12-03; the quote sets them apart.
+    expect(estimate('napi-menu')).toBeLessThanOrEqual(estimate('rendeles'))
   })
 })
 
@@ -62,11 +63,11 @@ describe('breakdown and upkeep', () => {
 describe('combined services', () => {
   it('sums the services, charges a flat extra once and a percentage on what it covers', async () => {
     const { breakdown } = await import('./calculator')
-    // bemutatkozo 240 000 + idopontfoglalo 290 000 + napi-menu 350 000 = 880 000
-    // copy flat 40 000 once (site only); english 30% of all three = 264 000
+    // bemutatkozo 240 000 + idopontfoglalo 290 000 + napi-menu 490 000 = 1 020 000
+    // copy flat 40 000 once (site only); english 30% of all three = 306 000
     const b = breakdown(['bemutatkozo', 'idopontfoglalo', 'napi-menu'], ['copy', 'english'])
-    expect(b.lines.reduce((a, l) => a + l.huf, 0)).toBe(880000 + 40000 + 264000)
-    expect(b.total).toBe(1190000)
+    expect(b.lines.reduce((a, l) => a + l.huf, 0)).toBe(1020000 + 40000 + 306000)
+    expect(b.total).toBe(1370000)
     expect(breakdown(['bemutatkozo', 'nincs-ilyen'])).toBeNull()
   })
 })
@@ -92,7 +93,7 @@ describe('running costs and payment', () => {
     expect(ids('napi-menu')).toEqual(expect.arrayContaining(['allergens', 'qr']))
     expect(ids('napi-menu')).not.toContain('delivery')
     expect(ids('rendeles')).toContain('delivery')
-    expect(ids('felujitas')).toContain('migration')
+    expect(ids('bemutatkozo')).toContain('migration')
   })
 })
 

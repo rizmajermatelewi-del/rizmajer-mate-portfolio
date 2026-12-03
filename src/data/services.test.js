@@ -4,8 +4,8 @@ import { PROJECTS_FULL } from './projects'
 import { t, untranslatedIn } from '../i18n/t'
 
 describe('services catalogue', () => {
-  it('has four groups and every string in both languages', () => {
-    expect(SERVICE_GROUPS.map((g) => g.id)).toEqual(['weboldalak', 'eladas', 'ugyfelek', 'folyamatos'])
+  it('has three doors (packages, monthly, custom) and every string in both languages', () => {
+    expect(SERVICE_GROUPS.map((g) => g.id)).toEqual(['csomagok', 'havidijak', 'egyedi'])
     expect(untranslatedIn(SERVICE_GROUPS)).toEqual([])
   })
 

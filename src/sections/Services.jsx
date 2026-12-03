@@ -3,7 +3,6 @@ import { Check, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { SERVICE_GROUPS, priceLabel, LABELS, salePriceLabel, isDiscounted, offerActive, LAUNCH_OFFER, LAUNCH_NOTE } from '../data/services'
 import { useInView } from '../motion/useInView'
 import { BuildOrSubscribe } from './ServicesExtras'
-import PriceCalculator from './PriceCalculator'
 import { useLocale } from '../i18n/useLocale'
 import { t } from '../i18n/t'
 import Hl from '../components/Hl'
@@ -202,12 +201,16 @@ export default function Services() {
             (2026-11-10, Máté): the owner picks what hurts, then sees what fixes
             it. Still the WAI-ARIA tabs pattern underneath, so arrows, Home and
             End keep working and only the open door is in the Tab order. */}
-        <div role="tablist" aria-label={t(COPY.tablist, locale)} className="mt-10 sm:mt-12 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div role="tablist" aria-label={t(COPY.tablist, locale)} className="mt-10 sm:mt-12 grid gap-3 sm:grid-cols-3">
           {SERVICE_GROUPS.map((g, i) => {
             // Floor over every item, flat ones included: a door reading 150 000 Ft-tól
             // over a 30 000 Ft item was the critique's trust bug (2026-11-10).
             // Monthly upkeep is left out: "15 000 Ft-tól" would read as a one-off price.
-            const from = Math.min(...g.items.filter((s) => s.priceUnit !== 'month').map((s) => s.priceHuf))
+            const oneOff = g.items.filter((s) => s.priceUnit !== 'month')
+            // A door of monthly plans only quotes its cheapest plan per month.
+            const floor = oneOff.length
+              ? LABELS.from(Math.min(...oneOff.map((s) => s.priceHuf)))
+              : LABELS.month(Math.min(...g.items.map((s) => s.priceHuf)))
             return (
               <button
                 key={g.id}
@@ -227,7 +230,7 @@ export default function Services() {
                 <span className="block font-display font-bold text-lg tracking-tight">{t(g.title, locale)}</span>
                 <span className={`block text-sm leading-relaxed mt-2 ${active === i ? 'text-white/90' : 'text-muted'}`}>{t(g.intro, locale)}</span>
                 <span className={`block font-semibold text-[13px] mt-4 ${active === i ? 'text-white' : 'text-primary-dark'}`}>
-                  {g.items.length} {t(COPY.count, locale)} · {t(LABELS.from(from), locale)}
+                  {g.items.length} {t(COPY.count, locale)} · {t(floor, locale)}
                 </span>
               </button>
             )
@@ -244,13 +247,15 @@ export default function Services() {
                 Máté: too much to read). The rest stays in the DOM, only hidden,
                 so the prerendered HTML still carries the whole catalogue. */}
             {(() => {
-              const proven = g.items.filter((s) => !s.isNew)
-              const fresh = g.items.filter((s) => s.isNew)
+              // showAll doors (packages, monthly plans) list every item up front, new or not.
+              const proven = g.showAll ? g.items : g.items.filter((s) => !s.isNew)
+              const fresh = g.showAll ? [] : g.items.filter((s) => s.isNew)
+              const head = g.showAll ? g.items.length : 3
               /* A door with nothing proven yet (the automation group, 2026-12-03)
                  shows its new offers straight away rather than an empty card
                  and a button. */
               const allNew = proven.length === 0
-              const hiddenCount = allNew ? 0 : Math.max(proven.length - 3, 0) + fresh.length
+              const hiddenCount = allNew ? 0 : Math.max(proven.length - head, 0) + fresh.length
               const isOpen = Boolean(more[g.id])
               const freshBlock = fresh.length > 0 && (
                 <>
@@ -267,21 +272,21 @@ export default function Services() {
                 <>
                   {allNew ? freshBlock : (
                     <div className="mt-6 card-invert border border-divider rounded-4xl overflow-hidden shadow-e2">
-                      {proven.slice(0, 3).map((s) => (
+                      {proven.slice(0, head).map((s) => (
                         <ServiceRow key={s.id} s={s} locale={locale} />
                       ))}
                     </div>
                   )}
                   <div id={`szolg-more-${g.id}`} hidden={!isOpen}>
-                    {proven.length > 3 && (
+                    {proven.length > head && (
                       <div className="mt-4 card-invert border border-divider rounded-4xl overflow-hidden shadow-e2">
-                        {proven.slice(3).map((s) => (
+                        {proven.slice(head).map((s) => (
                           <ServiceRow key={s.id} s={s} locale={locale} />
                         ))}
                       </div>
                     )}
                     {!allNew && freshBlock}
-                    {g.id === 'eladas' && <BuildOrSubscribe locale={locale} />}
+                    {g.id === 'csomagok' && <BuildOrSubscribe locale={locale} />}
                   </div>
                   {hiddenCount > 0 && (
                     <button
@@ -318,8 +323,9 @@ export default function Services() {
             <p className="mt-4 rounded-2xl bg-primary/15 px-4 py-3 text-sm font-semibold text-ink">{t(LAUNCH_NOTE, locale)}</p>
           )}
         </div>
-
-        <PriceCalculator locale={locale} onQuote={requestQuote} />
+        {/* The calculator left the page on 2026-12-03 (Máté: "we might not even need a calculator"):
+            three packages with starting prices say it faster. calculator.js stays as the quote
+            engine behind OS/quotes/ajanlat.mjs. */}
       </div>
     </section>
   )

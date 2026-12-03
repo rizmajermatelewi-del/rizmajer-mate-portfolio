@@ -13,8 +13,8 @@ import { forint, priceEn } from './fx.js'
    still a floor ("-tól"), and the section says the final price is written
    down after the first call. */
 
-const WEB = ['bemutatkozo', 'cegoldal']
-const SALES = ['idopontfoglalo', 'napi-menu', 'rendeles', 'szallasfoglalo', 'arkalkulator', 'szervizfelvetel', 'termekvalaszto', 'utalvany']
+const WEB = ['bemutatkozo']
+const SALES = ['idopontfoglalo', 'foglalo-meglevo', 'egyedi', 'napi-menu', 'rendeles', 'szallasfoglalo', 'arkalkulator', 'szervizfelvetel', 'termekvalaszto', 'utalvany']
 
 export const ADDONS = [
   {
@@ -67,7 +67,7 @@ export const ADDONS = [
     id: 'german',
     label: { hu: 'Német nyelvű változat is', en: 'A German version too' },
     percent: 30,
-    appliesTo: [...WEB, ...SALES, 'tobbnyelvu'],
+    appliesTo: [...WEB, ...SALES],
   },
   {
     id: 'legal',
@@ -127,7 +127,7 @@ export const ADDONS = [
     id: 'migration',
     label: { hu: 'Tartalom átköltöztetése a régi oldalról', en: 'Content moved across from the old site' },
     flatHuf: 50000,
-    appliesTo: ['bemutatkozo', 'felujitas'],
+    appliesTo: ['bemutatkozo'],
   },
 ]
 
@@ -142,7 +142,7 @@ export const CALC_SERVICES = ALL_SERVICES.filter((s) => (s.priceUnit ?? 'from') 
    different main sites, so SITE_KINDS are mutually exclusive: picking one
    replaces the other. The menu and ordering are the same kind for the same
    reason: ordering already includes the menu. */
-export const SITE_KINDS = ['bemutatkozo', 'cegoldal', 'felujitas', 'tobbnyelvu']
+export const SITE_KINDS = ['bemutatkozo', 'idopontfoglalo', 'egyedi'] // the three packages replace each other (2026-12-03)
 export const MENU_KINDS = ['napi-menu', 'rendeles']
 const list = (ids) => [].concat(ids)
 
