@@ -1,5 +1,5 @@
 import { forint, priceEn } from './fx.js'
-import { TIER_FLOORS, RETAINER_HUF } from './services.js'
+import { TIER_FLOORS, RETAINER_HUF, BOOKING_SPLIT } from './services.js'
 
 /* The objections an SME actually raises before hiring.
    Moved out of Faq.jsx so the knowledge generator can read the same answers
@@ -23,8 +23,8 @@ export const FAQ_QUESTIONS = [
          these answers into the FAQPage structured data, which is the copy
          Google reproduces in a search result. A visitor could be quoted one
          price by the listing and another by the page. */
-      hu: `Egy bemutatkozó weboldal ${forint(TIER_FLOORS.intro)}-tól, egy foglalási vagy rendelési rendszer ${forint(TIER_FLOORS.booking)}-tól indul. Ha Google-cégprofilja sincs még, a bemutatkozó oldal a profil beállításával együtt ${forint(TIER_FLOORS.intro + 60000)}-tól. Nagyobb, egyedi rendszernél az ár a terjedelemtől függ; az első egyeztetés után írásban adom meg. Ezek indulóárak: a végleges árat a funkciók és a projekt összetettsége alapján, a munka megkezdése előtt rögzítjük, írásban és tételesen.`,
-      en: `An introductory website starts at ${priceEn(TIER_FLOORS.intro)}, and a booking or ordering system at ${priceEn(TIER_FLOORS.booking)}. With no Google profile yet, the introductory site plus setting the profile up starts at ${priceEn(TIER_FLOORS.intro + 60000)}. For a bigger system of your own the price depends on the scope; I put it in writing after the first call. Those are starting prices: the final one is set from the features and the complexity of the project, in writing and itemised, before any work begins.`,
+      hu: `Egy bemutatkozó weboldal ${forint(TIER_FLOORS.intro)}-tól, egy időpontfoglaló ${forint(TIER_FLOORS.booking)}-tól (vagy ${forint(BOOKING_SPLIT.upfrontHuf)} + ${forint(BOOKING_SPLIT.monthlyHuf)}/hó, ${BOOKING_SPLIT.months} hónapos szerződéssel), egy rendelési rendszer ${forint(TIER_FLOORS.order)}-tól indul. Ha Google-cégprofilja sincs még, a bemutatkozó oldal a profil beállításával együtt ${forint(TIER_FLOORS.intro + 60000)}-tól. Nagyobb, egyedi rendszernél az ár a terjedelemtől függ; az első egyeztetés után írásban adom meg. Ezek indulóárak: a végleges árat a funkciók és a projekt összetettsége alapján, a munka megkezdése előtt rögzítjük, írásban és tételesen.`,
+      en: `An introductory website starts at ${priceEn(TIER_FLOORS.intro)}, appointment booking at ${priceEn(TIER_FLOORS.booking)} (or ${priceEn(BOOKING_SPLIT.upfrontHuf)} plus ${priceEn(BOOKING_SPLIT.monthlyHuf)} a month on a ${BOOKING_SPLIT.months}-month contract), and an ordering system at ${priceEn(TIER_FLOORS.order)}. With no Google profile yet, the introductory site plus setting the profile up starts at ${priceEn(TIER_FLOORS.intro + 60000)}. For a bigger system of your own the price depends on the scope; I put it in writing after the first call. Those are starting prices: the final one is set from the features and the complexity of the project, in writing and itemised, before any work begins.`,
     },
   },
   {
@@ -66,8 +66,8 @@ export const FAQ_QUESTIONS = [
   {
     q: { hu: 'Ki tartja karban az oldalt utána?', en: 'Who looks after the site afterwards?' },
     a: {
-      hu: `Ahogy megbeszéljük. Az oldalt úgy építem, hogy a tartalmat magad is tudd kezelni, és az átadáskor megmutatom, hogyan. Ha inkább rám bíznád, a karbantartás ${forint(RETAINER_HUF)}/hó-tól: frissítések, biztonsági mentés, havi egy óra apró módosítás, és ha leáll, én veszem észre, nem te. Nincs hűségidő, hónapra felmondható.`,
-      en: `Whatever we agree. I build it so you can handle the content yourself, and I show you how at handover. If you would rather leave it to me, upkeep starts at ${priceEn(25000)} a month: updates, backups, an hour of small changes, and if it goes down I notice rather than you. No minimum term, cancellable monthly.`,
+      hu: `Ahogy megbeszéljük. Az oldalt úgy építem, hogy a tartalmat magad is tudd kezelni, és az átadáskor megmutatom, hogyan. Ha inkább rám bíznád, a karbantartás ${forint(RETAINER_HUF)}/hó-tól: frissítések, biztonsági mentés, havonta egy apró módosítás, és ha leáll, én veszem észre, nem te. Foglalási rendszernél ${forint(BOOKING_SPLIT.monthlyHuf)}/hó, ebben az emlékeztetők és az értékeléskérés is benne vannak. Önálló karbantartásnál nincs hűségidő, hónapra felmondható.`,
+      en: `Whatever we agree. I build it so you can handle the content yourself, and I show you how at handover. If you would rather leave it to me, upkeep starts at ${priceEn(RETAINER_HUF)} a month: updates, backups, one small change a month, and if it goes down I notice rather than you. With a booking system it is ${priceEn(BOOKING_SPLIT.monthlyHuf)} a month, reminders and review requests included. Upkeep on its own has no minimum term and is cancellable monthly.`,
     },
   },
   {

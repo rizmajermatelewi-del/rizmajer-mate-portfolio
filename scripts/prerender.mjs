@@ -94,6 +94,8 @@ const HU_ALLOWED_ON_EN = [
   /Adatvédelem/g,
   /Általános Szerződési Feltételek/g,
   /ÁSZF/g,
+  /* A demo business's name, the same in English. */
+  /Habfürdő/g,
 ]
 
 /* The Hungarian locale codes, which the diacritic rule cannot see — "hu_HU"

@@ -4,8 +4,8 @@ import { PROJECTS_FULL } from './projects'
 import { t, untranslatedIn } from '../i18n/t'
 
 describe('services catalogue', () => {
-  it('has three groups and every string in both languages', () => {
-    expect(SERVICE_GROUPS.map((g) => g.id)).toEqual(['weboldalak', 'eladas', 'folyamatos'])
+  it('has four groups and every string in both languages', () => {
+    expect(SERVICE_GROUPS.map((g) => g.id)).toEqual(['weboldalak', 'eladas', 'ugyfelek', 'folyamatos'])
     expect(untranslatedIn(SERVICE_GROUPS)).toEqual([])
   })
 
@@ -26,14 +26,15 @@ describe('services catalogue', () => {
   it('links a demo only where the portfolio has that live demo', () => {
     const live = PROJECTS_FULL.map((p) => p.live)
     for (const s of ALL_SERVICES.filter((x) => x.demo)) expect(live, s.id).toContain(s.demo)
-    expect(ALL_SERVICES.filter((s) => s.demo)).toHaveLength(11)
+    expect(ALL_SERVICES.filter((s) => s.demo)).toHaveLength(12)
   })
 
   it('keeps the tier floors on the matching catalogue items', () => {
     const price = (id) => ALL_SERVICES.find((s) => s.id === id).priceHuf
     expect(price('bemutatkozo')).toBe(TIER_FLOORS.intro)
     expect(price('idopontfoglalo')).toBe(TIER_FLOORS.booking)
-    expect(price('rendeles')).toBe(TIER_FLOORS.booking)
+    expect(price('rendeles')).toBe(TIER_FLOORS.order)
+    expect(price('szallasfoglalo')).toBe(TIER_FLOORS.order)
   })
 })
 

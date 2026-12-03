@@ -29,8 +29,8 @@ describe('PROJECTS_FULL', () => {
   })
 
   it('pins the project count, so a change to the list cannot be accidental', () => {
-    expect(PROJECTS_FULL).toHaveLength(15)
-    expect(PROJECT_COUNT).toBe(15)
+    expect(PROJECTS_FULL).toHaveLength(16)
+    expect(PROJECT_COUNT).toBe(16)
   })
 
   it('keeps derived live/repo counts in sync with the array', () => {

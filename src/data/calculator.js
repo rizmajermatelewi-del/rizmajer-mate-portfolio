@@ -182,7 +182,7 @@ export const estimate = (ids, selectedIds) => breakdown(ids, selectedIds)?.total
 
 /* Upkeep is a choice in the calculator, not a line in the one-off price:
    it is monthly and never discounted. */
-export const UPKEEP = ALL_SERVICES.filter((s) => s.priceUnit === 'month')
+export const UPKEEP = ALL_SERVICES.filter((s) => s.upkeep)
 
 /* What the site costs to keep online, paid to the registrar and host in
    the client's name, not to Máté; the same range the FAQ quotes. */

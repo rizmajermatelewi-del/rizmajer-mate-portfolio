@@ -51,6 +51,10 @@ import allatorvosCard from '../assets/demos/allatorvos-card.webp'
 import allatorvos01 from '../assets/demos/allatorvos-01.webp'
 import allatorvos02 from '../assets/demos/allatorvos-02.webp'
 import allatorvos03 from '../assets/demos/allatorvos-03.webp'
+import kutyakozmetikaCard from '../assets/demos/kutyakozmetika-card.webp'
+import kutyakozmetika01 from '../assets/demos/kutyakozmetika-01.webp'
+import kutyakozmetika02 from '../assets/demos/kutyakozmetika-02.webp'
+import kutyakozmetika03 from '../assets/demos/kutyakozmetika-03.webp'
 import ugyvedCard from '../assets/demos/ugyved-card.webp'
 import ugyved01 from '../assets/demos/ugyved-01.webp'
 import ugyved02 from '../assets/demos/ugyved-02.webp'
@@ -840,6 +844,60 @@ export const PROJECTS_FULL = [
     ],
     github: DEMOS_REPO_READY ? `${DEMOS_REPO}/tree/main/allatorvos` : '#',
     live: 'https://demo-allatorvos.vercel.app',
+    trade: 'szepseg',
+  },
+  {
+    title: { hu: 'Habfürdő Kutyakozmetika: ne vesszen el egy ügyfél sem', en: 'Habfürdő dog grooming: no customer slips away' },
+    text: {
+      hu: 'Bemutató kutyakozmetika: egy asszisztens, ami csak a szalon adataiból válaszol, a kutya súlyából árat számol és a beszélgetésből foglal; SMS a nem fogadott hívásra; emlékeztető és értékeléskérés a látogatás körül. Saját kezdeményezés, nem ügyfélmunka.',
+      en: 'Demo dog groomer: an assistant that answers only from the salon\'s own facts, works the price out from the dog\'s weight and books from the conversation; a text after a missed call; a reminder and a review request around the visit. My own initiative, not client work.',
+    },
+    tech: ['Vite', 'JavaScript'],
+    features: [
+      { hu: 'Asszisztens, ami nem talál ki semmit', en: 'An assistant that makes nothing up' },
+      { hu: 'SMS a nem fogadott hívásra', en: 'A text after a missed call' },
+      { hu: 'Emlékeztető és értékeléskérés magától', en: 'Reminders and review requests by themselves' },
+    ],
+    featured: false,
+    label: { hu: 'Bemutató projekt', en: 'Demo project' },
+    tone: { from: '--color-card-2', to: '--color-deep', accent: '--color-primary' },
+    image: kutyakozmetikaCard,
+    imageAlt: {
+      hu: 'Habfürdő bemutató: levendula oldal, a cím és egy élő jelenet a nem fogadott hívástól az értékelésig',
+      en: 'Habfürdő demo: a lavender page, the headline and a live scene from a missed call to a review',
+    },
+    year: neutral('2026'),
+    role: { hu: 'Tervezés, fejlesztés, deploy', en: 'Design, build, deploy' },
+    problem: {
+      hu: 'A kozmetikus fürdetés közben nem tudja felvenni a telefont, és aki nem ér el senkit, a következő szalont hívja. Az árat és a szabad időpontot mindenki ugyanúgy kérdezi, újra és újra.',
+      en: 'A groomer cannot answer the phone mid-bath, and a caller who reaches nobody rings the next salon. Everyone asks the same price and free-slot questions, again and again.',
+    },
+    solution: {
+      hu: 'Az asszisztens kulcsszavakból ismeri fel a kérdést, a súlyból méretet és árat számol, a napnevekből szabad időpontot keres, és amire nincs biztos válasza, azt továbbítja. A nem fogadott hívás SMS-e a nyitvatartáshoz igazodik. Az értékelést mindenkitől kéri, nem csak az elégedettektől. A logika tesztelt modul.',
+      en: 'The assistant spots the question from keywords, works out size and price from the weight, finds free slots from day names, and passes on anything it cannot answer for sure. The missed-call text follows the opening hours. Reviews are asked from everyone, not only the happy ones. The logic is a tested module.',
+    },
+    gallery: [
+      {
+        src: kutyakozmetika01,
+        alt: { hu: 'Nyitóoldal: a cím és az élő jelenet a nem fogadott hívástól a foglalásig', en: 'Landing: the headline and the live scene from a missed call to a booking' },
+        width: 1280,
+        height: 800,
+      },
+      {
+        src: kutyakozmetika02,
+        alt: { hu: 'Az asszisztens egy 15 kilós kutya árát és a szombati szabad időpontokat mondja', en: 'The assistant quotes the price for a 15 kg dog and the free Saturday slots' },
+        width: 1280,
+        height: 800,
+      },
+      {
+        src: kutyakozmetika03,
+        alt: { hu: 'Nem fogadott hívás: a hívó telefonján megérkezik az SMS a foglalási linkkel', en: 'A missed call: the text with the booking link arrives on the caller\'s phone' },
+        width: 1280,
+        height: 800,
+      },
+    ],
+    github: DEMOS_REPO_READY ? `${DEMOS_REPO}/tree/main/kutyakozmetika` : '#',
+    live: 'https://demo-kutyakozmetika.vercel.app',
     trade: 'szepseg',
   },
   {

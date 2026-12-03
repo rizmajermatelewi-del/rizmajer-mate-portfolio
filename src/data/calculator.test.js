@@ -13,8 +13,8 @@ describe('price calculator', () => {
   })
 
   it('adds percentages to the base, not to each other, and rounds up to 10 000', () => {
-    // idopontfoglalo 690 000: +30% english = 207 000, +25% rush = 172 500 -> 1 069 500 -> 1 070 000
-    expect(estimate('idopontfoglalo', ['english', 'rush'])).toBe(1070000)
+    // idopontfoglalo 290 000: +30% english = 87 000, +25% rush = 72 500 -> 449 500 -> 450 000
+    expect(estimate('idopontfoglalo', ['english', 'rush'])).toBe(450000)
     // bemutatkozo 240 000 + copy 40 000 = 280 000
     expect(estimate('bemutatkozo', ['copy'])).toBe(280000)
   })
@@ -53,20 +53,20 @@ describe('breakdown and upkeep', () => {
     expect(untranslatedIn(b.lines.map((l) => l.label))).toEqual([])
   })
 
-  it('offers both monthly upkeep tiers', async () => {
+  it('offers the three monthly plans as upkeep, and only those', async () => {
     const { UPKEEP } = await import('./calculator')
-    expect(UPKEEP.map((s) => s.id)).toEqual(['uzemeltetes-alap', 'uzemeltetes'])
+    expect(UPKEEP.map((s) => s.id)).toEqual(['uzemeltetes-alap', 'uzemeltetes', 'uzemeltetes-plusz'])
   })
 })
 
 describe('combined services', () => {
   it('sums the services, charges a flat extra once and a percentage on what it covers', async () => {
     const { breakdown } = await import('./calculator')
-    // bemutatkozo 240 000 + idopontfoglalo 690 000 + napi-menu 350 000 = 1 280 000
-    // copy flat 40 000 once (site only); english 30% of all three = 384 000
+    // bemutatkozo 240 000 + idopontfoglalo 290 000 + napi-menu 350 000 = 880 000
+    // copy flat 40 000 once (site only); english 30% of all three = 264 000
     const b = breakdown(['bemutatkozo', 'idopontfoglalo', 'napi-menu'], ['copy', 'english'])
-    expect(b.lines.reduce((a, l) => a + l.huf, 0)).toBe(1280000 + 40000 + 384000)
-    expect(b.total).toBe(1710000)
+    expect(b.lines.reduce((a, l) => a + l.huf, 0)).toBe(880000 + 40000 + 264000)
+    expect(b.total).toBe(1190000)
     expect(breakdown(['bemutatkozo', 'nincs-ilyen'])).toBeNull()
   })
 })

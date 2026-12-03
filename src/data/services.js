@@ -39,16 +39,25 @@ import { forint, priceEn } from './fx.js'
 
 /* Floors other files quote in prose (faq.js). Named by role, not position,
    so inserting an offer cannot silently move one. */
+/* Repriced 2026-12-03 at Máté's direction, from a market check (booking
+   sites 300–350k in Hungary, rented booking tools 4–12k a month): booking
+   690k → 290k, with a 149k + monthly option on a 12-month contract, so the
+   first yes is easy and the income is monthly. Ordering and room booking
+   are bigger builds and got their own 490k. */
 export const TIER_FLOORS = {
   intro: 240000,
-  booking: 690000,
+  booking: 290000,
+  order: 490000,
 }
 
-export const RETAINER_HUF = 25000
+export const BOOKING_SPLIT = { upfrontHuf: 149000, monthlyHuf: 14900, months: 12 }
+
+/* The cheapest monthly plan, which the FAQ and the knowledge file quote. */
+export const RETAINER_HUF = 9900
 
 export const RETAINER = {
-  hu: `Karbantartás, ha kéred: ${forint(RETAINER_HUF)}/hó-tól: frissítések, biztonsági mentés, havi egy óra apró módosítás, és ha leáll, én veszem észre, nem te. Nincs hűségidő, hónapra felmondható.`,
-  en: `Upkeep if you want it: from ${priceEn(RETAINER_HUF)} a month: updates, backups, an hour of small changes each month, and if it goes down I notice rather than you. No minimum term, cancellable monthly.`,
+  hu: `Karbantartás, ha kéred: ${forint(RETAINER_HUF)}/hó-tól: frissítések, biztonsági mentés, leállásfigyelés és havonta egy apró módosítás. Foglalási rendszerrel ${forint(BOOKING_SPLIT.monthlyHuf)}/hó, ebben az emlékeztetők és az értékeléskérés is benne vannak. Önálló karbantartásnál nincs hűségidő, hónapra felmondható.`,
+  en: `Upkeep if you want it: from ${priceEn(RETAINER_HUF)} a month: updates, backups, downtime monitoring and one small change each month. With a booking system ${priceEn(BOOKING_SPLIT.monthlyHuf)} a month, reminders and review requests included. Upkeep on its own has no minimum term and is cancellable monthly.`,
 }
 
 export const LABELS = {
@@ -285,10 +294,13 @@ export const SERVICE_GROUPS = [
           en: 'For anyone who wants to stop taking bookings by phone, by message, and by hand.',
         },
         includes: [
-          { hu: 'Online időpontfoglalás', en: 'Booking online' },
+          { hu: 'Online időpontfoglalás, automatikus e-mail értesítéssel', en: 'Booking online, with e-mail notifications sent automatically' },
           { hu: 'Adminfelület, amit te is használsz', en: 'An admin screen you will actually use' },
-          { hu: 'Automatikus e-mail értesítések', en: 'Notifications by e-mail, automatically' },
           { hu: 'Kapacitás- és időpontkezelés, hogy ne legyen ütközés', en: 'Capacity and slot handling, so nothing collides' },
+          {
+            hu: `Vagy ${forint(BOOKING_SPLIT.upfrontHuf)} + ${forint(BOOKING_SPLIT.monthlyHuf)}/hó, ${BOOKING_SPLIT.months} hónapos szerződéssel, a foglalási csomaggal együtt`,
+            en: `Or ${priceEn(BOOKING_SPLIT.upfrontHuf)} plus ${priceEn(BOOKING_SPLIT.monthlyHuf)} a month on a ${BOOKING_SPLIT.months}-month contract, booking plan included`,
+          },
         ],
         priceHuf: TIER_FLOORS.booking,
         timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
@@ -335,7 +347,7 @@ export const SERVICE_GROUPS = [
           { hu: 'Értesítés minden új rendelésről', en: 'A notification for every new order' },
           { hu: 'Rendelési lista, amit te kezelsz', en: 'An order list you run yourself' },
         ],
-        priceHuf: TIER_FLOORS.booking,
+        priceHuf: TIER_FLOORS.order,
         timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
         demo: 'https://demo-napi-menu.vercel.app',
         proof: {
@@ -360,7 +372,7 @@ export const SERVICE_GROUPS = [
           { hu: 'Foglalási lista és e-mail értesítés', en: 'A booking list and an e-mail for each booking' },
           { hu: 'Ha ugyanaz a szoba portálon is fent van, a dupla foglalást kézzel kell kizárni, ezt előre megbeszéljük', en: 'If the same room is also on a portal, double bookings need ruling out by hand, and we agree how up front' },
         ],
-        priceHuf: TIER_FLOORS.booking,
+        priceHuf: TIER_FLOORS.order,
         timeline: { hu: 'Átadás jellemzően 3-6 hét', en: 'Delivered in 3-6 weeks, typically' },
         demo: 'https://demo-szallas.vercel.app',
         isNew: true,
@@ -474,35 +486,43 @@ export const SERVICE_GROUPS = [
     ],
   },
   {
-    id: 'folyamatos',
-    title: { hu: 'Rend a háttérben', en: 'Order behind the scenes' },
+    id: 'ugyfelek',
+    title: { hu: 'Ne vesszen el egy ügyfél sem', en: 'No customer slips away' },
     intro: {
-      hu: 'Ha az emlékeztetés, az értékelések és a karbantartás ma fejben vagy füzetben van, vagy azt szeretnéd, hogy az átadás után is legyen, aki figyel az oldalra.',
-      en: 'When reminders, reviews and upkeep live in your head or a notebook today, or you want someone still looking after the site once it is handed over.',
+      hu: 'Ha a nem fogadott hívás, az elfelejtett időpont és a meg sem kért értékelés ma elviszi a vendéget.',
+      en: 'When a missed call, a forgotten appointment or a review nobody asked for costs you customers today.',
     },
     items: [
+      /* Added 2026-12-03 once the kutyakozmetika demo stood behind it (the
+         rule since 2026-10-13: no offer without something to show). Scripted
+         on the demo; on a client site it answers from their own data and
+         hands anything it cannot answer to them, never guessing a price. */
       {
-        id: 'atvilagitas',
-        name: { hu: 'Weboldal- és folyamatátvilágítás', en: 'Site and process audit' },
+        id: 'asszisztens',
+        name: { hu: 'Online asszisztens', en: 'Online assistant' },
         problem: {
-          hu: 'Végigmérem a meglévő oldaladat: mitől lassú, hol akad el a látogató, mi az, amit egy fogyatékkal élő vagy idősebb vásárló nem tud használni.',
-          en: 'I go over your existing site on a phone and on a computer: what makes it slow, where visitors give up, and what a disabled or older customer cannot use at all.',
+          hu: 'A látogató a weboldaladon kérdez, és azonnal választ kap az áraidról, a szabad időpontokról és a nyitvatartásról, éjjel is. Amit nem tud biztosan, azt továbbítja neked, nem talál ki semmit.',
+          en: 'Visitors ask on your site and get an answer straight away about your prices, free slots and opening hours, at night too. Anything it is not sure of goes to you; it makes nothing up.',
         },
         forWho: {
-          hu: 'Annak, akinek van oldala, és tudni akarja, mi a baj vele, mielőtt pénzt költ rá.',
-          en: 'For anyone with a site who wants to know what is wrong with it before spending money on it.',
+          hu: 'Szalonnak, szerviznek, kozmetikának: ahol a „mennyibe kerül?” és a „van még hely?” kérdések viszik el a napot.',
+          en: 'For salons, repair shops and beauticians, where "how much is it?" and "any slots left?" eat up the day.',
         },
         includes: [
-          /* Split from the free review (2026-10-21, Máté): the free one is a
-             quick three-point list; this is the measured, complete version. */
-          { hu: 'Mélyebb, mint az ingyenes átvilágítás: mérés, akadálymentesség, a teljes ügyfélút', en: 'Deeper than the free review: measured speed, accessibility, the whole customer path' },
-          { hu: 'Írásban, fontossági sorrendben', en: 'In writing, in order of importance' },
-          { hu: 'Akkor is a tiéd, ha nem velem csináltatod meg', en: 'Yours to keep, even if someone else does the fixing' },
-          { hu: 'Ha velem, az árát beszámítom a javításba', en: 'If I do it, the fee comes off the price of the work' },
+          { hu: 'Válasz a te áraidból, nyitvatartásodból és szabad időpontjaidból', en: 'Answers from your own prices, hours and free slots' },
+          { hu: 'Foglalás a beszélgetésből', en: 'Booking straight from the conversation' },
+          { hu: 'Amit nem tud, továbbítja neked', en: 'What it does not know, it passes to you' },
+          { hu: 'Az adatait havonta frissítem', en: 'I keep its facts up to date every month' },
         ],
-        priceHuf: 45000,
-        priceUnit: 'flat',
-        timeline: { hu: 'Jellemzően néhány nap', en: 'Usually a few days' },
+        priceHuf: 19900,
+        priceUnit: 'month',
+        timeline: { hu: 'Beállítás jellemzően 1 hét', en: 'Set up in a week, typically' },
+        demo: 'https://demo-kutyakozmetika.vercel.app',
+        isNew: true,
+        proof: {
+          hu: 'A bemutatóban a kutya súlyából kiszámolja az árat, és a beszélgetésből foglal.',
+          en: 'In the demo it works the price out from the dog\'s weight and books from the conversation.',
+        },
       },
       {
         id: 'emlekezteto',
@@ -529,13 +549,6 @@ export const SERVICE_GROUPS = [
           en: 'In the demo the whole vaccination calendar is worked out from the date of birth.',
         },
       },
-      /* Upkeep in two tiers. Three from 2026-09-24, because one tier left the
-         owner of a quiet one-pager paying for hours they never use; the
-         premium tier went with the 2026-10-13 trim. Priced against the
-         market check: freelancer basic 10–20e, standard 15–35e a month.
-         Standard is the old single offer, unchanged, which is why it keeps
-         RETAINER_HUF and the FAQ keeps quoting it. `timeline` carries the
-         reply time for a fault, the thing the tiers differ in besides hours. */
       {
         id: 'ertekeles',
         name: { hu: 'Google-értékelés gyűjtő', en: 'Google review collector' },
@@ -556,7 +569,44 @@ export const SERVICE_GROUPS = [
         timeline: { hu: 'Átadás jellemzően 1-2 hét', en: 'Delivered in 1-2 weeks, typically' },
         isNew: true,
       },
-
+    ],
+  },
+  {
+    id: 'folyamatos',
+    title: { hu: 'Rend a háttérben', en: 'Order behind the scenes' },
+    intro: {
+      hu: 'Ha azt szeretnéd, hogy az átadás után is legyen, aki figyel az oldalra, vagy előbb tudni akarod, mi a baj a mostanival.',
+      en: 'When you want someone still looking after the site once it is handed over, or first want to know what is wrong with the one you have.',
+    },
+    items: [
+      {
+        id: 'atvilagitas',
+        name: { hu: 'Weboldal- és folyamatátvilágítás', en: 'Site and process audit' },
+        problem: {
+          hu: 'Végigmérem a meglévő oldaladat: mitől lassú, hol akad el a látogató, mi az, amit egy fogyatékkal élő vagy idősebb vásárló nem tud használni.',
+          en: 'I go over your existing site on a phone and on a computer: what makes it slow, where visitors give up, and what a disabled or older customer cannot use at all.',
+        },
+        forWho: {
+          hu: 'Annak, akinek van oldala, és tudni akarja, mi a baj vele, mielőtt pénzt költ rá.',
+          en: 'For anyone with a site who wants to know what is wrong with it before spending money on it.',
+        },
+        includes: [
+          /* Split from the free review (2026-10-21, Máté): the free one is a
+             quick three-point list; this is the measured, complete version. */
+          { hu: 'Mélyebb, mint az ingyenes átvilágítás: mérés, akadálymentesség, a teljes ügyfélút', en: 'Deeper than the free review: measured speed, accessibility, the whole customer path' },
+          { hu: 'Írásban, fontossági sorrendben', en: 'In writing, in order of importance' },
+          { hu: 'Akkor is a tiéd, ha nem velem csináltatod meg', en: 'Yours to keep, even if someone else does the fixing' },
+          { hu: 'Ha velem, az árát beszámítom a javításba', en: 'If I do it, the fee comes off the price of the work' },
+        ],
+        priceHuf: 45000,
+        priceUnit: 'flat',
+        timeline: { hu: 'Jellemzően néhány nap', en: 'Usually a few days' },
+      },
+      /* Monthly plans, three tiers from 2026-12-03 (Máté's go). The hour of
+         changes is gone from the plans: an hour is 16 000 Ft of work, more
+         than the cheapest plan. Bigger changes are billed by the hour.
+         `upkeep: true` is what the calculator offers as upkeep, so the
+         monthly assistant above does not turn up there as a tier. */
       {
         id: 'uzemeltetes-alap',
         name: { hu: 'Alap karbantartás', en: 'Basic upkeep' },
@@ -565,36 +615,60 @@ export const SERVICE_GROUPS = [
           en: 'Updates, backups and downtime monitoring for a quiet site that rarely needs changing.',
         },
         forWho: {
-          hu: 'Bemutatkozó oldalnak, ahol havonta nincs mit módosítani. Nincs hűségidő, hónapra felmondható.',
-          en: 'For an introductory site with nothing to change month to month. No minimum term, cancellable monthly.',
+          hu: 'Bemutatkozó oldalnak, ahol havonta alig van mit módosítani. Nincs hűségidő, hónapra felmondható.',
+          en: 'For an introductory site with little to change month to month. No minimum term, cancellable monthly.',
         },
         includes: [
           { hu: 'Frissítések és heti biztonsági mentés', en: 'Updates and weekly backups' },
           { hu: 'Leállásfigyelés', en: 'Downtime monitoring' },
-          { hu: 'Módosítás óradíjban, ha kell', en: 'Changes at the hourly rate, when needed' },
+          { hu: 'Havonta egy apró módosítás: szöveg, kép vagy nyitvatartás', en: 'One small change a month: text, a photo or opening hours' },
         ],
-        priceHuf: 15000,
+        priceHuf: RETAINER_HUF,
         priceUnit: 'month',
+        upkeep: true,
         timeline: { hu: 'Hibára 2 munkanapon belül reagálok', en: 'I respond to a fault within 2 working days' },
       },
       {
         id: 'uzemeltetes',
-        name: { hu: 'Standard karbantartás', en: 'Standard upkeep' },
+        name: { hu: 'Foglalási csomag', en: 'Booking plan' },
         problem: {
-          hu: 'Frissítések, biztonsági mentés, havi egy óra apró módosítás, és ha leáll, én veszem észre, nem te.',
-          en: 'Updates, backups, an hour of small changes each month, and if it goes down I notice rather than you.',
+          hu: 'A foglalási rendszer fut, az emlékeztetők és az értékeléskérések maguktól mennek ki, és ha valami leáll, én veszem észre, nem te.',
+          en: 'The booking system keeps running, reminders and review requests go out by themselves, and if anything goes down I notice rather than you.',
         },
         forWho: {
-          hu: 'Annak, aki nem akar a weboldala működésével foglalkozni. Nincs hűségidő, hónapra felmondható.',
-          en: 'For anyone who would rather not think about keeping their site running. No minimum term, cancellable monthly.',
+          hu: 'Annak, akinek foglalási rendszere van, és nem akar a működésével foglalkozni.',
+          en: 'For anyone with a booking system who would rather not think about keeping it running.',
         },
         includes: [
-          { hu: 'Frissítések és napi biztonsági mentés', en: 'Updates and daily backups' },
-          { hu: 'Havi egy óra apró módosítás', en: 'An hour of small changes each month' },
-          { hu: 'Leállásfigyelés', en: 'Downtime monitoring' },
+          { hu: 'Minden, ami az alap karbantartásban, napi mentéssel', en: 'Everything in basic upkeep, with daily backups' },
+          { hu: 'Emlékeztető az időpont előtt, értékeléskérés utána', en: 'A reminder before the visit, a review request after it' },
+          { hu: 'Havi rövid jelentés: foglalások, értékelések', en: 'A short monthly report: bookings and reviews' },
         ],
-        priceHuf: RETAINER_HUF,
+        priceHuf: BOOKING_SPLIT.monthlyHuf,
         priceUnit: 'month',
+        upkeep: true,
+        timeline: { hu: 'Hibára egy munkanapon belül reagálok', en: 'I respond to a fault within one working day' },
+      },
+      {
+        id: 'uzemeltetes-plusz',
+        name: { hu: 'Növekedési csomag', en: 'Growth plan' },
+        problem: {
+          hu: 'Az oldal nem csak fut, hanem hónapról hónapra többen találnak rád a Google-ben és a térképen.',
+          en: 'The site does not just run: month by month more people find you on Google and on the map.',
+        },
+        forWho: {
+          hu: 'Annak, aki több új vendéget szeretne, és nincs ideje a Google-profiljával foglalkozni.',
+          en: 'For anyone who wants more new customers and has no time to look after their Google profile.',
+        },
+        includes: [
+          { hu: 'Minden, ami a foglalási csomagban', en: 'Everything in the booking plan' },
+          { hu: 'Havi két bejegyzés a Google-cégprofilodon', en: 'Two posts a month on your Google Business Profile' },
+          { hu: 'Negyedévente egy új helyi aloldal (település vagy szolgáltatás)', en: 'A new local page every quarter (a town or a service)' },
+        ],
+        priceHuf: 24900,
+        priceUnit: 'month',
+        upkeep: true,
+        isNew: true,
         timeline: { hu: 'Hibára egy munkanapon belül reagálok', en: 'I respond to a fault within one working day' },
       },
     ],

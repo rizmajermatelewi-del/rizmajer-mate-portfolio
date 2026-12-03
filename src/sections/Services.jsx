@@ -200,7 +200,7 @@ export default function Services() {
             (2026-11-10, Máté): the owner picks what hurts, then sees what fixes
             it. Still the WAI-ARIA tabs pattern underneath, so arrows, Home and
             End keep working and only the open door is in the Tab order. */}
-        <div role="tablist" aria-label={t(COPY.tablist, locale)} className="mt-10 sm:mt-12 grid gap-3 sm:grid-cols-3">
+        <div role="tablist" aria-label={t(COPY.tablist, locale)} className="mt-10 sm:mt-12 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {SERVICE_GROUPS.map((g, i) => {
             // Floor over every item, flat ones included: a door reading 150 000 Ft-tól
             // over a 30 000 Ft item was the critique's trust bug (2026-11-10).
@@ -243,15 +243,32 @@ export default function Services() {
             {(() => {
               const proven = g.items.filter((s) => !s.isNew)
               const fresh = g.items.filter((s) => s.isNew)
-              const hiddenCount = Math.max(proven.length - 3, 0) + fresh.length
+              /* A door with nothing proven yet (the automation group, 2026-12-03)
+                 shows its new offers straight away rather than an empty card
+                 and a button. */
+              const allNew = proven.length === 0
+              const hiddenCount = allNew ? 0 : Math.max(proven.length - 3, 0) + fresh.length
               const isOpen = Boolean(more[g.id])
-              return (
+              const freshBlock = fresh.length > 0 && (
                 <>
-                  <div className="mt-6 card-invert border border-divider rounded-4xl overflow-hidden shadow-e2">
-                    {proven.slice(0, 3).map((s) => (
+                  <h3 className={`${allNew ? 'mt-6' : 'mt-10'} font-display font-bold text-xl text-ink tracking-tight`}>{t(COPY.newHeading, locale)}</h3>
+                  <p className="text-muted text-sm leading-relaxed max-w-prose mt-2">{t(COPY.newNote, locale)}</p>
+                  <div className="mt-5 card-invert border border-divider rounded-4xl overflow-hidden shadow-e2">
+                    {fresh.map((s) => (
                       <ServiceRow key={s.id} s={s} locale={locale} />
                     ))}
                   </div>
+                </>
+              )
+              return (
+                <>
+                  {allNew ? freshBlock : (
+                    <div className="mt-6 card-invert border border-divider rounded-4xl overflow-hidden shadow-e2">
+                      {proven.slice(0, 3).map((s) => (
+                        <ServiceRow key={s.id} s={s} locale={locale} />
+                      ))}
+                    </div>
+                  )}
                   <div id={`szolg-more-${g.id}`} hidden={!isOpen}>
                     {proven.length > 3 && (
                       <div className="mt-4 card-invert border border-divider rounded-4xl overflow-hidden shadow-e2">
@@ -260,17 +277,7 @@ export default function Services() {
                         ))}
                       </div>
                     )}
-                    {fresh.length > 0 && (
-                      <>
-                        <h3 className="mt-10 font-display font-bold text-xl text-ink tracking-tight">{t(COPY.newHeading, locale)}</h3>
-                        <p className="text-muted text-sm leading-relaxed max-w-prose mt-2">{t(COPY.newNote, locale)}</p>
-                        <div className="mt-5 card-invert border border-divider rounded-4xl overflow-hidden shadow-e2">
-                          {fresh.map((s) => (
-                            <ServiceRow key={s.id} s={s} locale={locale} />
-                          ))}
-                        </div>
-                      </>
-                    )}
+                    {!allNew && freshBlock}
                     {g.id === 'eladas' && <BuildOrSubscribe locale={locale} />}
                   </div>
                   {hiddenCount > 0 && (
