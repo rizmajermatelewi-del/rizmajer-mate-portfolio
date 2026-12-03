@@ -7,6 +7,8 @@ import PriceCalculator from './PriceCalculator'
 import { useLocale } from '../i18n/useLocale'
 import { t } from '../i18n/t'
 import Hl from '../components/Hl'
+import DemoScene from '../components/DemoScene'
+import { SCENES } from '../data/scenes'
 
 const COPY = {
   count: { hu: 'szolgáltatás', en: 'services' },
@@ -237,6 +239,7 @@ export default function Services() {
             catalogue, not just tab one. */}
         {SERVICE_GROUPS.map((g, i) => (
           <div key={g.id} id={`szolg-panel-${g.id}`} role="tabpanel" aria-labelledby={`szolg-tab-${g.id}`} hidden={active !== i} className="mt-7">
+            {SCENES[g.id] && active === i && <DemoScene key={g.id} scene={SCENES[g.id]} locale={locale} />}
             {/* Three headline offers per door, the rest one tap away (2026-11-11,
                 Máté: too much to read). The rest stays in the DOM, only hidden,
                 so the prerendered HTML still carries the whole catalogue. */}
