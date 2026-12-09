@@ -23,8 +23,8 @@ const COPY = {
   headingLead: { hu: 'Próbáld ki nyugodtan,', en: 'Take your time and try it' },
   headingAccent: { hu: 'mielőtt döntesz.', en: 'before you decide.' },
   intro: {
-    hu: '==Mindegyik megnyitható==, és a kódja nyilvános. Kitalált vállalkozások, valós problémákkal. Az első fizető ügyfelem oldala most készül az átadásra; amint él, itt lesz az első helyen.',
-    en: '==Every one can be opened==, and its code is public. Invented businesses, real problems. My first paying client’s site is being prepared for handover; once it is live, it goes first here.',
+    hu: '==Mindegyik megnyitható==: kitalált vállalkozások, valós problémákkal. Élő ügyfélmunkáim: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu) és AB Masszázs (abmasszazs.hu).',
+    en: '==Every one can be opened==: invented businesses, real problems. Live client work: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu) and AB Masszázs (abmasszazs.hu).',
   },
   whatItDoes: { hu: 'Amit tud', en: 'What it does' },
   all: { hu: 'Mind', en: 'All' },

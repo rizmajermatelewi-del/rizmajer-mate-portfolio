@@ -86,6 +86,11 @@ const HU_ALLOWED_ON_EN = [
      and translating it would name a town that does not exist. Listed rather
      than the rule weakened, like every other entry here. */
   /Inárcs/g,
+  /* Client business names in the Projects intro: proper nouns, the same on
+     /en, so translating them would name businesses that do not exist. */
+  /Pintér Autómentés/g,
+  /Galéria Antikvitás/g,
+  /AB Masszázs/g,
   /* A product name, like Barion or Billingo beside it in the webshop card:
      the invoicing service is called Számlázz.hu in English too. */
   /Számlázz\.hu/g,

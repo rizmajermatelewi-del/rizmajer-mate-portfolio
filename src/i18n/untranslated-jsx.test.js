@@ -42,6 +42,7 @@ const ALLOWED = [
   /Általános Szerződési Feltételek/,
   /ÁSZF/,
   /Inárcs/, // a place name, same in English; prerender.mjs allows it on /en too
+  /Pintér Autómentés|Galéria Antikvitás|AB Masszázs/, // client business names, proper nouns in both languages
 ]
 
 const HUNGARIAN = /[áéíóöőúüűÁÉÍÓÖŐÚÜŰ]/
