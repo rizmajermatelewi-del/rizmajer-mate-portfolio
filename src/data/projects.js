@@ -88,79 +88,6 @@ export const TRADES = [
 ]
 
 export const PROJECTS_FULL = [
-  /* The one WordPress project (2026-12-09): first, because agencies hand out
-     Elementor/WooCommerce work. Its live URL opens the whole site, wp-admin
-     included, in WordPress Playground; the code is the child theme plus WP-CLI
-     setup scripts in DEMOS/parazs-wordpress. */
-  {
-    title: {
-      hu: 'Parázs Kávépörkölő: WordPress-webáruház',
-      en: 'Parázs Coffee Roasters: WordPress shop',
-    },
-    text: {
-      hu: 'Bemutató kávépörkölő-webáruház Elementorral és WooCommerce-szel: kiszerelés és őrlés szerinti változatok, magyar áfa és szállítás, a partnerkávézók ACF-fel szerkeszthetők. Az adminfelülettel együtt kipróbálható. Saját kezdeményezés, nem ügyfélmunka.',
-      en: 'Demo coffee roaster shop built with Elementor and WooCommerce: size and grind variations, Hungarian VAT and shipping, partner cafes editable through ACF. You can try it with the admin included. My own initiative, not client work.',
-    },
-    tech: ['WordPress', 'Elementor', 'WooCommerce', 'ACF'],
-    features: [
-      { hu: 'WooCommerce-bolt 64 termékváltozattal', en: 'WooCommerce shop with 64 variations' },
-      { hu: 'Elementor-oldalak globális színekkel és betűkkel', en: 'Elementor pages on global colours and fonts' },
-      { hu: 'Partnerlista ACF-mezőkkel, a wp-adminból', en: 'Partner list on ACF fields, edited in wp-admin' },
-    ],
-    featured: true,
-    label: { hu: 'Bemutató projekt', en: 'Demo project' },
-    tone: { from: '--color-card-4', to: '--color-deep', accent: '--color-primary' },
-    image: parazsCard,
-    imageAlt: {
-      hu: 'Parázs Kávépörkölő bemutató: sötét nyitóoldal nagy krémszínű címmel, mellette egy rajzolódó pörkölési görbe',
-      en: 'Parázs roaster demo: dark landing page with a large cream headline, next to a roast curve being drawn',
-    },
-    year: neutral('2026'),
-    role: {
-      hu: 'Tervezés, WordPress-fejlesztés, gyermektéma',
-      en: 'Design, WordPress build, child theme',
-    },
-    problem: {
-      hu: 'Egy kis pörkölőnek a lakossági vevőnek boltot, a kávézóknak heti szállítást kell kínálnia, és a partnereit maga akarja frissíteni, fejlesztő nélkül.',
-      en: 'A small roaster has to sell to home buyers and offer weekly delivery to cafes, and wants to update its partner list itself, without a developer.',
-    },
-    solution: {
-      hu: 'Elementor-oldalak a kit globális beállításain, WooCommerce kiszerelés × őrlés változatokkal, magyar áfával, Foxpost/GLS szállítással és utánvéttel, ACF-es referencia-tartalomtípus, gyermektéma. Követő süti nélkül, mobilon 90 feletti PageSpeed.',
-      en: 'Elementor pages on the kit globals, WooCommerce with size × grind variations, Hungarian VAT, Foxpost/GLS shipping and cash on delivery, an ACF reference post type and a child theme. No tracking cookies, 90+ mobile PageSpeed.',
-    },
-    gallery: [
-      {
-        src: parazs01,
-        alt: {
-          hu: 'Nyitóoldal: „Kedden pörkölünk. Csütörtökön már az Ön csészéjében van.”, mellette a heti adag pörkölési görbéje',
-          en: 'Landing: "We roast on Tuesday. By Thursday it is in your cup.", next to the weekly batch roast curve',
-        },
-        width: 1280,
-        height: 800,
-      },
-      {
-        src: parazs02,
-        alt: {
-          hu: 'A bolt: nyolc kávé színes tasakokban, árakkal 250 g-tól 1 kg-ig',
-          en: 'The shop: eight coffees in coloured bags, priced from 250 g to 1 kg',
-        },
-        width: 1280,
-        height: 800,
-      },
-      {
-        src: parazs03,
-        alt: {
-          hu: 'Termékoldal: Etiópia Guji, kiszerelés és őrlés választóval, 1 kg filter 14 590 Ft',
-          en: 'Product page: Ethiopia Guji with size and grind pickers, 1 kg filter 14 590 Ft',
-        },
-        width: 1280,
-        height: 800,
-      },
-    ],
-    github: DEMOS_REPO_READY ? `${DEMOS_REPO}/tree/main/parazs-wordpress` : '#',
-    live: 'https://parazs-demo.vercel.app',
-    trade: 'bolt',
-  },
   {
     title: {
       hu: 'Szálka Fodrászat: szalonoldal foglalással',
@@ -1084,6 +1011,79 @@ export const PROJECTS_FULL = [
     github: DEMOS_REPO_READY ? `${DEMOS_REPO}/tree/main/tetovalo` : '#',
     live: 'https://demo-tetovalo.vercel.app',
     trade: 'szepseg',
+  },
+  /* The one WordPress project (2026-12-09): in the compact list, not featured
+     (Máté). Its live URL opens the whole site, wp-admin included, in WordPress
+     Playground; the code is the child theme plus WP-CLI setup scripts in
+     DEMOS/parazs-wordpress. */
+  {
+    title: {
+      hu: 'Parázs Kávépörkölő: WordPress-webáruház',
+      en: 'Parázs Coffee Roasters: WordPress shop',
+    },
+    text: {
+      hu: 'Bemutató kávépörkölő-webáruház Elementorral és WooCommerce-szel: kiszerelés és őrlés szerinti változatok, magyar áfa és szállítás, a partnerkávézók ACF-fel szerkeszthetők. Az adminfelülettel együtt kipróbálható. Saját kezdeményezés, nem ügyfélmunka.',
+      en: 'Demo coffee roaster shop built with Elementor and WooCommerce: size and grind variations, Hungarian VAT and shipping, partner cafes editable through ACF. You can try it with the admin included. My own initiative, not client work.',
+    },
+    tech: ['WordPress', 'Elementor', 'WooCommerce', 'ACF'],
+    features: [
+      { hu: 'WooCommerce-bolt 64 termékváltozattal', en: 'WooCommerce shop with 64 variations' },
+      { hu: 'Elementor-oldalak globális színekkel és betűkkel', en: 'Elementor pages on global colours and fonts' },
+      { hu: 'Partnerlista ACF-mezőkkel, a wp-adminból', en: 'Partner list on ACF fields, edited in wp-admin' },
+    ],
+    featured: false,
+    label: { hu: 'Bemutató projekt', en: 'Demo project' },
+    tone: { from: '--color-card-4', to: '--color-deep', accent: '--color-primary' },
+    image: parazsCard,
+    imageAlt: {
+      hu: 'Parázs Kávépörkölő bemutató: sötét nyitóoldal nagy krémszínű címmel, mellette egy rajzolódó pörkölési görbe',
+      en: 'Parázs roaster demo: dark landing page with a large cream headline, next to a roast curve being drawn',
+    },
+    year: neutral('2026'),
+    role: {
+      hu: 'Tervezés, WordPress-fejlesztés, gyermektéma',
+      en: 'Design, WordPress build, child theme',
+    },
+    problem: {
+      hu: 'Egy kis pörkölőnek a lakossági vevőnek boltot, a kávézóknak heti szállítást kell kínálnia, és a partnereit maga akarja frissíteni, fejlesztő nélkül.',
+      en: 'A small roaster has to sell to home buyers and offer weekly delivery to cafes, and wants to update its partner list itself, without a developer.',
+    },
+    solution: {
+      hu: 'Elementor-oldalak a kit globális beállításain, WooCommerce kiszerelés × őrlés változatokkal, magyar áfával, Foxpost/GLS szállítással és utánvéttel, ACF-es referencia-tartalomtípus, gyermektéma. Követő süti nélkül, mobilon 90 feletti PageSpeed.',
+      en: 'Elementor pages on the kit globals, WooCommerce with size × grind variations, Hungarian VAT, Foxpost/GLS shipping and cash on delivery, an ACF reference post type and a child theme. No tracking cookies, 90+ mobile PageSpeed.',
+    },
+    gallery: [
+      {
+        src: parazs01,
+        alt: {
+          hu: 'Nyitóoldal: „Kedden pörkölünk. Csütörtökön már az Ön csészéjében van.”, mellette a heti adag pörkölési görbéje',
+          en: 'Landing: "We roast on Tuesday. By Thursday it is in your cup.", next to the weekly batch roast curve',
+        },
+        width: 1280,
+        height: 800,
+      },
+      {
+        src: parazs02,
+        alt: {
+          hu: 'A bolt: nyolc kávé színes tasakokban, árakkal 250 g-tól 1 kg-ig',
+          en: 'The shop: eight coffees in coloured bags, priced from 250 g to 1 kg',
+        },
+        width: 1280,
+        height: 800,
+      },
+      {
+        src: parazs03,
+        alt: {
+          hu: 'Termékoldal: Etiópia Guji, kiszerelés és őrlés választóval, 1 kg filter 14 590 Ft',
+          en: 'Product page: Ethiopia Guji with size and grind pickers, 1 kg filter 14 590 Ft',
+        },
+        width: 1280,
+        height: 800,
+      },
+    ],
+    github: DEMOS_REPO_READY ? `${DEMOS_REPO}/tree/main/parazs-wordpress` : '#',
+    live: 'https://parazs-demo.vercel.app',
+    trade: 'bolt',
   },
 ]
 

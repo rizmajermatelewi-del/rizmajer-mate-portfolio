@@ -55,10 +55,9 @@ export default function Projects() {
   const [originRect, setOriginRect] = useState(null)
   const [trade, setTrade] = useState(null)
   const [all, setAll] = useState(false)
-  /* One featured demo per trade group as wide case-study rows, and the rest
-     as a compact list behind a button (2026-11-11, Máté; four rows since
-     2026-12-09, when the Bolt group got the WordPress shop). A trade filter
-     applies to both and always shows that trade's whole list. */
+  /* Three featured demos as wide case-study rows, one per trade group, and
+     the rest as a compact list behind a button (2026-11-11, Máté). A trade
+     filter applies to both and always shows that trade's whole list. */
   const inTrade = (p) => !trade || p.trade === trade
   const featured = PROJECTS_FULL.filter((p) => p.featured && inTrade(p))
   const rest = PROJECTS_FULL.filter((p) => !p.featured && inTrade(p))

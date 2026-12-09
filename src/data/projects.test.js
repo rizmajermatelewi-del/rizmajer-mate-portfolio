@@ -113,15 +113,14 @@ describe('PROJECTS_FULL', () => {
     }
   })
 
-  // The Projects section opens on the featured demos: one per trade group
-  // (four since 2026-12-09, Máté: the Bolt group got the WordPress shop).
-  it('features exactly one project per trade group', () => {
+  // The Projects section opens on the featured demos: one per trade group.
+  it('features exactly three projects, each from a different trade', () => {
     for (const p of PROJECTS_FULL) {
       expect(typeof p.featured, `${p.title} featured must be a boolean`).toBe('boolean')
     }
     const featured = PROJECTS_FULL.filter((p) => p.featured)
-    expect(featured).toHaveLength(TRADES.length)
-    expect(new Set(featured.map((p) => p.trade)).size).toBe(TRADES.length)
+    expect(featured).toHaveLength(3)
+    expect(new Set(featured.map((p) => p.trade)).size).toBe(3)
   })
 })
 
