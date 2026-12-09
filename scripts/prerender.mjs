@@ -80,6 +80,9 @@ const HU_ALLOWED_ON_EN = [
      actually holds here — and it is his name, so it is allowed wherever it
      appears. */
   /Máté/g,
+  /* A brand name: the WordPress demo's roastery is Parázs in English too
+     (2026-12-09). */
+  /Parázs/g,
   /* A place name, on the same footing as his: Inárcs is Inárcs in English.
      It reaches the page through the ProfessionalService node's
      addressLocality, which exists so local results have a town to work with,

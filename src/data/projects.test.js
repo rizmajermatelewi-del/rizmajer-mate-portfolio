@@ -29,8 +29,8 @@ describe('PROJECTS_FULL', () => {
   })
 
   it('pins the project count, so a change to the list cannot be accidental', () => {
-    expect(PROJECTS_FULL).toHaveLength(16)
-    expect(PROJECT_COUNT).toBe(16)
+    expect(PROJECTS_FULL).toHaveLength(17)
+    expect(PROJECT_COUNT).toBe(17)
   })
 
   it('keeps derived live/repo counts in sync with the array', () => {
@@ -113,14 +113,15 @@ describe('PROJECTS_FULL', () => {
     }
   })
 
-  // The Projects section opens on the featured demos: one per trade group.
-  it('features exactly three projects, each from a different trade', () => {
+  // The Projects section opens on the featured demos: one per trade group
+  // (four since 2026-12-09, Máté: the Bolt group got the WordPress shop).
+  it('features exactly one project per trade group', () => {
     for (const p of PROJECTS_FULL) {
       expect(typeof p.featured, `${p.title} featured must be a boolean`).toBe('boolean')
     }
     const featured = PROJECTS_FULL.filter((p) => p.featured)
-    expect(featured).toHaveLength(3)
-    expect(new Set(featured.map((p) => p.trade)).size).toBe(3)
+    expect(featured).toHaveLength(TRADES.length)
+    expect(new Set(featured.map((p) => p.trade)).size).toBe(TRADES.length)
   })
 })
 
