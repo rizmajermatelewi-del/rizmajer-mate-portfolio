@@ -39,6 +39,10 @@ const COPY = {
     hu: 'Időpontfoglaló szalonoknak →',
     en: 'Online booking for salons (in Hungarian) →',
   },
+  localGuide: {
+    hu: 'Weboldal készítés Pest megyében →',
+    en: 'Websites in Pest County (in Hungarian) →',
+  },
   included: [
     { hu: 'Fix ár, írásban, előre', en: 'A fixed price, in writing, up front' },
     { hu: 'Weboldalnál domain, tárhely és SSL beállítása a nevedre', en: 'For sites: domain, hosting and SSL set up in your name' },
@@ -333,6 +337,9 @@ export default function Services() {
           </Link>
           <Link to="/idopontfoglalo-szalonoknak" className="mt-3 ml-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
             {t(COPY.salonGuide, locale)}
+          </Link>
+          <Link to="/weboldal-keszites-pest-megye" className="mt-3 ml-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+            {t(COPY.localGuide, locale)}
           </Link>
           {offerActive() && (
             <p className="mt-4 rounded-2xl bg-primary/15 px-4 py-3 text-sm font-semibold text-ink">{t(LAUNCH_NOTE, locale)}</p>

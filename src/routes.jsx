@@ -6,6 +6,7 @@ import Fejleszto from './pages/Fejleszto.jsx'
 import Atvilagitas from './pages/Atvilagitas.jsx'
 import ArUtmutato from './pages/ArUtmutato.jsx'
 import IdopontfoglaloSzalonoknak from './pages/IdopontfoglaloSzalonoknak.jsx'
+import WeboldalPestMegye from './pages/WeboldalPestMegye.jsx'
 import EsettanulmanyGaleria from './pages/EsettanulmanyGaleria.jsx'
 import EsettanulmanyAb from './pages/EsettanulmanyAb.jsx'
 import Esettanulmany from './pages/Esettanulmany.jsx'
@@ -37,6 +38,7 @@ const PAGE_FOR = {
   '/ingyenes-atvilagitas': <Atvilagitas />,
   '/mennyibe-kerul-egy-weboldal': <ArUtmutato />,
   '/idopontfoglalo-szalonoknak': <IdopontfoglaloSzalonoknak />,
+  '/weboldal-keszites-pest-megye': <WeboldalPestMegye />,
   '/munkaim/galeria-antikvitas': <EsettanulmanyGaleria />,
   '/munkaim/ab-masszazs': <EsettanulmanyAb />,
   '/munkaim/pinter-automentes': <Esettanulmany />,

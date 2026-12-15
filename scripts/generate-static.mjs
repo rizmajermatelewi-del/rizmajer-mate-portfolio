@@ -75,6 +75,7 @@ const SOURCES_FOR = {
   '/ingyenes-atvilagitas': ['src/pages/Atvilagitas.jsx', 'src/sections/FreeReview.jsx', 'src/components/Field.jsx'],
   '/mennyibe-kerul-egy-weboldal': ['src/pages/ArUtmutato.jsx', 'src/data/services.js', 'src/sections/ServicesExtras.jsx'],
   '/idopontfoglalo-szalonoknak': ['src/pages/IdopontfoglaloSzalonoknak.jsx', 'src/data/services.js'],
+  '/weboldal-keszites-pest-megye': ['src/pages/WeboldalPestMegye.jsx', 'src/data/services.js'],
   '/munkaim/galeria-antikvitas': ['src/pages/EsettanulmanyGaleria.jsx', 'src/assets/cases/galeria-mobil.webp'],
   '/munkaim/ab-masszazs': ['src/pages/EsettanulmanyAb.jsx', 'src/assets/cases/ab-mobil.webp'],
   '/munkaim/pinter-automentes': ['src/pages/Esettanulmany.jsx', 'src/assets/cases/pinter-mobil.webp'],
