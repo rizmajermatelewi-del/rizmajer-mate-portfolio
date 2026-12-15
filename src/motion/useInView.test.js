@@ -28,13 +28,27 @@ beforeEach(() => {
 
 afterEach(cleanup)
 
+/* jsdom lays nothing out, so every rect is at the top of the page. */
+const placeAt = (top) =>
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ top })
+
+afterEach(() => vi.restoreAllMocks())
+
 describe('useInView', () => {
-  it('starts hidden', () => {
+  it('hides after mount when the element is below the fold', () => {
+    placeAt(window.innerHeight + 100)
     render(createElement(Probe))
     expect(latest).toBe(false)
   })
 
+  it('stays visible when the element is already on screen (matches the prerender)', () => {
+    placeAt(10)
+    render(createElement(Probe))
+    expect(latest).toBe(true)
+  })
+
   it('latches visible once intersecting and never unlatches', () => {
+    placeAt(window.innerHeight + 100)
     render(createElement(Probe))
     act(() => triggerIntersect([{ isIntersecting: true }]))
     expect(latest).toBe(true)

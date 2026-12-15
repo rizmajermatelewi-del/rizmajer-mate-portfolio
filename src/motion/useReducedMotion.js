@@ -3,9 +3,10 @@ import { useEffect, useState } from 'react'
 const REDUCED = '(prefers-reduced-motion: reduce)'
 
 function useMediaQuery(query) {
-  const [matches, setMatches] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia(query).matches
-  )
+  /* false on the first render everywhere, like the prerender (hydrateRoot
+     needs the first client render to match it); the effect below reads the
+     real value straight after mount. */
+  const [matches, setMatches] = useState(false)
 
   useEffect(() => {
     const mq = window.matchMedia(query)
