@@ -100,7 +100,7 @@ export default function WeboldalPestMegye() {
           <p>
             Online foglalást a meglévő oldaladra is tudok tenni: {forint(EXISTING_SITE.upfrontHuf)} +{' '}
             {forint(EXISTING_SITE.monthlyHuf)}/hó. Ha nem tudod, mi hiányzik belőle, kérj{' '}
-            <Link to="/ingyenes-atvilagitas" className={LINK}>ingyenes átvilágítást</Link>.
+            <Link to="/#atvilagitas" className={LINK}>ingyenes átvilágítást</Link>.
           </p>
           <p className="pt-4">
             <Link to="/#kapcsolat" className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 font-medium text-white">

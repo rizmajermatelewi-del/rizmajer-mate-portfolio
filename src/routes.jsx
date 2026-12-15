@@ -3,7 +3,6 @@ import App from './App.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import Terms from './pages/Terms.jsx'
 import Fejleszto from './pages/Fejleszto.jsx'
-import Atvilagitas from './pages/Atvilagitas.jsx'
 import ArUtmutato from './pages/ArUtmutato.jsx'
 import IdopontfoglaloSzalonoknak from './pages/IdopontfoglaloSzalonoknak.jsx'
 import WeboldalPestMegye from './pages/WeboldalPestMegye.jsx'
@@ -35,7 +34,6 @@ const PAGE_FOR = {
   '/adatvedelem': <PrivacyPolicy />,
   '/aszf': <Terms />,
   '/fejleszto': <Fejleszto />,
-  '/ingyenes-atvilagitas': <Atvilagitas />,
   '/mennyibe-kerul-egy-weboldal': <ArUtmutato />,
   '/idopontfoglalo-szalonoknak': <IdopontfoglaloSzalonoknak />,
   '/weboldal-keszites-pest-megye': <WeboldalPestMegye />,

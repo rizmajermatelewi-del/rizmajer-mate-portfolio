@@ -143,6 +143,16 @@ const PREFILL = { hu: 'Érdekel:', en: 'Interested in:' }
 
 const isAllowedType = (file) => file.type.startsWith('image/') || ALLOWED_TYPES.includes(file.type)
 
+/* Where a review request came from, when the link says so: the Facebook
+   button and the Google post carry utm_* (the standalone review page that
+   used to read these was folded in here on 2026-12-16; its old URL now
+   redirects to /#atvilagitas). Read on submit, not on mount: the page is
+   prerendered, so there is no URL at build time. Empty for a plain visit. */
+function utmSource() {
+  const params = new URLSearchParams(window.location.search)
+  return ['utm_source', 'utm_campaign', 'utm_content'].map((k) => params.get(k)).filter(Boolean).join(' / ')
+}
+
 export default function ContactForm() {
   const [sectionRef, visible] = useInView(0.1)
   const locale = useLocale()
@@ -210,6 +220,7 @@ export default function ContactForm() {
       data.append(form.email.includes('@') ? 'email' : 'telefon', form.email)
       data.append('company', form.company)
       data.append('message', form.message)
+      if (utmSource()) data.append('forras', utmSource())
       files.forEach((f) => data.append('attachments', f))
 
       const res = await fetch(FORMSPREE_ENDPOINT, {

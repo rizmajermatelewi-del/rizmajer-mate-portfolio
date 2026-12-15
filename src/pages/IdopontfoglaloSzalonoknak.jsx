@@ -89,7 +89,7 @@ export default function IdopontfoglaloSzalonoknak() {
           <h2 className={H2}>Kezdés</h2>
           <ol className="list-decimal pl-5 space-y-2">
             <li>
-              Írj, vagy kérj <Link to="/ingyenes-atvilagitas" className={LINK}>ingyenes weboldal-átvilágítást</Link>.
+              Írj, vagy kérj <Link to="/#atvilagitas" className={LINK}>ingyenes weboldal-átvilágítást</Link>.
             </li>
             <li>Megbeszéljük a kezeléseidet, a nyitvatartásodat és a szabályaidat (pihenőidő, utolsó kezdés).</li>
             <li>Írásban megkapod a fix árat és a határidőt; átadás jellemzően 3–6 hét.</li>

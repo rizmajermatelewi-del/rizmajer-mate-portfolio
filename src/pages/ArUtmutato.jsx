@@ -137,7 +137,7 @@ export default function ArUtmutato() {
           <h2 className={H2}>Hogyan kapsz pontos árat?</h2>
           <ol className="list-decimal pl-5 space-y-2">
             <li>
-              Kérj egy <Link to="/ingyenes-atvilagitas" className="underline text-primary-dark">ingyenes weboldal-átvilágítást</Link>,
+              Kérj egy <Link to="/#atvilagitas" className="underline text-primary-dark">ingyenes weboldal-átvilágítást</Link>,
               vagy írj, hogy mire lenne szükséged.
             </li>
             <li>Egy rövid egyeztetés után írásban, tételesen megkapod az árat és a határidőt.</li>

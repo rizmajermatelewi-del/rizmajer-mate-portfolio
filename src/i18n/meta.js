@@ -149,7 +149,6 @@ export const PAGE_CRUMB = {
   '/fejleszto': { hu: 'Fejlesztői profil', en: 'Developer profile' },
   '/adatvedelem': { hu: 'Adatvédelmi tájékoztató', en: 'Privacy notice' },
   '/aszf': { hu: 'Általános szerződési feltételek', en: 'Terms and conditions' },
-  '/ingyenes-atvilagitas': { hu: 'Ingyenes átvilágítás', en: 'Free website review' },
   '/mennyibe-kerul-egy-weboldal': { hu: 'Árak 2026', en: 'Prices 2026' },
   '/idopontfoglalo-szalonoknak': { hu: 'Szalonoknak', en: 'For salons' },
   '/weboldal-keszites-pest-megye': { hu: 'Pest megye', en: 'Pest County' },

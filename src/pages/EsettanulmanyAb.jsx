@@ -85,7 +85,7 @@ export default function EsettanulmanyAb() {
           <p className="pt-2">
             <strong className="text-ink">Neked is ilyen kellene?</strong>{' '}
             <Link to="/idopontfoglalo-szalonoknak" className={LINK}>Időpontfoglaló szalonoknak</Link>,{' '}
-            <Link to="/ingyenes-atvilagitas" className={LINK}>ingyenes weboldal-átvilágítás</Link>, vagy{' '}
+            <Link to="/#atvilagitas" className={LINK}>ingyenes weboldal-átvilágítás</Link>, vagy{' '}
             <Link to="/mennyibe-kerul-egy-weboldal" className={LINK}>az árak</Link>.
           </p>
         </div>

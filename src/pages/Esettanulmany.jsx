@@ -83,7 +83,7 @@ export default function Esettanulmany() {
           </p>
           <p className="pt-2">
             <strong className="text-ink">Neked is ilyen kellene?</strong>{' '}
-            <Link to="/ingyenes-atvilagitas" className={LINK}>Kérj ingyenes weboldal-átvilágítást</Link>, vagy{' '}
+            <Link to="/#atvilagitas" className={LINK}>Kérj ingyenes weboldal-átvilágítást</Link>, vagy{' '}
             <Link to="/mennyibe-kerul-egy-weboldal" className={LINK}>nézd meg az árakat</Link>.
           </p>
         </div>
