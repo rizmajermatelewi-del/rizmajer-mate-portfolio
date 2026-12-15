@@ -225,7 +225,7 @@ function withAlternates(html, route, origin, locales, defaultLocale, withLocale,
    the moment a node gains a nested object — and it throws instead of silently
    passing the block through, since a graph that stopped being parseable is a
    build problem worth stopping for. */
-function withSchema(html, { entries, locale, siteName, schema, t, breadcrumb }) {
+function withSchema(html, { entries, locale, pageUrl, schema, t, breadcrumb }) {
   return html.replace(
     /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/i,
     (whole, open, body, close) => {
@@ -261,9 +261,20 @@ function withSchema(html, { entries, locale, siteName, schema, t, breadcrumb }) 
           ]
         }
 
-        /* The site's name in the graph is the page title, not a second
-           sentence that happens to match it today. */
-        if (node['@type'] === 'WebSite') return [{ ...node, name: siteName }]
+        /* The site and the business are one entity each, shared by every
+           page through their @id, so they carry no page language (2026-12-15
+           SEO audit: /, /en published two names and two languages for the
+           same #website). Not an array of both: the leak scan below reads
+           "hu-HU" on /en as Hungarian, and inLanguage is optional here; each
+           page states its language in <html lang>. The site's name is the
+           brand from og:site_name, not the page title, which differs per
+           language. */
+        const { inLanguage: _pageLanguage, ...shared } = node
+        if (node['@type'] === 'WebSite') {
+          const brand = html.match(/<meta\s+property="og:site_name"\s+content="([^"]+)"/i)?.[1]
+          if (!brand) throw new Error('index.html has no og:site_name for the WebSite node to take its name from.')
+          return [{ ...shared, name: brand }]
+        }
 
         /* The business node exists for local results, where the only field
            that can be in the wrong language is the country it serves. Filled
@@ -276,7 +287,12 @@ function withSchema(html, { entries, locale, siteName, schema, t, breadcrumb }) 
            that live in pricing.js, and prose restating a number is what let
            llms.txt publish a tier two revisions stale. */
         if (node['@type'] === 'ProfessionalService') {
-          return [{ ...node, areaServed: schema.areaServed.map((a) => ({ '@type': a.type, name: t(a.name, locale) })) }]
+          return [
+            {
+              ...shared,
+              areaServed: schema.areaServed.map((a) => ({ '@type': a.type, name: t(a.name, locale) })),
+            },
+          ]
         }
 
         if (node['@type'] !== 'FAQPage') return [node]
@@ -284,6 +300,9 @@ function withSchema(html, { entries, locale, siteName, schema, t, breadcrumb }) 
         return [
           {
             ...node,
+            /* Per page: / and /en carry different questions, and one shared
+               #faq id made them one entity with two contents. */
+            '@id': `${pageUrl}#faq`,
             mainEntity: entries.map(({ name, text }) => ({
               '@type': 'Question',
               name,
@@ -541,7 +560,7 @@ async function main() {
 
     page = withSchema(page, {
       locale: routeLocale,
-      siteName: t(HOME_META.title, routeLocale),
+      pageUrl: url,
       schema: SCHEMA,
       t,
       breadcrumb,
@@ -671,7 +690,6 @@ async function main() {
      not, and entries: null is what drops it. */
   notFound = withSchema(notFound, {
     locale: DEFAULT_LOCALE,
-    siteName: t(HOME_META.title, DEFAULT_LOCALE),
     schema: SCHEMA,
     t,
     entries: null,
