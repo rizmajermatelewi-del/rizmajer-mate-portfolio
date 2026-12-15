@@ -68,8 +68,8 @@ const COPY = {
      of projects belongs to projects.js, and this repository has already been
      bitten once by that fact living in four files at the same time. */
   projectsNote: {
-    hu: 'Ügyfélprojekthez nyilvános linket és repót nem adok: éles rendszerek, valódi ügyféladatokkal. A saját projektekhez demókat építek, amiket bárki megnyithat, és kódot szívesen mutatok egy beszélgetésen. Az első ügyfélmunka most készül — amint él, itt lesz a link és a képernyőkép.',
-    en: 'I do not publish links or repositories for client projects: they are live systems holding real customer data. For my own projects I build demos anyone can open, and I am glad to walk through code in a conversation. The first client build is under way — the moment it is live, the link and the screenshot will be here.',
+    hu: 'Ügyfélprojekthez repót nem adok: éles rendszerek, valódi ügyféladatokkal. A saját projektekhez demókat építek, amiket bárki megnyithat, és kódot szívesen mutatok egy beszélgetésen. Élő ügyfélmunkáim: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu) és AB Masszázs (abmasszazs.hu).',
+    en: 'I do not publish repositories for client projects: they are live systems holding real customer data. For my own projects I build demos anyone can open, and I am glad to walk through code in a conversation. Live client work: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu) and AB Masszázs (abmasszazs.hu).',
   },
   problemLabel: { hu: 'A feladat', en: 'The problem' },
   solutionLabel: { hu: 'A megoldás', en: 'What I built' },

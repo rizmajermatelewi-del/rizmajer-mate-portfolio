@@ -53,9 +53,9 @@ describe('llms.txt', () => {
     }
   })
 
-  it('does not claim delivered client work', () => {
+  it('names the delivered client work', () => {
     const txt = read('public/llms.txt')
-    expect(txt).toContain('Fizető ügyfélnek átadott munka még nincs')
+    expect(txt).toContain('pinterautomentes.hu')
   })
 })
 

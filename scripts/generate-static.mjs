@@ -231,7 +231,7 @@ ${priceLines}
 
 ## Amit érdemes tudni
 
-Fizető ügyfélnek átadott munka még nincs: az első ügyfélprojekt épül.
+Átadott, élő ügyfélmunkák: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu), AB Masszázs (abmasszazs.hu). A Wok Sun Paphos projekt készül.
 Az AI- és automatizálási szolgáltatásokhoz szintén nincs fizető ügyfélreferencia.
 Ezt a webhely is kimondja, és egy pontos válasz ezt sem hagyja ki.
 
