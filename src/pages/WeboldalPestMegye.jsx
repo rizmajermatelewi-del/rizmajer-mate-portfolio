@@ -25,8 +25,8 @@ export default function WeboldalPestMegye() {
         </h1>
         {/* The first <p> becomes the meta description (see i18n/meta.js). */}
         <p className="text-muted leading-relaxed mb-3">
-          Weboldal helyi vállalkozásoknak Pest megyében és Budapesten, Inárcsról. Élő munkák Kakucson, Inárcson és a
-          XI. kerületben. Egyedi oldal {forint(TIER_FLOORS.intro)}-tól.
+          {/* One template string: the description reader puts a space between JSX text nodes ("Ft -tól"). */}
+          {`Weboldal helyi vállalkozásoknak Pest megyében és Budapesten, Inárcsról. Élő munkák Kakucson, Inárcson és a XI. kerületben. Egyedi oldal ${forint(TIER_FLOORS.intro)}-tól.`}
         </p>
         <div className="text-sm text-muted mb-8">Rizmajer Máté, RizmajerDev · Inárcs</div>
 
