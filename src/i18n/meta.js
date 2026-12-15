@@ -32,14 +32,15 @@ import { neutral } from './t.js'
    is where a machine looks for it. It is out of the title tag, which is where
    a human decides in one line whether this page is for them. */
 export const HOME_META = {
-  /* 54 characters (2026-12-15 SEO audit dropped the jargon "KKV-knak", which
-     owners rarely search, to get under the ~60 Google shows). The search term and the area lead,
-     because nobody searches for the name before they know it. Google truncates
+  /* 52 characters. Until 2026-12-16 this led with "Weboldal készítés Pest
+     megye, Budapest"; that term now belongs to /weboldal-keszites-pest-megye,
+     and two pages on one term compete, so the home page leads with the offer.
+     ("KKV-knak" stays out: owners rarely search the jargon.) Google truncates
      a title around 60, so the name sits after the pipe: if anything is cut it should be the part a reader can already
      see in the URL and the result's site name, not the part that says what is
      sold. */
   title: {
-    hu: 'Weboldal készítés Pest megye, Budapest | Rizmajer Máté',
+    hu: 'Egyedi weboldal kis vállalkozásoknak | Rizmajer Máté',
     en: 'Websites for small businesses near Budapest | Rizmajer Máté',
   },
 
