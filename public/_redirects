@@ -1,3 +1,4 @@
 # The standalone free-review page was folded into the contact form on 2026-12-16.
 # The Facebook button, the Google post and the index still use the old URL.
 /ingyenes-atvilagitas /#atvilagitas 301
+/ingyenes-atvilagitas/ /#atvilagitas 301
