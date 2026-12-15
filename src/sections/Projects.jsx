@@ -28,6 +28,7 @@ const COPY = {
     en: '==Every one can be opened==: invented businesses, real problems. Live client work: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu) and AB Masszázs (abmasszazs.hu).',
   },
   caseStudyGaleria: { hu: 'Esettanulmány: Galéria Antikvitás →', en: 'Case study: Galéria Antikvitás (in Hungarian) →' },
+  caseStudy: { hu: 'Esettanulmány: Pintér Autómentés →', en: 'Case study: Pintér Autómentés (in Hungarian) →' },
   whatItDoes: { hu: 'Amit tud', en: 'What it does' },
   all: { hu: 'Mind', en: 'All' },
   filterLabel: { hu: 'Szűrés szakma szerint', en: 'Filter by trade' },
@@ -105,6 +106,9 @@ export default function Projects() {
             <Hl text={t(COPY.intro, locale)} />
             <Link to="/munkaim/galeria-antikvitas" className="mt-2 flex min-h-11 w-fit items-center text-base font-semibold text-primary-dark underline underline-offset-4">
               {t(COPY.caseStudyGaleria, locale)}
+            </Link>
+            <Link to="/munkaim/pinter-automentes" className="mt-2 flex min-h-11 w-fit items-center text-base font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.caseStudy, locale)}
             </Link>
           </p>
         </div>

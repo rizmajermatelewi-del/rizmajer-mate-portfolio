@@ -152,6 +152,7 @@ export const PAGE_CRUMB = {
   '/mennyibe-kerul-egy-weboldal': { hu: 'Árak 2026', en: 'Prices 2026' },
   '/idopontfoglalo-szalonoknak': { hu: 'Szalonoknak', en: 'For salons' },
   '/munkaim/galeria-antikvitas': { hu: 'Esettanulmány: Galéria Antikvitás', en: 'Case study: Galéria Antikvitás' },
+  '/munkaim/pinter-automentes': { hu: 'Esettanulmány: Pintér Autómentés', en: 'Case study: Pintér Autómentés' },
 }
 
 export const OG_LOCALE = { hu: 'hu_HU', en: 'en_GB' }
