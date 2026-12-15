@@ -12,6 +12,7 @@ import { withLocale } from '../i18n/locales'
 const COPY = {
   eyebrow: { hu: 'Fejlesztői profil', en: 'Developer profile' },
   role: { hu: 'Full-stack fejlesztő — React és Node.js', en: 'Full-stack developer — React and Node.js' },
+  talk: { hu: 'Beszéljünk a projektedről →', en: 'Let\'s talk about your project →' },
 
   /* The opening.
      ---------------------------------------------------------------------
@@ -160,12 +161,23 @@ export default function Fejleszto() {
           <span className="font-mono text-xs uppercase tracking-[0.25em] text-primary-dark">
             ╱ {t(COPY.eyebrow, locale)}
           </span>
+          {/* The role sits inside the h1 (2026-12-15 SEO audit): a name-only
+              heading was identical on both languages and named no skill. Same
+              look as the old separate line. */}
           <h1 className="font-display font-extrabold text-4xl sm:text-6xl text-ink mt-4 leading-[1.05] tracking-tight">
             Rizmajer Máté Levente
+            <span className="block font-semibold text-xl sm:text-2xl text-primary-dark mt-3 tracking-normal leading-normal">
+              {t(COPY.role, locale)}
+            </span>
           </h1>
-          <p className="font-display font-semibold text-xl sm:text-2xl text-primary-dark mt-3">
-            {t(COPY.role, locale)}
-          </p>
+          {/* Above the fold on a phone: the page had no way to make contact
+              until the reader scrolled past the bio. */}
+          <Link
+            to={`${withLocale('/', locale)}#kapcsolat`}
+            className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary px-6 font-medium text-white"
+          >
+            {t(COPY.talk, locale)}
+          </Link>
 
           <div className="mt-8 space-y-4 text-muted text-base sm:text-lg leading-relaxed max-w-2xl">
             <p>{t(COPY.bio1, locale)}</p>
