@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Check, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { SERVICE_GROUPS, priceLabel, LABELS, salePriceLabel, isDiscounted, offerActive, LAUNCH_OFFER, LAUNCH_NOTE } from '../data/services'
 import { useInView } from '../motion/useInView'
@@ -29,6 +30,10 @@ const COPY = {
   noHidden: {
     hu: 'Nincs rejtett költség: ami nincs benne az írásos ajánlatban, azt utólag nem számlázom ki.',
     en: 'No hidden costs: whatever is not in the written quote, I do not bill afterwards.',
+  },
+  priceGuide: {
+    hu: 'Részletes árútmutató, példákkal →',
+    en: 'Detailed price guide (in Hungarian) →',
   },
   included: [
     { hu: 'Fix ár, írásban, előre', en: 'A fixed price, in writing, up front' },
@@ -319,6 +324,9 @@ export default function Services() {
             ))}
           </ul>
           <p className="mt-5 pt-4 border-t border-divider text-sm font-semibold text-ink max-w-prose">{t(COPY.noHidden, locale)}</p>
+          <Link to="/mennyibe-kerul-egy-weboldal" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+            {t(COPY.priceGuide, locale)}
+          </Link>
           {offerActive() && (
             <p className="mt-4 rounded-2xl bg-primary/15 px-4 py-3 text-sm font-semibold text-ink">{t(LAUNCH_NOTE, locale)}</p>
           )}

@@ -4,6 +4,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import Terms from './pages/Terms.jsx'
 import Fejleszto from './pages/Fejleszto.jsx'
 import Atvilagitas from './pages/Atvilagitas.jsx'
+import ArUtmutato from './pages/ArUtmutato.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { ROUTE_PATHS } from './routePaths.js'
 import { stripLocale } from './i18n/locales.js'
@@ -30,6 +31,7 @@ const PAGE_FOR = {
   '/aszf': <Terms />,
   '/fejleszto': <Fejleszto />,
   '/ingyenes-atvilagitas': <Atvilagitas />,
+  '/mennyibe-kerul-egy-weboldal': <ArUtmutato />,
 }
 
 export function AppRoutes() {

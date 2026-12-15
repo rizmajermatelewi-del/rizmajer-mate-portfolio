@@ -35,7 +35,7 @@ const fmt = (huf) => ({ hu: forint(huf), en: priceEn(huf) })
 /* Published monthly prices, checked 2026-09-24: idopontok.hu Pro 4 900 and
    Vállalati 12 900 Ft/month. Literal because they are someone else's prices —
    recheck them before trusting this table a year from now. */
-const SAAS = {
+export const SAAS = {
   booking: [4900, 12900],
 }
 const priceOf = (id) => ALL_SERVICES.find((s) => s.id === id)

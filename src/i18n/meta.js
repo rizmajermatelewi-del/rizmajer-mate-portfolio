@@ -148,6 +148,7 @@ export const PAGE_CRUMB = {
   '/adatvedelem': { hu: 'Adatvédelmi tájékoztató', en: 'Privacy notice' },
   '/aszf': { hu: 'Általános szerződési feltételek', en: 'Terms and conditions' },
   '/ingyenes-atvilagitas': { hu: 'Ingyenes átvilágítás', en: 'Free website review' },
+  '/mennyibe-kerul-egy-weboldal': { hu: 'Árak 2026', en: 'Prices 2026' },
 }
 
 export const OG_LOCALE = { hu: 'hu_HU', en: 'en_GB' }
