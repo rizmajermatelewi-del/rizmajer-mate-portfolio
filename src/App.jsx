@@ -60,6 +60,18 @@ export default function App() {
     }
   }, [])
 
+  /* Land on the #section a link asked for. Neither a subpage's
+     <Link to="/#kapcsolat"> nor a fresh load of /#atvilagitas (the target of
+     the old review page's redirect) scrolled: the router does not do it and
+     the browser's own jump is lost to hydration. One pass after layout, instant:
+     on phones the CSS smooth scroll stopped ~2 000 px short. */
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id) return
+    const timer = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }), 300)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <div className="relative">
       {/* First focusable element on the page, and invisible until it is
