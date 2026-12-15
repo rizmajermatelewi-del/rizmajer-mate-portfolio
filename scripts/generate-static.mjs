@@ -204,7 +204,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
    being nowhere to type a number. */
 const priceLines = ALL_SERVICES.map((s) => `- ${t(s.name, 'hu')}: ${t(priceLabel(s), 'hu')}`).join('\n')
 
-const llms = `# Rizmajer Máté Levente — full-stack fejlesztő
+const llms = `# RizmajerDev — Rizmajer Máté, full-stack fejlesztő
 
 > Magyarországon dolgozó fejlesztő. Kis- és középvállalkozásoknak épít
 > weboldalt, foglalási és rendelési rendszert, valamint belső adminisztrációs

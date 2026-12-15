@@ -16,8 +16,8 @@ const COPY = {
   headlineAccent: { hu: 'mi viszi el', en: 'what eats' },
   headlineTail: { hu: 'a legtöbb időd.', en: 'most of your time.' },
   strapline: {
-    hu: 'Rizmajer Máté Levente, webfejlesztő Inárcsról, Pest vármegyéből, elérhető távoli és helyi projektekre egyaránt.',
-    en: 'Rizmajer Máté Levente, web developer from Inárcs, Pest County, available for remote and local projects alike.',
+    hu: 'Rizmajer Máté (RizmajerDev), webfejlesztő Inárcsról, Pest vármegyéből, elérhető távoli és helyi projektekre egyaránt.',
+    en: 'Rizmajer Máté (RizmajerDev), web developer from Inárcs, Pest County, available for remote and local projects alike.',
   },
   /* Was: "Full-stack fejlesztő. React, Node.js és modern web-technológiák.
      Ötlettől a működő termékig." Three problems in one line, all of them the
@@ -218,7 +218,7 @@ export default function Footer() {
             <Link to={withLocale('/fejleszto', locale)} className="inline-flex min-h-11 items-center hover:text-primary-dark transition">{t(COPY.devProfile, locale)}</Link>
             <Link to="/adatvedelem" className="inline-flex min-h-11 items-center hover:text-primary-dark transition">{t(COPY.privacy, locale)}</Link>
             <Link to="/aszf" className="inline-flex min-h-11 items-center hover:text-primary-dark transition">ÁSZF</Link>
-            <span>© 2026 Rizmajer Máté Levente</span>
+            <span>© 2026 RizmajerDev · Rizmajer Máté</span>
           </div>
         </div>
       </div>
