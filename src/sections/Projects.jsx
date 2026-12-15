@@ -29,6 +29,7 @@ const COPY = {
   },
   caseStudyGaleria: { hu: 'Esettanulmány: Galéria Antikvitás →', en: 'Case study: Galéria Antikvitás (in Hungarian) →' },
   caseStudy: { hu: 'Esettanulmány: Pintér Autómentés →', en: 'Case study: Pintér Autómentés (in Hungarian) →' },
+  caseStudyAb: { hu: 'Esettanulmány: AB Masszázs →', en: 'Case study: AB Masszázs (in Hungarian) →' },
   whatItDoes: { hu: 'Amit tud', en: 'What it does' },
   all: { hu: 'Mind', en: 'All' },
   filterLabel: { hu: 'Szűrés szakma szerint', en: 'Filter by trade' },
@@ -109,6 +110,9 @@ export default function Projects() {
             </Link>
             <Link to="/munkaim/pinter-automentes" className="mt-2 flex min-h-11 w-fit items-center text-base font-semibold text-primary-dark underline underline-offset-4">
               {t(COPY.caseStudy, locale)}
+            </Link>
+            <Link to="/munkaim/ab-masszazs" className="mt-2 flex min-h-11 w-fit items-center text-base font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.caseStudyAb, locale)}
             </Link>
           </p>
         </div>

@@ -7,6 +7,7 @@ import Atvilagitas from './pages/Atvilagitas.jsx'
 import ArUtmutato from './pages/ArUtmutato.jsx'
 import IdopontfoglaloSzalonoknak from './pages/IdopontfoglaloSzalonoknak.jsx'
 import EsettanulmanyGaleria from './pages/EsettanulmanyGaleria.jsx'
+import EsettanulmanyAb from './pages/EsettanulmanyAb.jsx'
 import Esettanulmany from './pages/Esettanulmany.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { ROUTE_PATHS } from './routePaths.js'
@@ -37,6 +38,7 @@ const PAGE_FOR = {
   '/mennyibe-kerul-egy-weboldal': <ArUtmutato />,
   '/idopontfoglalo-szalonoknak': <IdopontfoglaloSzalonoknak />,
   '/munkaim/galeria-antikvitas': <EsettanulmanyGaleria />,
+  '/munkaim/ab-masszazs': <EsettanulmanyAb />,
   '/munkaim/pinter-automentes': <Esettanulmany />,
 }
 

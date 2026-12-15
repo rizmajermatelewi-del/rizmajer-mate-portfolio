@@ -66,6 +66,9 @@ export default function IdopontfoglaloSzalonoknak() {
             <li>Ajándékutalványt is lehet online kérni, ugyanazon az oldalon.</li>
           </ol>
           <p>Nem kell külön appot letölteni, sem regisztrálni: a vendég a szalon saját weboldalán foglal.</p>
+          <p>
+            <Link to="/munkaim/ab-masszazs" className={LINK}>Nézd meg részletesen: AB Masszázs esettanulmány →</Link>
+          </p>
 
           <h2 className={H2}>Mi van benne a foglalós weboldal csomagban?</h2>
           <ul className="list-disc pl-5 space-y-2">
