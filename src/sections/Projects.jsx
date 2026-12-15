@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense } from 'react'
+import { Link } from 'react-router-dom'
 import { Check, ArrowUpRight } from 'lucide-react'
 import { PROJECTS_FULL, TRADES } from '../data/projects'
 import { useLocale } from '../i18n/useLocale'
@@ -26,6 +27,7 @@ const COPY = {
     hu: '==Mindegyik megnyitható==: kitalált vállalkozások, valós problémákkal. Élő ügyfélmunkáim: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu) és AB Masszázs (abmasszazs.hu).',
     en: '==Every one can be opened==: invented businesses, real problems. Live client work: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu) and AB Masszázs (abmasszazs.hu).',
   },
+  caseStudyGaleria: { hu: 'Esettanulmány: Galéria Antikvitás →', en: 'Case study: Galéria Antikvitás (in Hungarian) →' },
   whatItDoes: { hu: 'Amit tud', en: 'What it does' },
   all: { hu: 'Mind', en: 'All' },
   filterLabel: { hu: 'Szűrés szakma szerint', en: 'Filter by trade' },
@@ -101,6 +103,9 @@ export default function Projects() {
           </div>
           <p className="text-muted text-lg mt-6 lg:mt-0 leading-relaxed max-w-xl">
             <Hl text={t(COPY.intro, locale)} />
+            <Link to="/munkaim/galeria-antikvitas" className="mt-2 flex min-h-11 w-fit items-center text-base font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.caseStudyGaleria, locale)}
+            </Link>
           </p>
         </div>
 
