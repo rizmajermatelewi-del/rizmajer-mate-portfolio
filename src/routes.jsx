@@ -6,6 +6,7 @@ import Fejleszto from './pages/Fejleszto.jsx'
 import Atvilagitas from './pages/Atvilagitas.jsx'
 import ArUtmutato from './pages/ArUtmutato.jsx'
 import IdopontfoglaloSzalonoknak from './pages/IdopontfoglaloSzalonoknak.jsx'
+import Esettanulmany from './pages/Esettanulmany.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { ROUTE_PATHS } from './routePaths.js'
 import { stripLocale } from './i18n/locales.js'
@@ -34,6 +35,7 @@ const PAGE_FOR = {
   '/ingyenes-atvilagitas': <Atvilagitas />,
   '/mennyibe-kerul-egy-weboldal': <ArUtmutato />,
   '/idopontfoglalo-szalonoknak': <IdopontfoglaloSzalonoknak />,
+  '/munkaim/pinter-automentes': <Esettanulmany />,
 }
 
 export function AppRoutes() {

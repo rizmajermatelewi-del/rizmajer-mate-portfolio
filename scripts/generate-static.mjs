@@ -75,6 +75,7 @@ const SOURCES_FOR = {
   '/ingyenes-atvilagitas': ['src/pages/Atvilagitas.jsx', 'src/sections/FreeReview.jsx', 'src/components/Field.jsx'],
   '/mennyibe-kerul-egy-weboldal': ['src/pages/ArUtmutato.jsx', 'src/data/services.js', 'src/sections/ServicesExtras.jsx'],
   '/idopontfoglalo-szalonoknak': ['src/pages/IdopontfoglaloSzalonoknak.jsx', 'src/data/services.js'],
+  '/munkaim/pinter-automentes': ['src/pages/Esettanulmany.jsx', 'src/assets/cases/pinter-mobil.webp'],
 }
 
 for (const route of ROUTE_PATHS) {
