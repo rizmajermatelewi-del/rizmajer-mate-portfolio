@@ -332,15 +332,17 @@ export default function Services() {
             ))}
           </ul>
           <p className="mt-5 pt-4 border-t border-divider text-sm font-semibold text-ink max-w-prose">{t(COPY.noHidden, locale)}</p>
-          <Link to="/mennyibe-kerul-egy-weboldal" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
-            {t(COPY.priceGuide, locale)}
-          </Link>
-          <Link to="/idopontfoglalo-szalonoknak" className="mt-3 ml-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
-            {t(COPY.salonGuide, locale)}
-          </Link>
-          <Link to="/weboldal-keszites-pest-megye" className="mt-3 ml-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
-            {t(COPY.localGuide, locale)}
-          </Link>
+          <div className="mt-3 flex flex-wrap gap-x-6">
+            <Link to="/mennyibe-kerul-egy-weboldal" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.priceGuide, locale)}
+            </Link>
+            <Link to="/idopontfoglalo-szalonoknak" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.salonGuide, locale)}
+            </Link>
+            <Link to="/weboldal-keszites-pest-megye" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.localGuide, locale)}
+            </Link>
+          </div>
           {offerActive() && (
             <p className="mt-4 rounded-2xl bg-primary/15 px-4 py-3 text-sm font-semibold text-ink">{t(LAUNCH_NOTE, locale)}</p>
           )}
