@@ -128,6 +128,11 @@ export default function ArUtmutato() {
             saját akkor, ha hosszú távra tervezel, és azt szeretnéd, hogy a vendég a te oldaladon foglaljon, a te
             szabályaid szerint.
           </p>
+          <p>
+            <Link to="/idopontfoglalo-szalonoknak" className="underline text-primary-dark">
+              Szalonoknak: hogyan működik élőben →
+            </Link>
+          </p>
 
           <h2 className={H2}>Hogyan kapsz pontos árat?</h2>
           <ol className="list-decimal pl-5 space-y-2">

@@ -74,6 +74,7 @@ const SOURCES_FOR = {
   '/aszf': ['src/pages/Terms.jsx', 'src/i18n/ui.js'],
   '/ingyenes-atvilagitas': ['src/pages/Atvilagitas.jsx', 'src/sections/FreeReview.jsx', 'src/components/Field.jsx'],
   '/mennyibe-kerul-egy-weboldal': ['src/pages/ArUtmutato.jsx', 'src/data/services.js', 'src/sections/ServicesExtras.jsx'],
+  '/idopontfoglalo-szalonoknak': ['src/pages/IdopontfoglaloSzalonoknak.jsx', 'src/data/services.js'],
 }
 
 for (const route of ROUTE_PATHS) {
