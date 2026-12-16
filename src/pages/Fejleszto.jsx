@@ -165,7 +165,7 @@ export default function Fejleszto() {
               heading was identical on both languages and named no skill. Same
               look as the old separate line. */}
           <h1 className="font-display font-extrabold text-4xl sm:text-6xl text-ink mt-4 leading-[1.05] tracking-tight">
-            Rizmajer Máté Levente
+            Rizmajer Máté Levente{' '}
             <span className="block font-semibold text-xl sm:text-2xl text-primary-dark mt-3 tracking-normal leading-normal">
               {t(COPY.role, locale)}
             </span>

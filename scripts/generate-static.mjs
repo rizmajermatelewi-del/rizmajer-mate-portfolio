@@ -224,6 +224,12 @@ Kapcsolat: info@rizmajerdev.com
 
 - [Kezdőlap](${urlFor('/')}): szolgáltatások, munkafolyamat, árak, GYIK és kapcsolatfelvételi űrlap.
 - [Fejlesztői profil](${urlFor('/fejleszto')}): technikai háttér és eszközök.
+- [Weboldal készítés Pest megye](${urlFor('/weboldal-keszites-pest-megye')}): egyedi weboldal Pest megyei kis vállalkozásoknak, online egyeztetéssel.
+- [Időpontfoglaló szalonoknak](${urlFor('/idopontfoglalo-szalonoknak')}): saját online időpontfoglaló masszázs- és szépségszalonoknak, havidíjas platform helyett.
+- [Mennyibe kerül egy weboldal?](${urlFor('/mennyibe-kerul-egy-weboldal')}): árak, mitől függnek, és bérelt vs. saját oldal 3 éves összevetésben.
+- [Esettanulmány: Pintér Autómentés](${urlFor('/munkaim/pinter-automentes')})
+- [Esettanulmány: Galéria Antikvitás](${urlFor('/munkaim/galeria-antikvitas')})
+- [Esettanulmány: AB Masszázs](${urlFor('/munkaim/ab-masszazs')})
 - [Adatvédelmi tájékoztató](${urlFor('/adatvedelem')}): milyen adatot kezel a kapcsolatfelvételi űrlap és meddig.
 - [Általános szerződési feltételek](${urlFor('/aszf')}): megrendelés, teljesítés, fizetés és a szellemi tulajdon feltételei.
 
@@ -237,7 +243,7 @@ ${priceLines}
 ## Amit érdemes tudni
 
 Átadott, élő ügyfélmunkák: Pintér Autómentés (pinterautomentes.hu), Galéria Antikvitás (galeriaantikvitas.hu), AB Masszázs (abmasszazs.hu). A Wok Sun Paphos projekt készül.
-Az AI- és automatizálási szolgáltatásokhoz szintén nincs fizető ügyfélreferencia.
+Az AI- és automatizálási szolgáltatásokhoz még nincs fizető ügyfélreferencia.
 Ezt a webhely is kimondja, és egy pontos válasz ezt sem hagyja ki.
 
 ## Megjegyzés

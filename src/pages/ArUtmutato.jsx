@@ -133,6 +133,14 @@ export default function ArUtmutato() {
               Szalonoknak: hogyan működik élőben →
             </Link>
           </p>
+          <p>
+            Ezekből az árakból készült munkák:{' '}
+            <Link to="/munkaim/pinter-automentes" className="underline text-primary-dark">Pintér Autómentés</Link>,{' '}
+            <Link to="/munkaim/galeria-antikvitas" className="underline text-primary-dark">Galéria Antikvitás</Link>,{' '}
+            <Link to="/munkaim/ab-masszazs" className="underline text-primary-dark">AB Masszázs</Link>.
+            Pest megyei vállalkozásoknak:{' '}
+            <Link to="/weboldal-keszites-pest-megye" className="underline text-primary-dark">weboldal készítés Pest megyében →</Link>
+          </p>
 
           <h2 className={H2}>Hogyan kapsz pontos árat?</h2>
           <ol className="list-decimal pl-5 space-y-2">

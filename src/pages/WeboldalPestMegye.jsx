@@ -62,7 +62,8 @@ export default function WeboldalPestMegye() {
           <p>
             <strong className="text-ink">AB Masszázs, Inárcs.</strong> Egyszemélyes masszázsszalon. A vendég maga foglal
             időpontot az oldalon, a foglalás pedig egyenesen a szalon Google-naptárába kerül.{' '}
-            <Link to="/munkaim/ab-masszazs" className={LINK}>Esettanulmány →</Link>
+            <Link to="/munkaim/ab-masszazs" className={LINK}>Esettanulmány →</Link>{' '}
+            <Link to="/idopontfoglalo-szalonoknak" className={LINK}>Időpontfoglaló szalonoknak →</Link>
           </p>
           <p>
             <strong className="text-ink">Galéria Antikvitás, Budapest XI.</strong> Régiségbolt a Bikás parknál. Online
