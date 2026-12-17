@@ -6,6 +6,9 @@ import Fejleszto from './pages/Fejleszto.jsx'
 import ArUtmutato from './pages/ArUtmutato.jsx'
 import IdopontfoglaloSzalonoknak from './pages/IdopontfoglaloSzalonoknak.jsx'
 import WeboldalPestMegye from './pages/WeboldalPestMegye.jsx'
+import GoogleCegprofil from './pages/GoogleCegprofil.jsx'
+import WeboldalKarbantartas from './pages/WeboldalKarbantartas.jsx'
+import WeboldalSzakembereknek from './pages/WeboldalSzakembereknek.jsx'
 import EsettanulmanyGaleria from './pages/EsettanulmanyGaleria.jsx'
 import EsettanulmanyAb from './pages/EsettanulmanyAb.jsx'
 import Esettanulmany from './pages/Esettanulmany.jsx'
@@ -37,6 +40,9 @@ const PAGE_FOR = {
   '/mennyibe-kerul-egy-weboldal': <ArUtmutato />,
   '/idopontfoglalo-szalonoknak': <IdopontfoglaloSzalonoknak />,
   '/weboldal-keszites-pest-megye': <WeboldalPestMegye />,
+  '/google-cegprofil-beallitas': <GoogleCegprofil />,
+  '/weboldal-karbantartas': <WeboldalKarbantartas />,
+  '/weboldal-szakembereknek': <WeboldalSzakembereknek />,
   '/munkaim/galeria-antikvitas': <EsettanulmanyGaleria />,
   '/munkaim/ab-masszazs': <EsettanulmanyAb />,
   '/munkaim/pinter-automentes': <Esettanulmany />,

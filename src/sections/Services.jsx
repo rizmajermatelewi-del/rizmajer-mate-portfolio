@@ -43,6 +43,18 @@ const COPY = {
     hu: 'Weboldal készítés Pest megyében →',
     en: 'Websites in Pest County (in Hungarian) →',
   },
+  tradesGuide: {
+    hu: 'Weboldal szakembereknek →',
+    en: 'Websites for tradespeople (in Hungarian) →',
+  },
+  googleGuide: {
+    hu: 'Google-cégprofil beállítása →',
+    en: 'Google Business Profile set-up (in Hungarian) →',
+  },
+  upkeepGuide: {
+    hu: 'Weboldal karbantartás →',
+    en: 'Website upkeep (in Hungarian) →',
+  },
   included: [
     { hu: 'Fix ár, írásban, előre', en: 'A fixed price, in writing, up front' },
     { hu: 'Weboldalnál domain, tárhely és SSL beállítása a nevedre', en: 'For sites: domain, hosting and SSL set up in your name' },
@@ -341,6 +353,15 @@ export default function Services() {
             </Link>
             <Link to="/weboldal-keszites-pest-megye" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
               {t(COPY.localGuide, locale)}
+            </Link>
+            <Link to="/weboldal-szakembereknek" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.tradesGuide, locale)}
+            </Link>
+            <Link to="/google-cegprofil-beallitas" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.googleGuide, locale)}
+            </Link>
+            <Link to="/weboldal-karbantartas" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark underline underline-offset-4">
+              {t(COPY.upkeepGuide, locale)}
             </Link>
           </div>
           {offerActive() && (

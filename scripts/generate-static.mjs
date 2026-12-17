@@ -75,6 +75,9 @@ const SOURCES_FOR = {
   '/mennyibe-kerul-egy-weboldal': ['src/pages/ArUtmutato.jsx', 'src/data/services.js', 'src/sections/ServicesExtras.jsx'],
   '/idopontfoglalo-szalonoknak': ['src/pages/IdopontfoglaloSzalonoknak.jsx', 'src/data/services.js'],
   '/weboldal-keszites-pest-megye': ['src/pages/WeboldalPestMegye.jsx', 'src/data/services.js'],
+  '/google-cegprofil-beallitas': ['src/pages/GoogleCegprofil.jsx', 'src/data/pageFaq.js'],
+  '/weboldal-karbantartas': ['src/pages/WeboldalKarbantartas.jsx', 'src/data/pageFaq.js', 'src/data/services.js'],
+  '/weboldal-szakembereknek': ['src/pages/WeboldalSzakembereknek.jsx', 'src/data/pageFaq.js', 'src/data/services.js'],
   '/munkaim/galeria-antikvitas': ['src/pages/EsettanulmanyGaleria.jsx', 'src/assets/cases/galeria-mobil.webp'],
   '/munkaim/ab-masszazs': ['src/pages/EsettanulmanyAb.jsx', 'src/assets/cases/ab-mobil.webp'],
   '/munkaim/pinter-automentes': ['src/pages/Esettanulmany.jsx', 'src/assets/cases/pinter-mobil.webp'],
@@ -227,6 +230,9 @@ Kapcsolat: info@rizmajerdev.com
 - [Weboldal készítés Pest megye](${urlFor('/weboldal-keszites-pest-megye')}): egyedi weboldal Pest megyei kis vállalkozásoknak, online egyeztetéssel.
 - [Időpontfoglaló szalonoknak](${urlFor('/idopontfoglalo-szalonoknak')}): saját online időpontfoglaló masszázs- és szépségszalonoknak, havidíjas platform helyett.
 - [Mennyibe kerül egy weboldal?](${urlFor('/mennyibe-kerul-egy-weboldal')}): árak, mitől függnek, és bérelt vs. saját oldal 3 éves összevetésben.
+- [Weboldal szakembereknek](${urlFor('/weboldal-szakembereknek')}): weboldal vízszerelőnek, villanyszerelőnek, duguláselhárítónak, autómentőnek, élő példákkal.
+- [Google-cégprofil beállítása](${urlFor('/google-cegprofil-beallitas')}): hogyan jelenik meg egy helyi vállalkozás a Google Térképen, és mi a tulajdonos dolga (ellenőrzés).
+- [Weboldal karbantartás](${urlFor('/weboldal-karbantartas')}): havidíjas karbantartási csomagok, hűségidő nélküli alapcsomaggal.
 - [Esettanulmány: Pintér Autómentés](${urlFor('/munkaim/pinter-automentes')})
 - [Esettanulmány: Galéria Antikvitás](${urlFor('/munkaim/galeria-antikvitas')})
 - [Esettanulmány: AB Masszázs](${urlFor('/munkaim/ab-masszazs')})

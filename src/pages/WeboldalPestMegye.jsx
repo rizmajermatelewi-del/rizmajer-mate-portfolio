@@ -47,7 +47,7 @@ export default function WeboldalPestMegye() {
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li><strong className="text-ink">Kimondja, hol dolgozol.</strong> Ahol tényleg vállalsz munkát, az saját szöveggel szerepel az oldalon, nem egy településlistaként a láblécben.</li>
-            <li><strong className="text-ink">Egyezik a Google-cégprofiloddal.</strong> A név, a cím, a telefonszám és a nyitvatartás ugyanaz a térképes találatban és a weboldalon.</li>
+            <li><strong className="text-ink">Egyezik a Google-cégprofiloddal.</strong> A név, a cím, a telefonszám és a nyitvatartás ugyanaz a térképes találatban és a weboldalon. <Link to="/google-cegprofil-beallitas" className={LINK}>Hogyan állítom be? →</Link></li>
             <li><strong className="text-ink">Telefonra készül.</strong> Aki a környéken keres, többnyire mobilról, útközben keres. A legfontosabb gomb (hívás, foglalás, útvonal) mindig kézre esik.</li>
             <li><strong className="text-ink">Gyors.</strong> A Pintér Autómentés és a Galéria Antikvitás oldala mobilon mind a négy Google Lighthouse-mérésen 100 pontot kapott.</li>
           </ul>
@@ -69,6 +69,11 @@ export default function WeboldalPestMegye() {
             <strong className="text-ink">Galéria Antikvitás, Budapest XI.</strong> Régiségbolt a Bikás parknál. Online
             vitrin kategóriákkal és kereséssel, amit a tulajdonos maga tölt fel a telefonjáról.{' '}
             <Link to="/munkaim/galeria-antikvitas" className={LINK}>Esettanulmány →</Link>
+          </p>
+          <p>
+            Szerelő, autómentő vagy duguláselhárító vagy? Nézd meg a{' '}
+            <Link to="/weboldal-szakembereknek" className={LINK}>weboldal szakembereknek</Link> oldalt, az átadás
+            utáni gondozásról pedig a <Link to="/weboldal-karbantartas" className={LINK}>karbantartás</Link> szól.
           </p>
 
           <h2 className={H2}>Hogyan dolgozunk, ha nem találkozunk személyesen?</h2>

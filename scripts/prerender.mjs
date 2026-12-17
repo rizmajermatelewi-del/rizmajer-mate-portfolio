@@ -373,6 +373,11 @@ async function main() {
   const { FAQ_QUESTIONS } = await import(
     pathToFileURL(path.join(root, 'src', 'data', 'faq.js')).href
   )
+  /* The Hungarian service pages' own FAQ blocks (2026-12-17): the page renders
+     them through PageFaq.jsx, and the same entries fill its FAQPage node. */
+  const { PAGE_FAQ } = await import(
+    pathToFileURL(path.join(root, 'src', 'data', 'pageFaq.js')).href
+  )
   const { HOME_META, PAGE_META, NOT_FOUND_META, CRUMB_HOME, PAGE_CRUMB, OG_LOCALE, SCHEMA } =
     await import(
     pathToFileURL(path.join(root, 'src', 'i18n', 'meta.js')).href
@@ -569,7 +574,7 @@ async function main() {
             name: t(entry.q, routeLocale),
             text: t(entry.a, routeLocale),
           }))
-        : null,
+        : PAGE_FAQ[route]?.map(({ q, a }) => ({ name: q, text: a })) ?? null,
     })
 
     /* Check the output, not the intention. Filling the node from faq.js turns
